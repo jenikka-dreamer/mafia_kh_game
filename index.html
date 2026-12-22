@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Стол мафии</title>
+<title>Mafia Kharkiv — Модуль ведучого</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
@@ -36,30 +36,19 @@
     z-index: 0;
   }
   .hidden { display: none !important; }
-  .phase-btn {
-    padding: 8px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--gold);
-    background: rgba(26,5,8,0.9);
-    color: var(--text);
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 12px;
-    letter-spacing: 1px;
-    cursor: pointer;
-  }
   body.night {
     background: radial-gradient(ellipse at top, #15182e 0%, #0a0c1a 50%, #04050c 100%);
   }
   body.night .day { color: #9fb2ff; text-shadow: 0 0 10px rgba(120,150,255,0.6); }
   body.night .frame { border-color: #7f97e0; box-shadow: 0 0 22px rgba(120,150,255,0.25); }
 
-  .wrap { position: relative; z-index: 1; max-width: 380px; margin: 0 auto; padding: 14px; }
+  .wrap { position: relative; z-index: 1; max-width: 390px; margin: 0 auto; padding: 12px; }
   .frame {
     position: relative;
     border: 1.5px solid var(--gold);
     border-radius: 16px;
-    padding: 14px 12px 16px;
-    background: linear-gradient(180deg, rgba(58,10,18,0.55), rgba(10,2,4,0.9));
+    padding: 14px 10px 16px;
+    background: linear-gradient(180deg, rgba(58,10,18,0.55), rgba(10,2,4,0.92));
     box-shadow: 0 0 22px rgba(231,184,79,0.28), inset 0 0 26px rgba(231,184,79,0.07);
   }
   .frame::before {
@@ -72,9 +61,9 @@
   }
   .logo {
     display: block;
-    width: 96px;
-    height: 96px;
-    margin: 0 auto 4px;
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 6px;
     border-radius: 50%;
     object-fit: cover;
     box-shadow: 0 0 18px rgba(231,184,79,0.45);
@@ -85,10 +74,12 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 6px;
+    gap: 8px;
   }
   .round-btn {
     width: 40px;
     height: 40px;
+    flex: 0 0 40px;
     border-radius: 50%;
     border: 1px solid var(--gold);
     background: radial-gradient(circle, #4a1219, #1a0508);
@@ -100,38 +91,61 @@
     box-shadow: 0 0 10px rgba(231,184,79,0.35);
     padding: 0;
   }
-  .round-btn svg { width: 24px; height: 16px; filter: drop-shadow(0 0 4px rgba(255,220,120,0.6)); }
+  .round-btn svg { width: 22px; height: 16px; filter: drop-shadow(0 0 4px rgba(255,220,120,0.6)); }
   .day {
     font-size: 13px;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     color: var(--gold);
     text-shadow: 0 0 10px rgba(231,184,79,0.6);
+    text-align: center;
+    flex: 1;
   }
 
-  /* выбор количества мест */
-  .count-row { display: flex; justify-content: center; gap: 8px; margin: 6px 0 4px; }
-  .count-row button {
-    padding: 8px 12px;
+  .count-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 6px;
+    flex-wrap: wrap;
+  }
+  .count-row input {
+    width: 64px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--gold);
+    background: #1a0508;
+    color: var(--text);
+    font-family: Georgia, serif;
+    font-size: 13px;
+    text-align: center;
+  }
+  .count-row button, .phase-btn, .page-btn {
+    padding: 7px 11px;
     border-radius: 10px;
     border: 1px solid var(--gold);
     background: rgba(26,5,8,0.9);
     color: var(--text);
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 12px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
     cursor: pointer;
   }
-  .count-row button.active { background: linear-gradient(180deg,#f7d77a,#c8901e); color: var(--wine-deep); font-weight: 700; }
-  .count-row button:disabled { opacity: 0.35; cursor: not-allowed; }
-  .hint { font-size: 11px; color: #b89a6a; text-align: center; margin: 6px 0 0; letter-spacing: 1px; }
+  .page-btn.active {
+    background: linear-gradient(180deg, #f7d77a, #c8901e);
+    color: var(--wine-deep);
+    font-weight: 700;
+  }
+  .hint { font-size: 10px; color: #b89a6a; text-align: center; margin: 4px 0 0; letter-spacing: 0.6px; }
 
-  /* стол */
-  .table { position: relative; width: 340px; height: 360px; margin: 0 auto; }
+  /* стіл */
+  .table { position: relative; width: 340px; height: 355px; margin: 4px auto 0; }
   .table-oval {
     position: absolute;
     left: 170px;
-    top: 180px;
-    width: 210px;
-    height: 262px;
+    top: 177px;
+    width: 206px;
+    height: 256px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
     border: 1px solid rgba(231,184,79,0.55);
@@ -144,8 +158,8 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 150px;
-    height: 150px;
+    width: 145px;
+    height: 145px;
     transform: translate(-50%, -50%);
     background: url('logo.jpg') center / contain no-repeat;
     opacity: 0.16;
@@ -153,713 +167,22 @@
   }
   .seat {
     position: absolute;
-    width: 66px;
-    height: 74px;
-    margin: -37px 0 0 -33px;
+    width: 68px;
+    height: 76px;
+    margin: -38px 0 0 -34px;
     text-align: center;
     cursor: pointer;
     user-select: none;
   }
   .seat .dot {
-    width: 52px;
-    height: 52px;
+    width: 50px;
+    height: 50px;
     margin: 0 auto;
     border-radius: 50%;
-    border: 1px solid rgba(231,184,79,0.6);
+    border: 1px solid rgba(231,184,79,0.65);
     background: radial-gradient(circle, #3a0f17, #1a0508);
     color: var(--gold);
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    box-shadow: 0 0 8px rgba(231,184,79,0.25);
-    transition: all 0.2s;
-  }
-  .seat .dot svg {
-    width: 30px;
-    height: 30px;
-    fill: none;
-    stroke: var(--gold);
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    filter: drop-shadow(0 0 3px rgba(255,220,120,0.55));
-  }
-  .seat .name {
-    margin-top: 5px;
-    font-size: 11px;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .seat .name.empty { color: #7d6a4a; }
-  .seat .role { font-size: 10px; color: var(--gold); min-height: 13px; opacity: 0; transition: opacity 0.2s; }
-  .table.show-roles .seat .role { opacity: 1; }
-  .seat.selected .dot {
-    border-color: var(--gold-hi);
-    background: radial-gradient(circle, #6a1f28, #2a0a10);
-    box-shadow: 0 0 16px rgba(255,220,120,0.85), 0 0 34px rgba(231,184,79,0.45);
-  }
-  .seat.voter .dot {
-    border-color: var(--gold-hi);
-    background: radial-gradient(circle, #7a2a1a, #2a0a10);
-    box-shadow: 0 0 18px rgba(255,220,120,0.95), 0 0 40px rgba(231,184,79,0.6);
-    animation: pulse 1.4s ease-in-out infinite;
-  }
-  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-  .seat.out { opacity: 0.35; }
-  .seat.out .name { text-decoration: line-through; }
-
-  .arr {
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    margin: -15px 0 0 -15px;
-    border-radius: 50%;
-    border: 1px solid var(--gold);
-    background: radial-gradient(circle, #4a1219, #1a0508);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 0 12px rgba(255,220,120,0.6);
-    padding: 0;
-    z-index: 3;
-  }
-  .arr svg {
-    width: 16px;
-    height: 12px;
-    stroke: var(--gold-hi);
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  /* кнопки */
-  .actions { display: flex; justify-content: center; margin-top: 12px; }
-  .primary-btn, .events button.primary {
-    padding: 12px 22px;
-    border-radius: 10px;
-    border: 1px solid var(--gold-hi);
-    background: linear-gradient(180deg, #f7d77a, #c8901e);
-    color: var(--wine-deep);
-    font-family: 'Cinzel', Georgia, serif;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    box-shadow: 0 0 16px rgba(245,196,81,0.6);
-  }
-  .primary-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
-  .events { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
-  .events button {
-    padding: 10px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--gold);
-    background: linear-gradient(180deg, rgba(58,10,18,0.95), rgba(26,5,8,0.95));
-    color: var(--text);
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 12px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    box-shadow: 0 0 10px rgba(231,184,79,0.25);
-  }
-
-  /* модальное окно выбора ника и роли */
-  .modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(5,1,2,0.75);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    padding: 16px;
-  }
-  .modal-box {
-    width: 100%;
-    max-width: 340px;
-    border: 1.5px solid var(--gold);
-    border-radius: 14px;
-    padding: 16px;
-    background: linear-gradient(180deg, #2a0810, #0e0205);
-    box-shadow: 0 0 30px rgba(231,184,79,0.35);
-  }
-  .modal-title { text-align: center; letter-spacing: 3px; color: var(--gold); font-size: 13px; margin-bottom: 10px; }
-  .modal-box input {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid rgba(231,184,79,0.6);
-    background: #1a0508;
-    color: var(--text);
-    font-family: Georgia, serif;
-    font-size: 14px;
-    margin-bottom: 12px;
-  }
-  .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-  .role-item {
-    border: 1px solid rgba(231,184,79,0.45);
-    border-radius: 10px;
-    padding: 8px 4px;
-    background: rgba(26,5,8,0.8);
-    color: var(--text);
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 10px;
-    cursor: pointer;
-    display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-  }
-  .role-item svg { width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-  .role-item.chosen { border-color: var(--gold-hi); box-shadow: 0 0 14px rgba(255,220,120,0.7); background: #3a0f17; }
-  .role-item { position: relative; }
-  .role-item .badge {
-    position: absolute;
-    top: 3px;
-    right: 4px;
-    min-width: 16px;
-    height: 16px;
-    padding: 0 4px;
-    border-radius: 8px;
-    background: var(--gold);
-    color: var(--wine-deep);
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 16px;
-    text-align: center;
-  }
-  .role-item.taken { opacity: 0.35; cursor: not-allowed; }
-  .role-summary { font-size: 11px; color: #b89a6a; text-align: center; margin: -4px 0 10px; letter-spacing: 1px; }
-  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
-  .modal-actions button {
-    padding: 9px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--gold);
-    background: rgba(26,5,8,0.9);
-    color: var(--text);
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .modal-actions button.primary-btn { padding: 9px 16px; font-size: 12px; }
-
-  #status {
-    font-size: 12px;
-    color: var(--gold);
-    text-align: center;
-    margin-top: 10px;
-    min-height: 16px;
-    letter-spacing: 1px;
-  }
-  #log {
-    margin-top: 10px;
-    background: rgba(26,5,8,0.7);
-    border: 0.5px solid rgba(231,184,79,0.35);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-family: Georgia, serif;
-    font-size: 12px;
-    line-height: 1.7;
-    color: #d9c48a;
-    min-height: 20px;
-    max-height: 140px;
-    overflow-y: auto;
-  }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="frame">
-    <img class="logo" src="logo.jpg" alt="Mafia Kharkiv">
-
-    <!-- ЭКРАН 1: ПОДГОТОВКА -->
-    <div id="setup">
-      <div class="top">
-        <div class="day">ПІДГОТОВКА</div>
-      </div>
-      <div class="count-row">
-        <button class="active" onclick="setCount(10)">10 місць</button>
-        <button disabled title="скоро">20 місць</button>
-        <button disabled title="скоро">25 місць</button>
-      </div>
-      <div class="table" id="setupTable"><div class="table-oval"></div></div>
-      <div class="hint">натисніть місце, щоб ввести нік і роль</div>
-      <div class="actions">
-        <button class="primary-btn" id="startBtn" onclick="startGame()" disabled>почати гру</button>
-      </div>
-    </div>
-
-    <!-- ЭКРАН 2: СТОЛ ИГРЫ -->
-    <div id="game" class="hidden">
-      <div class="top">
-        <button class="round-btn" aria-label="назад до підготовки" onclick="backToSetup()">
-          <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 8H3M8 2L2 8l6 6"/></svg>
-        </button>
-        <div class="day" id="phaseLabel">ДЕНЬ 1</div>
-        <button class="round-btn" id="eye" aria-label="показати або сховати ролі" onclick="toggleEye()">
-          <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <path d="M1.5 8 Q12 -2 22.5 8 Q12 18 1.5 8 Z"/>
-            <circle cx="12" cy="8" r="3.2"/>
-            <line id="eye-slash" x1="3" y1="1.5" x2="21" y2="14.5" stroke-width="1.8"/>
-          </svg>
-        </button>
-      </div>
-      <div class="actions">
-        <button class="phase-btn" id="phaseBtn" onclick="togglePhase()">перейти до ночі</button>
-      </div>
-      <div class="table" id="gameTable"><div class="table-oval"></div></div>
-      <div class="events">
-        <button onclick="addEvent('Вбивство')">Вбивство</button>
-        <button onclick="addEvent('Перевірка')">Перевірка</button>
-        <button class="primary" onclick="startVoting()">Голосування</button>
-        <button onclick="addEvent('Вибування')">Вибування</button>
-        <button onclick="undo()">Відмінити</button>
-      </div>
-      <div id="status"></div>
-      <div id="log"></div>
-    </div>
-  </div>
-</div>
-
-<!-- МОДАЛКА: ник и роль -->
-<div class="modal hidden" id="modal">
-  <div class="modal-box">
-    <div class="modal-title" id="modalTitle">МІСЦЕ 1</div>
-    <input id="nickInput" placeholder="нік гравця" maxlength="20">
-    <div class="role-grid" id="roleGrid"></div>
-    <div class="role-summary" id="roleSummary"></div>
-    <div class="modal-actions">
-      <button onclick="closeModal()">скасувати</button>
-      <button class="primary-btn" onclick="saveSeat()">зберегти</button>
-    </div>
-  </div>
-</div>
-
-<script>
-  // адрес развертывания Apps Script
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwl6TyiLqYlppdH5MU0xVFk8esZfHZrt13A1CfRhccv55-HaBUWIIxPc_AgVo5E_dhvAw/exec';
-  const GAME_ID = 'game-1';
-
-  const tg = window.Telegram?.WebApp;
-  if (tg) { tg.ready(); tg.expand(); }
-
-  // 13 ролей клуба
-  const ROLES = [
-    { id: 'mafia',   name: 'Мафія',          team: 'mafia' },
-    { id: 'don',     name: 'Дон мафії',      team: 'mafia' },
-    { id: 'widow',   name: 'Вдова мафії',    team: 'mafia' },
-    { id: 'lawyer',  name: 'Адвокат мафії',  team: 'mafia' },
-    { id: 'citizen', name: 'Мирний житель',  team: 'citizen' },
-    { id: 'sheriff', name: 'Шериф',          team: 'citizen' },
-    { id: 'doctor',  name: 'Лікар',          team: 'citizen' },
-    { id: 'heir',    name: 'Спадкоємець',    team: 'citizen' },
-    { id: 'judge',   name: 'Суддя',          team: 'citizen' },
-    { id: 'queen',   name: 'Королева',       team: 'citizen' },
-    { id: 'phoenix', name: 'Фенікс',         team: 'citizen' },
-    { id: 'seer',    name: 'Провидець',      team: 'citizen' },
-    { id: 'kat',     name: 'Кат',            team: 'kat' }
-  ];
-
-  // иконки ролей: золотые линии, как на картах клуба
-  const ICONS = {
-    mafia:   '<path d="M4 19 Q16 12 28 19 Q16 23 4 19Z"/><path d="M10 16 Q10 8 16 8 Q22 8 22 16"/>',
-    don:     '<path d="M6 23 L8 11 L13 16 L16 8 L19 16 L24 11 L26 23 Z"/><line x1="6" y1="26" x2="26" y2="26"/>',
-    widow:   '<path d="M16 26 Q7 21 7 13 Q7 6 16 6 Q25 6 25 13 Q25 21 16 26Z"/><path d="M13 13 Q16 10 19 13 Q16 16 13 13Z"/>',
-    lawyer:  '<line x1="16" y1="7" x2="16" y2="25"/><line x1="8" y1="10" x2="24" y2="10"/><path d="M8 10 L5 18 M8 10 L11 18 M24 10 L21 18 M24 10 L27 18"/><path d="M5 18 Q8 21 11 18 M21 18 Q24 21 27 18"/>',
-    citizen: '<circle cx="16" cy="11" r="3.5"/><path d="M9 25 Q9 17 16 17 Q23 17 23 25"/><circle cx="8" cy="13" r="2.5"/><circle cx="24" cy="13" r="2.5"/>',
-    sheriff: '<path d="M16 6 L18.5 12 L25 12.5 L20 16.5 L21.5 23 L16 19.5 L10.5 23 L12 16.5 L7 12.5 L13.5 12 Z"/>',
-    doctor:  '<circle cx="16" cy="16" r="10"/><path d="M16 10v12M10 16h12"/>',
-    heir:    '<rect x="7" y="10" width="18" height="13" rx="1"/><path d="M7 11 L16 18 L25 11"/>',
-    judge:   '<rect x="8" y="9" width="10" height="5" rx="1" transform="rotate(-30 13 11)"/><line x1="15" y1="16" x2="23" y2="25"/><line x1="6" y1="27" x2="16" y2="27"/>',
-    queen:   '<path d="M6 22 L7 13 L12 17 L16 10 L20 17 L25 13 L26 22 Z"/><circle cx="16" cy="19" r="1.5"/>',
-    phoenix: '<path d="M16 6 Q22 12 20 18 Q24 16 24 22 Q20 27 16 26 Q12 27 8 22 Q8 16 12 18 Q10 12 16 6 Z"/>',
-    seer:    '<circle cx="16" cy="16" r="9"/><path d="M11 26 H21"/><path d="M12 13 Q16 10 20 13"/>',
-    kat:     '<path d="M10 8 Q18 10 22 14 L21 17 Q16 14 12 13 Z"/><line x1="16" y1="16" x2="8" y2="26"/>'
-  };
-
-  // роли, которых может быть несколько; остальные только по одной
-  const REPEATABLE = new Set(['mafia', 'citizen']);
-
-  const roleById = id => ROLES.find(r => r.id === id);
-  const iconSvg = id => `<svg viewBox="0 0 32 32">${ICONS[id] || ''}</svg>`;
-
-  // состояние
-  let players = Array.from({ length: 10 }, (_, i) => ({ seat: i + 1, nick: '', role: null }));
-  let N = 10;
-  const CX = 170, CY = 180, RX = 125, RY = 140;
-
-  const history = [];
-  const out = new Set();
-  let selected = null;
-  let turn = 0;
-  let rolesOpen = false;
-
-  // голосование
-  let stage = 'idle';   // idle | first | dir | rest
-  let voteStart = null;
-  let voteOrder = [];
-  let voteIdx = 0;
-
-  // фаза: день или ночь, номер дня
-  let phase = 'день';
-  let day = 1;
-
-  let modalSeat = null;
-  let modalRole = null;
-
-  // ---------- построение стола ----------
-  // возвращает массив элементов мест и массив центров кружечков
-  function buildTable(container, onClick) {
-    container.querySelectorAll('.seat, .arr').forEach(el => el.remove());
-    const seats = [];
-    const dots = [];
-    for (let i = 0; i < N; i++) {
-      const angle = (-Math.PI / 2) + (2 * Math.PI * i) / N;
-      const x = CX + RX * Math.cos(angle);
-      const y = CY + RY * Math.sin(angle);
-      const seat = document.createElement('div');
-      seat.className = 'seat';
-      seat.style.left = x + 'px';
-      seat.style.top = y + 'px';
-      seat.innerHTML = `<div class="dot"></div><div class="name"></div><div class="role"></div>`;
-      seat.onclick = () => onClick(i);
-      container.appendChild(seat);
-      seats.push(seat);
-      dots.push({ x: x, y: y - 37 + 26 });
-    }
-    return { seats, dots };
-  }
-
-  // ---------- ЭКРАН ПОДГОТОВКИ ----------
-  let setupSeats = [];
-
-  function buildSetup() {
-    setupSeats = buildTable(document.getElementById('setupTable'), openModal).seats;
-    renderSetup();
-  }
-
-  function renderSetup() {
-    players.forEach((p, i) => {
-      const seat = setupSeats[i];
-      const dot = seat.querySelector('.dot');
-      const name = seat.querySelector('.name');
-      const role = seat.querySelector('.role');
-      dot.innerHTML = p.role ? iconSvg(p.role) : (i + 1);
-      name.textContent = p.nick || '—';
-      name.classList.toggle('empty', !p.nick);
-      role.textContent = p.role ? roleById(p.role).name : '';
-    });
-    const ready = players.every(p => p.nick.trim() && p.role);
-    document.getElementById('startBtn').disabled = !ready;
-    const filled = players.filter(p => p.nick.trim() && p.role).length;
-    setStatus(ready ? 'всі місця заповнені, можна починати' : 'заповнено ' + filled + ' з ' + N);
-  }
-
-  function setCount(count) {
-    // на этом шаге только 10 мест; 20 и 25 добавим в следующем блоке
-    N = count;
-    buildSetup();
-  }
-
-  function openModal(i) {
-    modalSeat = i;
-    modalRole = players[i].role;
-    document.getElementById('modalTitle').textContent = 'МІСЦЕ ' + (i + 1);
-    document.getElementById('nickInput').value = players[i].nick;
-    renderRoleGrid();
-    document.getElementById('modal').classList.remove('hidden');
-    setTimeout(() => document.getElementById('nickInput').focus(), 50);
-  }
-
-  // сколько мест уже с этой ролью (кроме текущего места)
-  function countRole(id, exceptSeat) {
-    return players.filter((p, i) => i !== exceptSeat && p.role === id).length;
-  }
-
-  function renderRoleGrid() {
-    const usedHere = players.filter((p, i) => i !== modalSeat && p.role).length;
-    document.getElementById('roleGrid').innerHTML = ROLES.map(r => {
-      const count = countRole(r.id, modalSeat);
-      const taken = !REPEATABLE.has(r.id) && count > 0;
-      const chosen = modalRole === r.id ? 'chosen' : '';
-      const badge = count > 0 ? `<span class="badge">${count}</span>` : '';
-      return `<button class="role-item ${chosen} ${taken ? 'taken' : ''}" ` +
-        `${taken ? 'disabled' : `onclick="pickRole('${r.id}')"`}>` +
-        `${badge}<svg viewBox="0 0 32 32">${ICONS[r.id] || ''}</svg>${r.name}</button>`;
-    }).join('');
-    const left = players.length - usedHere;
-    document.getElementById('roleSummary').textContent = `розподілено ${usedHere} з ${players.length}, ще ${left} місць`;
-  }
-
-  function pickRole(id) {
-    modalRole = id;
-    renderRoleGrid();
-  }
-
-  function closeModal() {
-    document.getElementById('modal').classList.add('hidden');
-    modalSeat = null;
-  }
-
-  function saveSeat() {
-    const nick = document.getElementById('nickInput').value.trim();
-    if (!nick) { setStatus('введіть нік'); return; }
-    if (!modalRole) { setStatus('оберіть роль'); return; }
-    if (!REPEATABLE.has(modalRole) && countRole(modalRole, modalSeat) > 0) {
-      setStatus('ця роль вже обрана іншим місцем'); return;
-    }
-    players[modalSeat].nick = nick;
-    players[modalSeat].role = modalRole;
-    closeModal();
-    renderSetup();
-  }
-
-  // ---------- СТОЛ ИГРЫ ----------
-  let gameSeats = [];
-  let gameDots = [];
-
-  function startGame() {
-    if (!players.every(p => p.nick.trim() && p.role)) return;
-    N = players.length;
-    const built = buildTable(document.getElementById('gameTable'), onSeatClick);
-    gameSeats = built.seats;
-    gameDots = built.dots;
-    renderGame();
-    renderPhase();
-    document.getElementById('setup').classList.add('hidden');
-    document.getElementById('game').classList.remove('hidden');
-    setStatus('игра начата. выберите место или нажмите «голосування»');
-  }
-
-  function backToSetup() {
-    if (stage !== 'idle') { setStatus('сначала завершите голосование'); return; }
-    document.getElementById('game').classList.add('hidden');
-    document.getElementById('setup').classList.remove('hidden');
-    renderSetup();
-  }
-
-  function renderGame() {
-    players.forEach((p, i) => {
-      const seat = gameSeats[i];
-      const dot = seat.querySelector('.dot');
-      dot.innerHTML = rolesOpen ? iconSvg(p.role) : (i + 1);
-      seat.querySelector('.name').textContent = p.nick;
-      seat.querySelector('.role').textContent = roleById(p.role).name;
-      seat.classList.toggle('out', out.has(i));
-    });
-  }
-
-  function toggleEye() {
-    rolesOpen = !rolesOpen;
-    document.getElementById('gameTable').classList.toggle('show-roles', rolesOpen);
-    document.getElementById('eye-slash').style.display = rolesOpen ? 'none' : 'block';
-    renderGame();
-  }
-
-  async function onSeatClick(i) {
-    if (stage === 'first' && i === voteStart) { await voteFirst(); return; }
-    if (stage === 'rest' && i === voteOrder[voteIdx]) { await voteNext(); return; }
-    if (stage !== 'idle') return;
-    selectPlayer(i);
-  }
-
-  function selectPlayer(i) {
-    gameSeats.forEach(s => s.classList.remove('selected'));
-    selected = i;
-    gameSeats[i].classList.add('selected');
-  }
-
-  function clearVoterUI() {
-    gameSeats.forEach(s => s.classList.remove('voter'));
-    document.getElementById('gameTable').querySelectorAll('.arr').forEach(a => a.remove());
-  }
-
-  function highlightVoter(idx) {
-    clearVoterUI();
-    gameSeats[idx].classList.add('voter');
-  }
-
-  function neighbor(idx, dir) {
-    let j = idx;
-    for (let k = 0; k < N; k++) {
-      j = (((j + dir) % N) + N) % N;
-      if (!out.has(j) && j !== idx) return j;
-    }
-    return null;
-  }
-
-  function showArrows(idx) {
-    document.getElementById('gameTable').querySelectorAll('.arr').forEach(a => a.remove());
-    const from = gameDots[idx];
-    [[-1, 'налево'], [1, 'направо']].forEach(([dir, label]) => {
-      const nb = neighbor(idx, dir);
-      if (nb === null) return;
-      const to = gameDots[nb];
-      const dx = to.x - from.x, dy = to.y - from.y;
-      const len = Math.hypot(dx, dy);
-      const ux = dx / len, uy = dy / len;
-      const angle = Math.atan2(uy, ux) * 180 / Math.PI;
-      const btn = document.createElement('button');
-      btn.className = 'arr';
-      btn.setAttribute('aria-label', label);
-      btn.style.left = (from.x + ux * 40) + 'px';
-      btn.style.top = (from.y + uy * 40) + 'px';
-      btn.innerHTML = `<svg viewBox="0 0 16 12" style="transform: rotate(${angle}deg)"><path d="M2 6h12M10 1l5 5-5 5"/></svg>`;
-      btn.onclick = (ev) => chooseDir(dir, ev);
-      document.getElementById('gameTable').appendChild(btn);
-    });
-  }
-
-  async function startVoting() {
-    if (stage !== 'idle') { setStatus('голосування вже йде'); return; }
-    if (selected === null) { setStatus('спершу натисніть місце того, хто голосує першим'); return; }
-    stage = 'first';
-    voteStart = selected;
-    voteOrder = [];
-    voteIdx = 0;
-    highlightVoter(voteStart);
-    setStatus('натисніть підсвічене місце, коли ' + players[voteStart].nick + ' проголосував');
-    await recordEvent('Голосування початок', voteStart);
-  }
-
-  async function voteFirst() {
-    stage = 'dir';
-    await recordEvent('Голос', voteStart);
-    highlightVoter(voteStart);
-    showArrows(voteStart);
-    setStatus('оберіть напрямок стрілкою');
-  }
-
-  async function chooseDir(dir, ev) {
-    if (ev) ev.stopPropagation();
-    if (stage !== 'dir') return;
-    voteOrder = [];
-    for (let k = 1; k < N; k++) {
-      const idx = (((voteStart + dir * k) % N) + N) % N;
-      if (!out.has(idx)) voteOrder.push(idx);
-    }
-    clearVoterUI();
-    if (voteOrder.length === 0) { await finishVoting(); return; }
-    stage = 'rest';
-    voteIdx = 0;
-    highlightVoter(voteOrder[0]);
-    setStatus('голосує: ' + players[voteOrder[0]].nick);
-  }
-
-  async function voteNext() {
-    const who = voteOrder[voteIdx];
-    await recordEvent('Голос', who);
-    voteIdx++;
-    if (voteIdx < voteOrder.length) {
-      highlightVoter(voteOrder[voteIdx]);
-      setStatus('голосує: ' + players[voteOrder[voteIdx]].nick);
-    } else {
-      await finishVoting();
-    }
-  }
-
-  async function finishVoting() {
-    stage = 'idle';
-    clearVoterUI();
-    voteOrder = [];
-    voteIdx = 0;
-    await recordEvent('Голосування завершено', null);
-    setStatus('голосування завершено');
-  }
-
-  async function addEvent(type) {
-    if (stage !== 'idle') { setStatus('спершу завершіть голосування'); return; }
-    if (selected === null) { setStatus('оберіть гравця'); return; }
-    await recordEvent(type, selected);
-    if (type === 'Вибування') {
-      out.add(selected);
-      renderGame();
-    }
-  }
-
-  async function undo() {
-    const last = history.pop();
-    if (!last) return;
-    turn--;
-    if (last.type === 'Вибування') {
-      out.delete(last.player);
-      renderGame();
-    }
-    if (last.type === 'Голосування початок') {
-      stage = 'idle'; clearVoterUI(); voteOrder = []; voteIdx = 0;
-    } else if (last.type === 'Голос' && stage === 'rest' && voteIdx > 0) {
-      voteIdx--;
-      highlightVoter(voteOrder[voteIdx]);
-    } else if (last.type === 'Голос' && stage === 'rest' && voteIdx === 0) {
-      stage = 'dir'; clearVoterUI(); highlightVoter(voteStart); showArrows(voteStart);
-    } else if (last.type === 'Голос' && stage === 'dir') {
-      stage = 'first'; clearVoterUI(); highlightVoter(voteStart);
-    }
-    renderLog();
-    await send({ action: 'undo', gameId: GAME_ID });
-  }
-
-  function renderPhase() {
-    document.getElementById('phaseLabel').textContent =
-      (phase === 'день' ? 'ДЕНЬ ' : 'НІЧ ') + day;
-    document.getElementById('phaseBtn').textContent =
-      phase === 'день' ? 'перейти до ночі' : 'перейти до дня';
-    document.body.classList.toggle('night', phase === 'ніч');
-  }
-
-  async function togglePhase() {
-    if (stage !== 'idle') { setStatus('спершу завершіть голосування'); return; }
-    if (phase === 'день') {
-      phase = 'ніч';
-      await recordEvent('Початок ночі ' + day, null);
-    } else {
-      phase = 'день';
-      day++;
-      await recordEvent('Початок дня ' + day, null);
-    }
-    renderPhase();
-  }
-
-  async function recordEvent(type, who) {
-    turn++;
-    history.push({ type, player: who });
-    renderLog();
-    await send({
-      action: 'addEvent', gameId: GAME_ID, turn: turn,
-      day: day, phase: phase, type: type,
-      who: who === null ? '' : players[who].nick, target: ''
-    });
-  }
-
-  async function send(data) {
-    if (API_URL.includes('ВСТАВЬТЕ')) { setStatus('не задана ссылка API_URL'); return; }
-    setStatus('зберігаю...');
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(data)
-      });
-      const json = await res.json();
-      setStatus(json.ok ? 'збережено' : 'помилка: ' + json.error);
-    } catch (err) {
-      setStatus('не вдалося зберегти: ' + err.message);
-    }
-  }
-
-  function setStatus(text) { document.getElementById('status').textContent = text; }
-
-  function renderLog() {
-    document.getElementById('log').innerHTML = history
-      .map((h, n) => `${n + 1}. ${h.type}${h.player === null ? '' : ': ' + players[h.player].nick}`)
-      .join('<br>');
-  }
-
-  buildSetup();
-</script>
-</body>
-</html>
+    justify-content: center;
