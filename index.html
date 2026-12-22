@@ -29,7 +29,6 @@
     position: relative;
   }
 
-  /* логотип клуба фоном на каждой странице */
   body::before {
     content: "";
     position: fixed;
@@ -40,13 +39,7 @@
     z-index: 0;
   }
 
-  .wrap {
-    position: relative;
-    z-index: 1;
-    max-width: 380px;
-    margin: 0 auto;
-    padding: 14px;
-  }
+  .wrap { position: relative; z-index: 1; max-width: 380px; margin: 0 auto; padding: 14px; }
 
   .frame {
     position: relative;
@@ -97,14 +90,8 @@
     padding: 0;
     transition: box-shadow 0.2s;
   }
-  .round-btn:active,
-  .round-btn:hover { box-shadow: 0 0 20px rgba(255,220,120,0.8); }
-
-  .round-btn svg {
-    width: 24px;
-    height: 16px;
-    filter: drop-shadow(0 0 4px rgba(255,220,120,0.6));
-  }
+  .round-btn:active, .round-btn:hover { box-shadow: 0 0 20px rgba(255,220,120,0.8); }
+  .round-btn svg { width: 24px; height: 16px; filter: drop-shadow(0 0 4px rgba(255,220,120,0.6)); }
 
   .day {
     font-size: 13px;
@@ -114,12 +101,7 @@
   }
 
   /* стол */
-  .table {
-    position: relative;
-    width: 340px;
-    height: 360px;
-    margin: 0 auto;
-  }
+  .table { position: relative; width: 340px; height: 360px; margin: 0 auto; }
   .table-oval {
     position: absolute;
     left: 170px;
@@ -179,18 +161,24 @@
     background: radial-gradient(circle, #6a1f28, #2a0a10);
     box-shadow: 0 0 16px rgba(255,220,120,0.85), 0 0 34px rgba(231,184,79,0.45);
   }
+  .seat.voter .dot {
+    border-color: var(--gold-hi);
+    background: radial-gradient(circle, #7a2a1a, #2a0a10);
+    box-shadow: 0 0 18px rgba(255,220,120,0.95), 0 0 40px rgba(231,184,79,0.6);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
   .seat.out { opacity: 0.35; }
   .seat.out .name { text-decoration: line-through; }
 
-  /* кнопки событий */
-  .events {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin-top: 10px;
-  }
-  .events button {
+  /* голосование */
+  .dir-panel { display: none; justify-content: center; gap: 12px; margin-top: 12px; }
+  .dir-panel.open { display: flex; }
+
+  .dir-btn, .events button {
     padding: 10px 14px;
     border-radius: 10px;
     border: 1px solid var(--gold);
@@ -203,13 +191,34 @@
     box-shadow: 0 0 10px rgba(231,184,79,0.25);
     transition: box-shadow 0.2s;
   }
-  .events button:active,
-  .events button:hover { box-shadow: 0 0 18px rgba(255,220,120,0.7); }
-  .events button.primary {
+  .dir-btn { display: flex; align-items: center; gap: 8px; }
+  .dir-btn svg {
+    width: 26px;
+    height: 14px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 4px rgba(255,220,120,0.7));
+  }
+  .dir-btn:hover, .dir-btn:active,
+  .events button:hover, .events button:active { box-shadow: 0 0 18px rgba(255,220,120,0.7); }
+
+  .vote-panel { display: none; text-align: center; margin-top: 12px; }
+  .vote-panel.open { display: block; }
+  .vote-who { font-size: 12px; letter-spacing: 1px; color: var(--gold); margin-bottom: 8px; }
+  .vote-who span { color: var(--gold-hi); text-shadow: 0 0 8px rgba(255,220,120,0.7); }
+
+  /* кнопки событий */
+  .events { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  .events button { }
+  .events button.primary, .vote-panel button.primary {
     background: linear-gradient(180deg, #f7d77a, #c8901e);
     color: var(--wine-deep);
     font-weight: 700;
     box-shadow: 0 0 16px rgba(245,196,81,0.6);
+    border-color: var(--gold-hi);
   }
 
   #status {
@@ -232,6 +241,8 @@
     line-height: 1.7;
     color: #d9c48a;
     min-height: 20px;
+    max-height: 140px;
+    overflow-y: auto;
   }
 </style>
 </head>
@@ -246,7 +257,6 @@
       </button>
       <div class="day">ДЕНЬ 1</div>
       <button class="round-btn" id="eye" aria-label="показать или скрыть роли" onclick="toggleEye()">
-        <!-- глаз открыт (роли видны) и закрыт (перечеркнут) -->
         <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
           <path d="M1.5 8 Q12 -2 22.5 8 Q12 18 1.5 8 Z"/>
           <circle cx="12" cy="8" r="3.2"/>
@@ -259,10 +269,28 @@
       <div class="table-oval"></div>
     </div>
 
+    <!-- шаг 1: первый голосующий (и потом каждый голос по кругу) -->
+    <div class="vote-panel" id="vote">
+      <div class="vote-who">голосует: <span id="voter-name">—</span></div>
+      <button class="primary" onclick="voteDone()">голос отдан</button>
+    </div>
+
+    <!-- шаг 2: стрелки направления, выбирает первый голосующий -->
+    <div class="dir-panel" id="dir">
+      <button class="dir-btn" onclick="chooseDir(-1)">
+        <svg viewBox="0 0 26 14"><path d="M24 7H3M8 2L2 7l6 5"/></svg>
+        налево
+      </button>
+      <button class="dir-btn" onclick="chooseDir(1)">
+        направо
+        <svg viewBox="0 0 26 14"><path d="M2 7h21M18 2l6 5-6 5"/></svg>
+      </button>
+    </div>
+
     <div class="events">
       <button onclick="addEvent('Вбивство')">Вбивство</button>
       <button onclick="addEvent('Перевірка')">Перевірка</button>
-      <button class="primary" onclick="addEvent('Голосування')">Голосування</button>
+      <button class="primary" onclick="startVoting()">Голосування</button>
       <button onclick="addEvent('Вибування')">Вибування</button>
       <button onclick="undo()">Відмінити</button>
     </div>
@@ -274,7 +302,7 @@
 
 <script>
   // ВСТАВЬТЕ СЮДА ссылку на развертывание Apps Script (заканчивается на /exec)
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxSNHxScqSLnD8zrvBtKqUoOlrgXDgSMgy0jVQbgLbxt304BQdgGM9Q-45c9j2BNKq2Xw/exec';
+  const API_URL = 'ВСТАВЬТЕ_ССЫЛКУ_EXEC';
   const GAME_ID = 'game-1';
 
   const tg = window.Telegram?.WebApp;
@@ -283,6 +311,7 @@
   // ники и роли пока демонстрационные, потом ведущая будет вводить их сама
   const players = ["Ник1","Ник2","Ник3","Ник4","Ник5","Ник6","Ник7","Ник8","Ник9","Ник10"];
   const demoRoles = ["Мафія","Мирний","Шериф","Мирний","Дон","Лікар","Мирний","Мафія","Мирний","Мирний"];
+  const N = players.length;
 
   const history = [];
   const out = new Set();
@@ -290,19 +319,23 @@
   let turn = 0;
   let rolesOpen = false;
 
+  // голосование
+  // stage: idle (не идет), first (первый голосует сам), dir (стрелки), rest (голоса по кругу)
+  let stage = 'idle';
+  let voteStart = null;
+  let voteOrder = [];
+  let voteIdx = 0;
+
   // места по овалу: сверху, по часовой стрелке
   const table = document.getElementById("table");
   const CX = 170, CY = 180, RX = 125, RY = 140;
 
   players.forEach((name, i) => {
-    const angle = (-Math.PI / 2) + (2 * Math.PI * i) / players.length;
-    const x = CX + RX * Math.cos(angle);
-    const y = CY + RY * Math.sin(angle);
-
+    const angle = (-Math.PI / 2) + (2 * Math.PI * i) / N;
     const seat = document.createElement("div");
     seat.className = "seat";
-    seat.style.left = x + "px";
-    seat.style.top = y + "px";
+    seat.style.left = (CX + RX * Math.cos(angle)) + "px";
+    seat.style.top = (CY + RY * Math.sin(angle)) + "px";
     seat.innerHTML =
       `<div class="dot">${i + 1}</div>` +
       `<div class="name">${name}</div>` +
@@ -311,7 +344,8 @@
     table.appendChild(seat);
   });
 
-  // глаз: перечеркнут = роли скрыты, без перечеркивания = роли видны
+  const seats = () => document.querySelectorAll(".seat");
+
   function toggleEye() {
     rolesOpen = !rolesOpen;
     table.classList.toggle("show-roles", rolesOpen);
@@ -324,21 +358,99 @@
     el.classList.add("selected");
   }
 
+  function clearVoter() {
+    seats().forEach(s => s.classList.remove("voter"));
+  }
+
+  function highlightVoter(idx) {
+    clearVoter();
+    if (idx === null || idx === undefined) return;
+    seats()[idx].classList.add("voter");
+    document.getElementById("voter-name").textContent = players[idx];
+  }
+
+  function showVotePanel(show) {
+    document.getElementById("vote").classList.toggle("open", show);
+  }
+
+  function showDirPanel(show) {
+    document.getElementById("dir").classList.toggle("open", show);
+  }
+
+  // старт: ведущая выбирает того, кто первый поднял руку
+  function startVoting() {
+    if (stage !== 'idle') { setStatus("голосование уже идет"); return; }
+    if (selected === null) { setStatus("сначала выберите первого голосующего"); return; }
+    stage = 'first';
+    voteStart = selected;
+    voteOrder = [];
+    voteIdx = 0;
+    highlightVoter(voteStart);
+    showDirPanel(false);
+    showVotePanel(true);
+    recordEvent("Голосование начато", voteStart);
+    setStatus("первый голосующий: " + players[voteStart] + ". после его голоса выберите направление");
+  }
+
+  // кнопка «голос отдан»: сначала голос первого, потом голоса по кругу
+  async function voteDone() {
+    if (stage === 'first') {
+      await recordEvent("Голос", voteStart);
+      stage = 'dir';
+      clearVoter();
+      showVotePanel(false);
+      showDirPanel(true);
+      setStatus("выберите направление: налево или направо");
+      return;
+    }
+    if (stage === 'rest') {
+      const who = voteOrder[voteIdx];
+      await recordEvent("Голос", who);
+      voteIdx++;
+      if (voteIdx < voteOrder.length) {
+        highlightVoter(voteOrder[voteIdx]);
+        setStatus("голосует: " + players[voteOrder[voteIdx]]);
+      } else {
+        await finishVoting();
+      }
+    }
+  }
+
+  // стрелки: dir = -1 налево, dir = 1 направо
+  function chooseDir(dir) {
+    if (stage !== 'dir') return;
+    voteOrder = [];
+    for (let k = 1; k < N; k++) {
+      const idx = (((voteStart + dir * k) % N) + N) % N;
+      if (!out.has(idx)) voteOrder.push(idx);
+    }
+    showDirPanel(false);
+    if (voteOrder.length === 0) { finishVoting(); return; }
+    stage = 'rest';
+    voteIdx = 0;
+    highlightVoter(voteOrder[0]);
+    showVotePanel(true);
+    setStatus((dir > 0 ? "направо" : "налево") + ". голосует: " + players[voteOrder[0]]);
+  }
+
+  async function finishVoting() {
+    stage = 'idle';
+    clearVoter();
+    showVotePanel(false);
+    showDirPanel(false);
+    voteOrder = [];
+    voteIdx = 0;
+    await recordEvent("Голосование завершено", null);
+    setStatus("голосование завершено");
+  }
+
   async function addEvent(type) {
     if (selected === null) { setStatus("выберите игрока"); return; }
-    turn++;
-    const event = {
-      action: 'addEvent', gameId: GAME_ID, turn: turn,
-      day: 1, phase: 'день', type: type,
-      who: players[selected], target: ''
-    };
-    history.push({ type, player: selected });
+    await recordEvent(type, selected);
     if (type === "Вибування") {
       out.add(selected);
-      document.querySelectorAll(".seat")[selected].classList.add("out");
+      seats()[selected].classList.add("out");
     }
-    renderLog();
-    await send(event);
   }
 
   async function undo() {
@@ -346,11 +458,23 @@
     if (!last) return;
     if (last.type === "Вибування") {
       out.delete(last.player);
-      document.querySelectorAll(".seat")[last.player].classList.remove("out");
+      seats()[last.player].classList.remove("out");
     }
     turn--;
     renderLog();
     await send({ action: 'undo', gameId: GAME_ID });
+  }
+
+  // записываем событие в историю, на экран и в таблицу
+  async function recordEvent(type, who) {
+    turn++;
+    history.push({ type, player: who });
+    renderLog();
+    await send({
+      action: 'addEvent', gameId: GAME_ID, turn: turn,
+      day: 1, phase: 'день', type: type,
+      who: who === null ? '' : players[who], target: ''
+    });
   }
 
   async function send(data) {
@@ -373,7 +497,7 @@
 
   function renderLog() {
     document.getElementById("log").innerHTML = history
-      .map((h, n) => `${n + 1}. ${h.type}: ${players[h.player]}`)
+      .map((h, n) => `${n + 1}. ${h.type}${h.player === null ? '' : ': ' + players[h.player]}`)
       .join("<br>");
   }
 </script>
