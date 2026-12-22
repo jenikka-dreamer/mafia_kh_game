@@ -1,629 +1,222 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Mafia Kharkiv — Модуль ведучої</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-  :root {
-    --gold: #e7b84f;
-    --gold-hi: #fff0b8;
-    --wine: #24070c;
-    --text: #f5e6bd;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    color: var(--text);
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    background: radial-gradient(ellipse at top, #3d0b14 0%, #190509 58%, #090204 100%);
-    padding: calc(10px + env(safe-area-inset-top, 0px)) 10px calc(18px + env(safe-area-inset-bottom, 0px));
-    position: relative;
-  }
-  body.night {
-    background: radial-gradient(ellipse at top, #171b33 0%, #0b0e1d 58%, #04050d 100%);
-  }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: url('logo.jpg') center 45% / 76% no-repeat;
-    opacity: 0.08;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .hidden { display: none !important; }
+const API_URL = 'https://script.google.com/macros/s/AKfycbxT6YcxvUrHQTpHzt6fZRC0gSxh73wu5jSYy6J3S0pdhmKz7X5z-mqvkDyv5Ss8dlJECQ/exec';
 
-  .app {
-    position: relative;
-    z-index: 1;
-    max-width: 460px;
-    margin: 0 auto;
-    border: 1.5px solid var(--gold);
-    border-radius: 18px;
-    padding: 14px 12px 18px;
-    background: linear-gradient(180deg, rgba(58,10,18,0.62), rgba(10,2,4,0.92));
-    box-shadow: 0 0 26px rgba(231,184,79,0.25);
-  }
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .title {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 14px;
-    letter-spacing: 2px;
-    color: var(--gold);
-    text-align: center;
-    flex: 1;
-  }
-  .icon-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 1px solid var(--gold);
-    background: radial-gradient(circle, #4a1219, #1a0508);
-    color: var(--gold);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    flex: 0 0 42px;
+let currentGameId = null;
+let scoreEvents = []; // накопичуємо { playerNick, points, reason } для запису в "Баллы"
+
+async function apiPost(payload) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  return res.json();
+}
+
+function addGameScore(nick, pts, reason = '') {
+  if (!nick || !pts) return;
+  gameScores[nick] = (gameScores[nick] || 0) + pts;
+  scoreEvents.push({ playerNick: nick, points: pts, reason });
+}
+
+async function loginHost() {
+  const host = document.getElementById('loginNick').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const statusEl = document.getElementById('authStatus');
+  if (!host || !pass) {
+    statusEl.textContent = 'Введіть нік і пароль';
+    return;
   }
 
-  .setup-bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 10px;
-  }
-  .setup-bar input {
-    padding: 8px 10px;
-    border-radius: 10px;
-    border: 1px solid rgba(231,184,79,0.65);
-    background: rgba(20,5,8,0.92);
-    color: var(--text);
-    font-size: 14px;
-  }
-  .setup-bar input[type="number"] { width: 84px; text-align: center; }
-
-  .table-wrap {
-    position: relative;
-    border-radius: 999px;
-    padding: 20px 10px;
-    border: 1px solid rgba(231,184,79,0.45);
-    background: radial-gradient(ellipse at center, rgba(231,184,79,0.08), rgba(24,5,9,0.75) 75%);
-    box-shadow: inset 0 0 36px rgba(0,0,0,0.65);
-  }
-  .table-wrap::before {
-    content: "";
-    position: absolute;
-    inset: 14% 22%;
-    background: url('logo.jpg') center / contain no-repeat;
-    opacity: 0.14;
-    pointer-events: none;
-  }
-  .grid {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
-    gap: 8px;
-  }
-  .seat {
-    border-radius: 22px;
-    border: 1px solid rgba(231,184,79,0.6);
-    background: radial-gradient(circle at top, #3b1018, #160407);
-    padding: 8px 5px;
-    text-align: center;
-    cursor: pointer;
-    min-height: 64px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-  }
-  .seat.selected {
-    border-color: var(--gold-hi);
-    box-shadow: 0 0 14px rgba(255,220,120,0.75);
-  }
-  .seat.out { opacity: 0.38; }
-  .seat.out .nick { text-decoration: line-through; }
-  .nick {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .role {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: 12px;
-    color: var(--gold);
-    display: none;
-  }
-  .show-roles .role, .setup-mode .role { display: block; }
-
-  .editor {
-    margin-top: 10px;
-    border: 1px solid rgba(231,184,79,0.55);
-    border-radius: 12px;
-    padding: 10px;
-    background: rgba(20,5,8,0.92);
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .editor input, .editor select {
-    flex: 1 1 120px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    border: 1px solid rgba(231,184,79,0.5);
-    background: #120306;
-    color: var(--text);
-    font-size: 14px;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    justify-content: center;
-    margin-top: 12px;
-  }
-  button {
-    padding: 8px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--gold);
-    background: rgba(28,6,10,0.92);
-    color: var(--text);
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 11px;
-    cursor: pointer;
-  }
-  button.primary {
-    background: linear-gradient(180deg, #f7d77a, #c8901e);
-    color: #1a0508;
-    font-weight: 700;
-    border-color: var(--gold-hi);
-  }
-  .status {
-    margin-top: 10px;
-    text-align: center;
-    font-size: 15px;
-    color: var(--gold-hi);
-    min-height: 22px;
-  }
-  .elim-role {
-    text-align: center;
-    font-size: 14px;
-    color: var(--gold);
-    min-height: 18px;
-  }
-  .panel {
-    margin-top: 12px;
-    border: 1px solid rgba(231,184,79,0.45);
-    border-radius: 12px;
-    padding: 10px;
-    background: rgba(16,4,7,0.85);
-  }
-  .score-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 5px 4px;
-    border-bottom: 1px solid rgba(231,184,79,0.18);
-    font-size: 15px;
-  }
-</style>
-</head>
-<body>
-<div class="app">
-  <!-- ЕКРАН 1: СТАРТ -->
-  <section id="setupScreen">
-    <div class="topbar">
-      <div class="title">ПОЧАТОК ГРИ</div>
-    </div>
-    <div class="setup-bar">
-      <input type="date" id="gameDate">
-      <input type="number" id="playerCount" min="5" max="30" value="15" aria-label="Кількість гравців">
-      <button onclick="applyCount()">Створити</button>
-      <button onclick="randomRoles()">Рандом ролі</button>
-    </div>
-
-    <div class="table-wrap setup-mode">
-      <div class="grid" id="setupGrid"></div>
-    </div>
-
-    <div class="editor hidden" id="editor">
-      <input id="nickInput" placeholder="Нік гравця" maxlength="20">
-      <select id="roleSelect"></select>
-      <button class="primary" onclick="savePlayer()">Зберегти</button>
-    </div>
-
-    <div class="actions">
-      <button class="primary" onclick="startFirstNight()">Почати гру (1-ша ніч)</button>
-      <button onclick="showEveningSummary()">Ігровий вечір закінчено</button>
-    </div>
-    <div class="status" id="setupStatus"></div>
-  </section>
-
-  <!-- ЕКРАН 2: ГРА -->
-  <section id="gameScreen" class="hidden">
-    <div class="topbar">
-      <button class="icon-btn" onclick="backToSetup()" aria-label="Налаштування">←</button>
-      <div class="title" id="phaseTitle">НІЧ 1</div>
-      <button class="icon-btn" id="eyeBtn" onclick="toggleEye()" aria-label="Показати або приховати ролі">
-        <svg width="22" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.7">
-          <path d="M1.5 8 Q12 -2 22.5 8 Q12 18 1.5 8 Z"/>
-          <circle cx="12" cy="8" r="3"/>
-          <line id="eyeSlash" x1="3" y1="1.5" x2="21" y2="14.5" stroke-width="1.9"/>
-        </svg>
-      </button>
-    </div>
-
-    <div class="table-wrap" id="gameTableWrap">
-      <div class="grid" id="gameGrid"></div>
-    </div>
-
-    <div class="actions" id="nightActions">
-      <button onclick="setNight('mafia')">Ціль Мафії</button>
-      <button onclick="setNight('doctor')">Лікар</button>
-      <button onclick="setNight('judge')">Суддя</button>
-      <button onclick="setNight('kat')">Прив'язати Ката</button>
-      <button class="primary" onclick="resolveNight()">Завершити ніч</button>
-    </div>
-
-    <div class="actions">
-      <button class="primary" onclick="toggleDayNight()">День / Ніч</button>
-      <button onclick="eliminateManual()">Вибув</button>
-      <button onclick="openFinishGame()">Завершити гру</button>
-    </div>
-
-    <div class="status" id="elimStatus"></div>
-    <div class="elim-role" id="elimRole"></div>
-
-    <div class="panel hidden" id="finishBox">
-      <div class="title" style="margin-bottom:8px;">ХТО ПЕРЕМІГ?</div>
-      <div class="actions" style="margin-top:0;">
-        <button class="primary" onclick="finishGame('citizen')">Мирні</button>
-        <button class="primary" onclick="finishGame('mafia')">Мафія</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ЕКРАН 3: ПІДСУМОК ГРИ / ВЕЧОРА -->
-  <section id="summaryScreen" class="hidden">
-    <div class="topbar">
-      <div class="title" id="summaryTitle">ПІДСУМОК</div>
-    </div>
-    <div class="panel" id="summaryList"></div>
-    <div class="actions">
-      <button class="primary" onclick="newGameKeepEvening()">Нова гра</button>
-      <button onclick="resetEvening()">Новий вечір</button>
-    </div>
-  </section>
-</div>
-
-<script>
-  const ROLES = [
-    { id: 'citizen', name: 'Мирний', team: 'citizen' },
-    { id: 'sheriff', name: 'Шериф', team: 'citizen' },
-    { id: 'doctor', name: 'Лікар', team: 'citizen' },
-    { id: 'judge', name: 'Суддя', team: 'citizen' },
-    { id: 'kat', name: 'Кат', team: 'citizen' },
-    { id: 'queen', name: 'Королева', team: 'citizen' },
-    { id: 'phoenix', name: 'Фенікс', team: 'citizen' },
-    { id: 'heir', name: 'Спадкоємець', team: 'citizen' },
-    { id: 'seer', name: 'Провидець', team: 'citizen' },
-    { id: 'mafia', name: 'Мафія', team: 'mafia' },
-    { id: 'don', name: 'Дон мафії', team: 'mafia' },
-    { id: 'widow', name: 'Вдова мафії', team: 'mafia' },
-    { id: 'lawyer', name: 'Адвокат', team: 'mafia' }
-  ];
-  const roleById = id => ROLES.find(r => r.id === id) || ROLES[0];
-
-  const STORAGE_KEY = 'mafia_kharkiv_evening_v3';
-  let evening = { date: '', games: 0, scores: {} };
+  statusEl.textContent = 'Перевірка входу...';
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (saved && saved.scores) evening = saved;
+    const res = await apiPost({ action: 'login', host, pass });
+    if (!res.ok) {
+      statusEl.textContent = res.error || 'Невірний нік або пароль';
+      return;
+    }
+    currentHost = res.host || host;
+    if (!db.hosts[currentHost]) {
+      db.hosts[currentHost] = { pass, games: 0, citizenWins: 0, mafiaWins: 0, totalPoints: 0, scores: {}, history: [] };
+    }
+    saveDb();
+    document.getElementById('hostBadge').textContent = currentHost;
+    statusEl.textContent = '';
+    showSection('setupScreen');
+    renderSetup();
+  } catch (err) {
+    // резервний вхід, якщо немає зв'язку з Apps Script
+    const localHost = db.hosts[host];
+    if (localHost && localHost.pass === pass) {
+      currentHost = host;
+      document.getElementById('hostBadge').textContent = currentHost;
+      statusEl.textContent = 'Увійшли офлайн (перевірте доступ до таблиці)';
+      showSection('setupScreen');
+      renderSetup();
+    } else {
+      statusEl.textContent = 'Помилка з’єднання: ' + err.message;
+    }
+  }
+}
+
+async function registerHost() {
+  const host = document.getElementById('newHostNick').value.trim();
+  const pass = document.getElementById('newHostPass').value;
+  const statusEl = document.getElementById('authStatus');
+  if (!host || !pass) {
+    statusEl.textContent = 'Вкажіть нік і пароль нової ведучої';
+    return;
+  }
+
+  statusEl.textContent = 'Створення акаунта...';
+  try {
+    const res = await apiPost({ action: 'register', host, pass });
+    if (!res.ok) {
+      statusEl.textContent = res.error || 'Не вдалося створити акаунт';
+      return;
+    }
+    db.hosts[host] = { pass, games: 0, citizenWins: 0, mafiaWins: 0, totalPoints: 0, scores: {}, history: [] };
+    saveDb();
+    document.getElementById('loginNick').value = host;
+    document.getElementById('loginPass').value = pass;
+    await loginHost();
+  } catch (err) {
+    statusEl.textContent = 'Помилка з’єднання: ' + err.message;
+  }
+}
+
+async function syncGameSetupToSheet() {
+  currentGameId = 'g_' + Date.now();
+  scoreEvents = [];
+  const date = document.getElementById('gameDate').value || new Date().toISOString().slice(0, 10);
+  const eveningNum = (db.hosts[currentHost]?.games || 0) + 1;
+
+  try {
+    await apiPost({
+      action: 'saveGameSetup',
+      gameId: currentGameId,
+      date,
+      eveningNum,
+      host: currentHost,
+      day: dayNum,
+      phase: isNight ? 'ніч' : 'день',
+      players: players.map((p, i) => ({
+        id: `${currentGameId}_p${i + 1}`,
+        nick: p.nick,
+        role: p.role
+      }))
+    });
+  } catch (_) {}
+}
+
+async function sendEventToSheet(type, whoIdx, targetIdx = null) {
+  if (!currentGameId) return;
+  turn += 1;
+  try {
+    await apiPost({
+      action: 'addEvent',
+      gameId: currentGameId,
+      turn,
+      day: dayNum,
+      phase: isNight ? 'ніч' : 'день',
+      type,
+      who: whoIdx === null ? '' : (players[whoIdx]?.nick || ''),
+      target: targetIdx === null ? '' : (players[targetIdx]?.nick || '')
+    });
+  } catch (_) {}
+}
+
+async function finishGame(winner) {
+  document.getElementById('finishBox').classList.add('hidden');
+  players.forEach(p => {
+    if (roleById(p.role).team === winner) {
+      addGameScore(p.nick, 5, winner === 'mafia' ? 'перемога мафії' : 'перемога мирних');
+    }
+  });
+
+  const host = db.hosts[currentHost];
+  let gameTotalPts = 0;
+  Object.entries(gameScores).forEach(([nick, pts]) => {
+    host.scores[nick] = (host.scores[nick] || 0) + pts;
+    gameTotalPts += pts;
+  });
+  host.games += 1;
+  if (winner === 'mafia') host.mafiaWins += 1; else host.citizenWins += 1;
+  host.totalPoints += gameTotalPts;
+  host.history.unshift({
+    date: document.getElementById('gameDate').value || new Date().toISOString().slice(0, 10),
+    winner,
+    playersCount: players.length,
+    points: gameTotalPts
+  });
+  saveDb();
+
+  try {
+    await apiPost({
+      action: 'finishGame',
+      gameId: currentGameId,
+      host: currentHost,
+      winner,
+      scoreItems: scoreEvents
+    });
   } catch (_) {}
 
-  function saveEvening() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(evening)); } catch (_) {}
-  }
+  openStats('players');
+}
 
-  document.getElementById('gameDate').value =
-    evening.date || new Date().toISOString().slice(0, 10);
+async function openStats(tab) {
+  document.body.classList.remove('night');
+  showSection('statsScreen');
+  ['players', 'hosts', 'history'].forEach(t => {
+    document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
+  });
 
-  document.getElementById('roleSelect').innerHTML =
-    ROLES.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+  const body = document.getElementById('statsBody');
+  body.innerHTML = '<div class="muted">Оновлення статистики...</div>';
 
-  let players = Array.from({ length: 15 }, (_, i) => ({
-    nick: `Гравець ${i + 1}`,
-    role: 'citizen',
-    out: false
-  }));
-  let editIdx = null;
-  let selectedIdx = null;
-  let isNight = true;
-  let dayNum = 1;
-  let firstNightDone = false;
-  let rolesVisible = false;
-  let night = { mafia: null, doctor: null, judge: null };
-  let katTarget = null;
-  let gameScores = {};
-
-  function addGameScore(nick, pts) {
-    if (!nick || !pts) return;
-    gameScores[nick] = (gameScores[nick] || 0) + pts;
-  }
-
-  function applyCount() {
-    let n = parseInt(document.getElementById('playerCount').value, 10);
-    if (isNaN(n) || n < 5) n = 5;
-    if (n > 30) n = 30;
-    document.getElementById('playerCount').value = n;
-    players = Array.from({ length: n }, (_, i) => ({
-      nick: players[i]?.nick || `Гравець ${i + 1}`,
-      role: players[i]?.role || 'citizen',
-      out: false
-    }));
-    editIdx = null;
-    document.getElementById('editor').classList.add('hidden');
-    renderSetup();
-  }
-
-  function randomRoles() {
-    const base = ['don', 'widow', 'lawyer', 'sheriff', 'doctor', 'judge', 'kat', 'queen', 'phoenix', 'heir', 'seer'];
-    const mafiaExtra = Math.max(1, Math.floor(players.length / 5));
-    const deck = [];
-    for (let i = 0; i < mafiaExtra; i++) deck.push('mafia');
-    base.forEach(r => { if (deck.length < players.length) deck.push(r); });
-    while (deck.length < players.length) deck.push('citizen');
-    deck.sort(() => Math.random() - 0.5);
-    players.forEach((p, i) => { p.role = deck[i]; });
-    renderSetup();
-  }
-
-  function renderSetup() {
-    const grid = document.getElementById('setupGrid');
-    grid.innerHTML = '';
-    players.forEach((p, i) => {
-      const el = document.createElement('div');
-      el.className = 'seat' + (editIdx === i ? ' selected' : '');
-      el.innerHTML = `<div class="nick">${p.nick}</div><div class="role">${roleById(p.role).name}</div>`;
-      el.onclick = () => {
-        editIdx = i;
-        document.getElementById('nickInput').value = p.nick;
-        document.getElementById('roleSelect').value = p.role;
-        document.getElementById('editor').classList.remove('hidden');
-        renderSetup();
-      };
-      grid.appendChild(el);
-    });
-    document.getElementById('setupStatus').textContent = `Гравців: ${players.length}`;
-  }
-
-  function savePlayer() {
-    if (editIdx === null) return;
-    players[editIdx].nick = document.getElementById('nickInput').value.trim() || `Гравець ${editIdx + 1}`;
-    players[editIdx].role = document.getElementById('roleSelect').value;
-    document.getElementById('editor').classList.add('hidden');
-    editIdx = null;
-    renderSetup();
-  }
-
-  function startFirstNight() {
-    evening.date = document.getElementById('gameDate').value;
-    saveEvening();
-    players.forEach(p => { p.out = false; });
-    selectedIdx = null;
-    isNight = true;
-    dayNum = 1;
-    firstNightDone = false;
-    rolesVisible = false;
-    night = { mafia: null, doctor: null, judge: null };
-    katTarget = null;
-    gameScores = {};
-    players.forEach(p => { gameScores[p.nick] = 0; });
-
-    document.getElementById('setupScreen').classList.add('hidden');
-    document.getElementById('summaryScreen').classList.add('hidden');
-    document.getElementById('gameScreen').classList.remove('hidden');
-    document.getElementById('elimStatus').textContent = 'Перша ніч: роздача ролей';
-    document.getElementById('elimRole').textContent = '';
-    updatePhaseUI();
-    renderGame();
-  }
-
-  function backToSetup() {
-    document.getElementById('gameScreen').classList.add('hidden');
-    document.getElementById('setupScreen').classList.remove('hidden');
-    document.body.classList.remove('night');
-    renderSetup();
-  }
-
-  function renderGame() {
-    const grid = document.getElementById('gameGrid');
-    grid.innerHTML = '';
-    players.forEach((p, i) => {
-      const el = document.createElement('div');
-      el.className = 'seat' + (selectedIdx === i ? ' selected' : '') + (p.out ? ' out' : '');
-      el.innerHTML = `<div class="nick">${p.nick}</div><div class="role">${roleById(p.role).name}</div>`;
-      el.onclick = () => { selectedIdx = i; renderGame(); };
-      grid.appendChild(el);
-    });
-    document.getElementById('gameTableWrap').classList.toggle('show-roles', rolesVisible);
-    document.getElementById('eyeSlash').style.display = rolesVisible ? 'none' : 'block';
-  }
-
-  function toggleEye() {
-    rolesVisible = !rolesVisible;
-    renderGame();
-  }
-
-  function updatePhaseUI() {
-    document.body.classList.toggle('night', isNight);
-    document.getElementById('phaseTitle').textContent = isNight ? `НІЧ ${dayNum}` : `ДЕНЬ ${dayNum}`;
-    document.getElementById('nightActions').classList.toggle('hidden', !isNight);
-  }
-
-  function toggleDayNight() {
-    if (isNight) {
-      isNight = false;
-      firstNightDone = true;
-      document.getElementById('elimStatus').textContent =
-        dayNum === 1 ? 'Перший день: вітання та обговорення' : `День ${dayNum}: обговорення`;
-      document.getElementById('elimRole').textContent = '';
-    } else {
-      dayNum += 1;
-      isNight = true;
-      night = { mafia: null, doctor: null, judge: null };
-      document.getElementById('elimStatus').textContent = `Ніч ${dayNum}`;
-      document.getElementById('elimRole').textContent = '';
-    }
-    updatePhaseUI();
-  }
-
-  function setNight(type) {
-    if (selectedIdx === null) {
-      document.getElementById('elimStatus').textContent = 'Оберіть гравця за столом';
-      return;
-    }
-    if (type === 'kat') {
-      katTarget = selectedIdx;
-      document.getElementById('elimStatus').textContent = 'Ціль Ката прив’язано';
-      return;
-    }
-    night[type] = selectedIdx;
-    document.getElementById('elimStatus').textContent = `Відмічено: ${players[selectedIdx].nick}`;
-  }
-
-  function resolveNight() {
-    const doctorPlayer = players.find(p => p.role === 'doctor');
-    const docTarget = night.doctor;
-    const mafiaTarget = night.mafia;
-    const judgeTarget = night.judge;
-
-    if (doctorPlayer && docTarget !== null && !players[docTarget].out) {
-      const target = players[docTarget];
-      if (target.role === 'sheriff' && docTarget === mafiaTarget) {
-        addGameScore(doctorPlayer.nick, 5);
-      } else if (roleById(target.role).team === 'citizen' && docTarget === mafiaTarget) {
-        addGameScore(doctorPlayer.nick, 3);
-      } else if (roleById(target.role).team === 'citizen') {
-        addGameScore(doctorPlayer.nick, 1);
+  try {
+    const remote = await apiPost({ action: 'getStats' });
+    if (remote && remote.ok) {
+      if (remote.hosts) {
+        Object.entries(remote.hosts).forEach(([name, st]) => {
+          db.hosts[name] = Object.assign(
+            { pass: '', scores: {}, history: [] },
+            db.hosts[name] || {},
+            st
+          );
+        });
       }
+      if (remote.scoresByHost) {
+        Object.entries(remote.scoresByHost).forEach(([name, sc]) => {
+          if (!db.hosts[name]) db.hosts[name] = { pass: '', games: 0, citizenWins: 0, mafiaWins: 0, totalPoints: 0, scores: {}, history: [] };
+          db.hosts[name].scores = sc;
+        });
+      }
+      if (Array.isArray(remote.history) && db.hosts[currentHost]) {
+        db.hosts[currentHost].history = remote.history.filter(h => h.host === currentHost);
+      }
+      saveDb();
     }
+  } catch (_) {}
 
-    const dead = new Set();
-    if (mafiaTarget !== null && mafiaTarget !== docTarget) dead.add(mafiaTarget);
-    if (judgeTarget !== null && judgeTarget !== docTarget) dead.add(judgeTarget);
+  const host = db.hosts[currentHost] || { games: 0, citizenWins: 0, mafiaWins: 0, totalPoints: 0, scores: {}, history: [] };
 
-    // Кат: якщо Кат вибуває (навіть від Мафії), його ціль вибуває завжди, навіть якщо її лікував Лікар
-    const katDead = [...dead].some(i => players[i].role === 'kat');
-    if (katDead && katTarget !== null) dead.add(katTarget);
-
-    const list = [...dead].filter(i => !players[i].out);
-    list.forEach(i => { players[i].out = true; });
-    showEliminated(list);
-
-    isNight = false;
-    firstNightDone = true;
-    updatePhaseUI();
-    renderGame();
-  }
-
-  function eliminateManual() {
-    if (selectedIdx === null) return;
-    const list = [];
-    if (!players[selectedIdx].out) {
-      players[selectedIdx].out = true;
-      list.push(selectedIdx);
-    }
-    if (players[selectedIdx].role === 'kat' && katTarget !== null && !players[katTarget].out) {
-      players[katTarget].out = true;
-      list.push(katTarget);
-    }
-    showEliminated(list);
-    renderGame();
-  }
-
-  function showEliminated(indices) {
-    if (!indices.length) {
-      document.getElementById('elimStatus').textContent = 'Ніхто не вибув';
-      document.getElementById('elimRole').textContent = '';
-      return;
-    }
-    document.getElementById('elimStatus').textContent =
-      indices.map(i => `Вибув ${players[i].nick}`).join(', ');
-    document.getElementById('elimRole').textContent =
-      indices.map(i => `${players[i].nick}: ${roleById(players[i].role).name}`).join(' | ');
-  }
-
-  function openFinishGame() {
-    document.getElementById('finishBox').classList.remove('hidden');
-  }
-
-  function finishGame(winner) {
-    document.getElementById('finishBox').classList.add('hidden');
-    players.forEach(p => {
-      if (roleById(p.role).team === winner) addGameScore(p.nick, 5);
-    });
-    Object.entries(gameScores).forEach(([nick, pts]) => {
-      evening.scores[nick] = (evening.scores[nick] || 0) + pts;
-    });
-    evening.games += 1;
-    saveEvening();
-
-    const sorted = Object.entries(gameScores).sort((a, b) => b[1] - a[1]);
-    renderSummary(`Підсумок гри #${evening.games} (перемога: ${winner === 'mafia' ? 'Мафія' : 'Мирні'})`, sorted);
-  }
-
-  function showEveningSummary() {
-    const sorted = Object.entries(evening.scores).sort((a, b) => b[1] - a[1]);
-    renderSummary(`Підсумок вечора (${evening.date || 'без дати'}, ігор: ${evening.games})`, sorted);
-  }
-
-  function renderSummary(title, entries) {
-    document.getElementById('setupScreen').classList.add('hidden');
-    document.getElementById('gameScreen').classList.add('hidden');
-    document.getElementById('summaryScreen').classList.remove('hidden');
-    document.body.classList.remove('night');
-    document.getElementById('summaryTitle').textContent = title;
-    document.getElementById('summaryList').innerHTML = entries.length
-      ? entries.map(([nick, pts], i) =>
-          `<div class="score-row"><span>${i + 1}. ${nick}</span><strong>${pts} б.</strong></div>`
+  if (tab === 'players') {
+    const sorted = Object.entries(host.scores || {}).sort((a, b) => b[1] - a[1]);
+    body.innerHTML = `<div class="muted" style="margin-bottom:6px;">Ведуча: <b>${currentHost}</b> · Ігор: ${host.games}</div>` +
+      (sorted.length
+        ? sorted.map(([nick, pts], i) => `<div class="row-item"><span>${i + 1}. ${nick}</span><strong>${pts} б.</strong></div>`).join('')
+        : '<div class="muted">Ще немає збережених балів</div>');
+  } else if (tab === 'hosts') {
+    const list = Object.entries(db.hosts).sort((a, b) => b[1].games - a[1].games);
+    body.innerHTML = list.map(([nick, h]) =>
+      `<div class="row-item"><span><b>${nick}</b><br><span class="muted">Мирні: ${h.citizenWins || 0} · Мафія: ${h.mafiaWins || 0}</span></span><strong>${h.games || 0} ігор · ${h.totalPoints || 0} б.</strong></div>`
+    ).join('');
+  } else {
+    const hist = host.history || [];
+    body.innerHTML = hist.length
+      ? hist.slice(0, 20).map((g, i) =>
+          `<div class="row-item"><span>#${hist.length - i} · ${g.date} (${g.playersCount || '?'} грав.)</span><strong>${g.winner === 'mafia' ? 'Мафія' : 'Мирні'} · ${g.points || 0} б.</strong></div>`
         ).join('')
-      : '<div>Ще немає збережених балів</div>';
+      : '<div class="muted">Історія ігор порожня</div>';
   }
-
-  function newGameKeepEvening() {
-    document.getElementById('summaryScreen').classList.add('hidden');
-    document.getElementById('setupScreen').classList.remove('hidden');
-    renderSetup();
-  }
-
-  function resetEvening() {
-    evening = { date: document.getElementById('gameDate').value, games: 0, scores: {} };
-    saveEvening();
-    showEveningSummary();
-  }
-
-  renderSetup();
-</script>
-</body>
-</html>
+}
