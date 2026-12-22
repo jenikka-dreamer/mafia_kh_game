@@ -36,6 +36,22 @@
     z-index: 0;
   }
   .hidden { display: none !important; }
+  .phase-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
+    background: rgba(26,5,8,0.9);
+    color: var(--text);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+  body.night {
+    background: radial-gradient(ellipse at top, #15182e 0%, #0a0c1a 50%, #04050c 100%);
+  }
+  body.night .day { color: #9fb2ff; text-shadow: 0 0 10px rgba(120,150,255,0.6); }
+  body.night .frame { border-color: #7f97e0; box-shadow: 0 0 22px rgba(120,150,255,0.25); }
 
   .wrap { position: relative; z-index: 1; max-width: 380px; margin: 0 auto; padding: 14px; }
   .frame {
@@ -383,7 +399,7 @@
         <button class="round-btn" aria-label="назад до підготовки" onclick="backToSetup()">
           <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 8H3M8 2L2 8l6 6"/></svg>
         </button>
-        <div class="day">ДЕНЬ 1</div>
+        <div class="day" id="phaseLabel">ДЕНЬ 1</div>
         <button class="round-btn" id="eye" aria-label="показати або сховати ролі" onclick="toggleEye()">
           <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
             <path d="M1.5 8 Q12 -2 22.5 8 Q12 18 1.5 8 Z"/>
@@ -391,6 +407,9 @@
             <line id="eye-slash" x1="3" y1="1.5" x2="21" y2="14.5" stroke-width="1.8"/>
           </svg>
         </button>
+      </div>
+      <div class="actions">
+        <button class="phase-btn" id="phaseBtn" onclick="togglePhase()">перейти до ночі</button>
       </div>
       <div class="table" id="gameTable"><div class="table-oval"></div></div>
       <div class="events">
@@ -484,6 +503,10 @@
   let voteStart = null;
   let voteOrder = [];
   let voteIdx = 0;
+
+  // фаза: день или ночь, номер дня
+  let phase = 'день';
+  let day = 1;
 
   let modalSeat = null;
   let modalRole = null;
@@ -606,6 +629,7 @@
     gameSeats = built.seats;
     gameDots = built.dots;
     renderGame();
+    renderPhase();
     document.getElementById('setup').classList.add('hidden');
     document.getElementById('game').classList.remove('hidden');
     setStatus('игра начата. выберите место или нажмите «голосування»');
@@ -779,13 +803,34 @@
     await send({ action: 'undo', gameId: GAME_ID });
   }
 
+  function renderPhase() {
+    document.getElementById('phaseLabel').textContent =
+      (phase === 'день' ? 'ДЕНЬ ' : 'НІЧ ') + day;
+    document.getElementById('phaseBtn').textContent =
+      phase === 'день' ? 'перейти до ночі' : 'перейти до дня';
+    document.body.classList.toggle('night', phase === 'ніч');
+  }
+
+  async function togglePhase() {
+    if (stage !== 'idle') { setStatus('спершу завершіть голосування'); return; }
+    if (phase === 'день') {
+      phase = 'ніч';
+      await recordEvent('Початок ночі ' + day, null);
+    } else {
+      phase = 'день';
+      day++;
+      await recordEvent('Початок дня ' + day, null);
+    }
+    renderPhase();
+  }
+
   async function recordEvent(type, who) {
     turn++;
     history.push({ type, player: who });
     renderLog();
     await send({
       action: 'addEvent', gameId: GAME_ID, turn: turn,
-      day: 1, phase: 'день', type: type,
+      day: day, phase: phase, type: type,
       who: who === null ? '' : players[who].nick, target: ''
     });
   }
