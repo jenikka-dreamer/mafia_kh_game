@@ -64,15 +64,6 @@
     text-align: center;
     flex: 1;
   }
-  .host-badge {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 11px;
-    color: var(--gold-hi);
-    border: 1px solid rgba(231,184,79,0.55);
-    border-radius: 999px;
-    padding: 4px 10px;
-    background: rgba(26,5,8,0.85);
-  }
   .icon-btn {
     width: 42px;
     height: 42px;
@@ -93,7 +84,6 @@
     background: rgba(16,4,7,0.88);
     margin-top: 10px;
   }
-  .field-col { display: flex; flex-direction: column; gap: 8px; }
   .setup-bar, .editor {
     display: flex;
     gap: 8px;
@@ -189,10 +179,6 @@
     font-weight: 700;
     border-color: var(--gold-hi);
   }
-  button.active {
-    background: rgba(231,184,79,0.25);
-    border-color: var(--gold-hi);
-  }
   .status {
     margin-top: 10px;
     text-align: center;
@@ -219,37 +205,10 @@
 </head>
 <body>
 <div class="app">
-  <!-- ЕКРАН 0: ВХІД ВЕДУЧОЇ -->
-  <section id="authScreen">
-    <div class="topbar">
-      <div class="title">ВХІД ВЕДУЧОЇ</div>
-    </div>
-    <div class="card field-col">
-      <input id="loginNick" placeholder="Нік ведучої (напр. ведуча_1)" autocomplete="username">
-      <input id="loginPass" type="password" placeholder="Пароль" autocomplete="current-password">
-      <button class="primary" onclick="loginHost()">Увійти</button>
-      <div class="status" id="authStatus"></div>
-    </div>
-
-    <div class="card">
-      <div class="title" style="font-size:12px;margin-bottom:8px;">ДОДАТИ НОВУ ВЕДУЧУ</div>
-      <div class="field-col">
-        <input id="newHostNick" placeholder="Новий нік ведучої">
-        <input id="newHostPass" type="password" placeholder="Пароль для нової ведучої">
-        <button onclick="registerHost()">Створити акаунт ведучої</button>
-      </div>
-      <div class="muted" style="margin-top:8px;">
-        Резервні тести: <b>ведуча_1</b> / <b>1111</b>, <b>ведуча_2</b> / <b>2222</b>
-      </div>
-    </div>
-  </section>
-
   <!-- ЕКРАН 1: СТАРТ -->
-  <section id="setupScreen" class="hidden">
+  <section id="setupScreen">
     <div class="topbar">
-      <span class="host-badge" id="hostBadge"></span>
       <div class="title">ПОЧАТОК ГРИ</div>
-      <button onclick="logoutHost()">Вийти</button>
     </div>
 
     <div class="setup-bar">
@@ -271,7 +230,7 @@
 
     <div class="actions">
       <button class="primary" onclick="startFirstNight()">Почати гру (1-ша ніч)</button>
-      <button onclick="openStats('players')">Статистика та вечір</button>
+      <button onclick="showEveningSummary()">Ігровий вечір закінчено</button>
     </div>
     <div class="status" id="setupStatus"></div>
   </section>
@@ -321,98 +280,7 @@
     </div>
   </section>
 
-  <!-- ЕКРАН 3: СТАТИСТИКА ТА ПІДСУМОК -->
-  <section id="statsScreen" class="hidden">
+  <!-- ЕКРАН 3: ПІДСУМОК ГРИ / ВЕЧОРА -->
+  <section id="summaryScreen" class="hidden">
     <div class="topbar">
-      <div class="title" id="statsTitle">СТАТИСТИКА</div>
-    </div>
-    <div class="actions" style="margin-top:0;">
-      <button id="tabPlayers" class="active" onclick="openStats('players')">Рейтинг гравців</button>
-      <button id="tabHosts" onclick="openStats('hosts')">Ведучі</button>
-      <button id="tabHistory" onclick="openStats('history')">Ігри</button>
-    </div>
-    <div class="card" id="statsBody"></div>
-    <div class="actions">
-      <button class="primary" onclick="newGameKeepEvening()">Нова гра</button>
-      <button onclick="backToSetup()">До столу</button>
-      <button onclick="resetHostEvening()">Очистити вечір</button>
-    </div>
-  </section>
-</div>
-
-<script>
-  window.addEventListener('error', function (e) {
-    const el = document.getElementById('authStatus') || document.getElementById('setupStatus');
-    if (el) el.textContent = 'Помилка скрипту: ' + e.message;
-  });
-
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxT6YcxvUrHQTpHzt6fZRC0gSxh73wu5jSYy6J3S0pdhmKz7X5z-mqvkDyv5Ss8dlJECQ/exec';
-  const DB_KEY = 'mafia_kharkiv_hosts_db_v2';
-
-  try {
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.ready();
-      window.Telegram.WebApp.expand();
-    }
-  } catch (_) {}
-
-  const ROLES = [
-    { id: 'citizen', name: 'Мирний', team: 'citizen' },
-    { id: 'sheriff', name: 'Шериф', team: 'citizen' },
-    { id: 'doctor', name: 'Лікар', team: 'citizen' },
-    { id: 'judge', name: 'Суддя', team: 'citizen' },
-    { id: 'kat', name: 'Кат', team: 'citizen' },
-    { id: 'queen', name: 'Королева', team: 'citizen' },
-    { id: 'phoenix', name: 'Фенікс', team: 'citizen' },
-    { id: 'heir', name: 'Спадкоємець', team: 'citizen' },
-    { id: 'seer', name: 'Провидець', team: 'citizen' },
-    { id: 'mafia', name: 'Мафія', team: 'mafia' },
-    { id: 'don', name: 'Дон мафії', team: 'mafia' },
-    { id: 'widow', name: 'Вдова мафії', team: 'mafia' },
-    { id: 'lawyer', name: 'Адвокат', team: 'mafia' }
-  ];
-  const roleById = id => ROLES.find(r => r.id === id) || ROLES[0];
-
-  function defaultDb() {
-    return {
-      hosts: {
-        'ведуча_1': { pass: '1111', games: 0, citizenWins: 0, mafiaWins: 0, totalPoints: 0, scores: {}, history: [] },
-        'ведуча_2': { pass: '2222', games: 0, citizenWins: 0, mafiaWins: 0, totalPoints: 0, scores: {}, history: [] }
-      }
-    };
-  }
-
-  let db = defaultDb();
-  try {
-    const raw = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
-    if (raw && raw.hosts) db = raw;
-  } catch (_) {}
-
-  function saveDb() {
-    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (_) {}
-  }
-
-  async function apiPost(payload) {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-    return res.json();
-  }
-
-  let currentHost = null;
-  let currentGameId = null;
-  let turn = 0;
-  let scoreEvents = [];
-
-  function showSection(id) {
-    ['authScreen', 'setupScreen', 'gameScreen', 'statsScreen'].forEach(s => {
-      document.getElementById(s).classList.toggle('hidden', s !== id);
-    });
-  }
-
-  async function loginHost() {
-    const host = document.getElementById('loginNick').value.trim();
-    const pass = document.getElementById('loginPass').value;
-    const statusEl = document.getElementById('authStatus');
+      <div class="title" id="summaryTitle">ПІДСУ
