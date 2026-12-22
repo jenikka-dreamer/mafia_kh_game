@@ -3,83 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Mafia Kharkiv — Модуль ведучого</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Mafia Kharkiv — Стіл</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
     --gold: #e7b84f;
     --gold-hi: #fff0b8;
-    --wine-deep: #1a0508;
     --text: #f3e3b3;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     min-height: 100vh;
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: Georgia, serif;
     color: var(--text);
-    background: radial-gradient(ellipse at top, #3a0a12 0%, #1a0508 50%, #0a0203 100%);
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: radial-gradient(ellipse at top, #3a0a12 0%, #1a0508 55%, #0a0203 100%);
+    padding: env(safe-area-inset-top, 10px) 10px env(safe-area-inset-bottom, 16px);
     position: relative;
   }
+  body.night {
+    background: radial-gradient(ellipse at top, #15182e 0%, #0a0c1a 55%, #04050c 100%);
+  }
+  /* Фоновий логотип на всю сторінку */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
-    background: url('logo.jpg') center 40% / 75% no-repeat;
+    background: url('logo.jpg') center 45% / 75% no-repeat;
     opacity: 0.08;
     pointer-events: none;
     z-index: 0;
   }
-  .hidden { display: none !important; }
-  body.night {
-    background: radial-gradient(ellipse at top, #15182e 0%, #0a0c1a 50%, #04050c 100%);
-  }
-  body.night .day { color: #9fb2ff; text-shadow: 0 0 10px rgba(120,150,255,0.6); }
-  body.night .frame { border-color: #7f97e0; box-shadow: 0 0 22px rgba(120,150,255,0.25); }
 
-  .wrap { position: relative; z-index: 1; max-width: 390px; margin: 0 auto; padding: 12px; }
-  .frame {
+  .app {
     position: relative;
+    z-index: 1;
+    max-width: 390px;
+    margin: 0 auto;
     border: 1.5px solid var(--gold);
     border-radius: 16px;
-    padding: 14px 10px 16px;
-    background: linear-gradient(180deg, rgba(58,10,18,0.55), rgba(10,2,4,0.92));
-    box-shadow: 0 0 22px rgba(231,184,79,0.28), inset 0 0 26px rgba(231,184,79,0.07);
-  }
-  .frame::before {
-    content: "";
-    position: absolute;
-    inset: 5px;
-    border: 0.5px solid rgba(231,184,79,0.45);
-    border-radius: 12px;
-    pointer-events: none;
-  }
-  .logo {
-    display: block;
-    width: 82px;
-    height: 82px;
-    margin: 0 auto 6px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 0 18px rgba(231,184,79,0.45);
+    padding: 14px 10px 18px;
+    background: linear-gradient(180deg, rgba(58,10,18,0.55), rgba(10,2,4,0.88));
+    box-shadow: 0 0 22px rgba(231,184,79,0.28);
   }
 
-  .top {
+  .topbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 6px;
-    gap: 8px;
+    justify-content: space-between;
+    margin-bottom: 10px;
   }
-  .round-btn {
+  .title {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-align: center;
+    flex: 1;
+  }
+  .eye-btn {
     width: 40px;
     height: 40px;
-    flex: 0 0 40px;
     border-radius: 50%;
     border: 1px solid var(--gold);
     background: radial-gradient(circle, #4a1219, #1a0508);
@@ -88,101 +71,88 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 0 10px rgba(231,184,79,0.35);
     padding: 0;
   }
-  .round-btn svg { width: 22px; height: 16px; filter: drop-shadow(0 0 4px rgba(255,220,120,0.6)); }
-  .day {
-    font-size: 13px;
-    letter-spacing: 3px;
-    color: var(--gold);
-    text-shadow: 0 0 10px rgba(231,184,79,0.6);
-    text-align: center;
-    flex: 1;
-  }
 
-  .count-row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin: 6px 0 6px;
-    flex-wrap: wrap;
+  /* Овальний стіл */
+  .table {
+    position: relative;
+    width: 340px;
+    height: 360px;
+    margin: 0 auto;
   }
-  .count-row input {
-    width: 64px;
-    padding: 6px 8px;
-    border-radius: 8px;
-    border: 1px solid var(--gold);
-    background: #1a0508;
-    color: var(--text);
-    font-family: Georgia, serif;
-    font-size: 13px;
-    text-align: center;
-  }
-  .count-row button, .phase-btn, .page-btn {
-    padding: 7px 11px;
-    border-radius: 10px;
-    border: 1px solid var(--gold);
-    background: rgba(26,5,8,0.9);
-    color: var(--text);
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 11px;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-  }
-  .page-btn.active {
-    background: linear-gradient(180deg, #f7d77a, #c8901e);
-    color: var(--wine-deep);
-    font-weight: 700;
-  }
-  .hint { font-size: 10px; color: #b89a6a; text-align: center; margin: 4px 0 0; letter-spacing: 0.6px; }
-
-  /* стіл */
-  .table { position: relative; width: 340px; height: 355px; margin: 4px auto 0; }
   .table-oval {
     position: absolute;
     left: 170px;
-    top: 177px;
-    width: 206px;
-    height: 256px;
+    top: 180px;
+    width: 210px;
+    height: 260px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
     border: 1px solid rgba(231,184,79,0.55);
     background: radial-gradient(ellipse, rgba(231,184,79,0.08), rgba(58,10,18,0.3) 70%);
-    box-shadow: 0 0 34px rgba(231,184,79,0.18), inset 0 0 40px rgba(0,0,0,0.7);
-    overflow: hidden;
+    box-shadow: inset 0 0 36px rgba(0,0,0,0.7);
   }
   .table-oval::before {
     content: "";
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 145px;
-    height: 145px;
+    width: 140px;
+    height: 140px;
     transform: translate(-50%, -50%);
     background: url('logo.jpg') center / contain no-repeat;
     opacity: 0.16;
     pointer-events: none;
   }
+
   .seat {
     position: absolute;
     width: 68px;
-    height: 76px;
-    margin: -38px 0 0 -34px;
+    margin: -34px 0 0 -34px;
     text-align: center;
     cursor: pointer;
     user-select: none;
   }
-  .seat .dot {
-    width: 50px;
-    height: 50px;
+  .dot {
+    width: 48px;
+    height: 48px;
     margin: 0 auto;
     border-radius: 50%;
-    border: 1px solid rgba(231,184,79,0.65);
+    border: 1px solid rgba(231,184,79,0.7);
     background: radial-gradient(circle, #3a0f17, #1a0508);
     color: var(--gold);
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
+    font-size: 15px;
+    box-shadow: 0 0 8px rgba(231,184,79,0.25);
+  }
+  .seat.selected .dot {
+    border-color: var(--gold-hi);
+    box-shadow: 0 0 16px rgba(255,220,120,0.9);
+  }
+  .seat.out { opacity: 0.35; }
+  .seat.out .name { text-decoration: line-through; }
+
+  .name {
+    margin-top: 4px;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .role {
+    font-size: 9px;
+    color: var(--gold);
+    min-height: 12px;
+    display: none;
+  }
+  .table.show-roles .role { display: block; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 12px;
