@@ -156,7 +156,9 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    min-height: 14px;
   }
+  .nick.empty { color: rgba(245,230,189,0.35); font-weight: 400; }
   .role {
     font-style: italic;
     font-size: 12px;
@@ -165,7 +167,6 @@
   }
   .show-roles .role, .setup-mode .role { display: block; }
 
-  /* Графічні швидкі дії при наведенні на гравця */
   .seat-hover-tools {
     position: absolute;
     top: -8px;
@@ -293,14 +294,14 @@
   <section id="setupScreen">
     <div class="topbar">
       <div class="title">ПОЧАТОК ГРИ</div>
-      <button class="icon-btn" id="randomRolesBtn" title="Додатково: випадково роздати ролі" aria-label="Випадково роздати ролі">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <rect x="3" y="3" width="18" height="18" rx="4"/>
-          <circle cx="8" cy="8" r="1.4" fill="currentColor"/>
-          <circle cx="16" cy="8" r="1.4" fill="currentColor"/>
-          <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
-          <circle cx="8" cy="16" r="1.4" fill="currentColor"/>
-          <circle cx="16" cy="16" r="1.4" fill="currentColor"/>
+      <button type="button" class="icon-btn" id="randomRolesBtn" title="Додатково: випадково роздати ролі" aria-label="Випадково роздати ролі">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8.5" r="2.6"/>
+          <path d="M7.8 16.6a4.8 4.8 0 0 1 8.4 0"/>
+          <path d="M4.2 12a7.8 7.8 0 0 1 11.7-6.8"/>
+          <path d="M2.2 10.2 4.2 12.3l2.1-2.1"/>
+          <path d="M19.8 12a7.8 7.8 0 0 1-11.7 6.8"/>
+          <path d="M21.8 13.8 19.8 11.7l-2.1 2.1"/>
         </svg>
       </button>
     </div>
@@ -317,7 +318,7 @@
 
     <div class="quick-role-strip hidden" id="quickEditor">
       <div class="quick-row">
-        <input type="text" id="nickInput" placeholder="Нік гравця" maxlength="20">
+        <input type="text" id="nickInput" placeholder="Нік" maxlength="20">
         <button type="button" class="icon-btn" id="clearPlayerBtn" title="Очистити слот" aria-label="Очистити слот">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
@@ -395,7 +396,7 @@
 <script>
 (function () {
   const API_URL = 'https://script.google.com/macros/s/AKfycbxT6YcxvUrHQTpHzt6fZRC0gSxh73wu5jSYy6J3S0pdhmKz7X5z-mqvkDyv5Ss8dlJECQ/exec';
-  const STORAGE_KEY = 'mafia_kharkiv_evening_v5';
+  const STORAGE_KEY = 'mafia_kharkiv_evening_v7';
 
   try {
     if (window.Telegram && window.Telegram.WebApp) {
@@ -447,11 +448,7 @@
   const roleChipsEl = document.getElementById('roleChips');
   dateEl.value = evening.date || new Date().toISOString().slice(0, 10);
 
-  let players = Array.from({ length: 15 }, (_, i) => ({
-    nick: 'Гравець ' + (i + 1),
-    role: 'citizen',
-    out: false
-  }));
+  let players = Array.from({ length: 15 }, () => ({ nick: '', role: 'citizen', out: false }));
   let editIdx = null;
   let selectedIdx = null;
   let isNight = true;
@@ -463,6 +460,8 @@
   let katTarget = null;
   let gameScores = {};
   let scoreEvents = [];
+
+  const seatLabel = (p, i) => (p.nick || '').trim() || ('Слот ' + (i + 1));
 
   function showSection(id) {
     ['setupScreen', 'gameScreen', 'summaryScreen'].forEach(s => {
@@ -499,9 +498,10 @@
 
   document.getElementById('clearPlayerBtn').addEventListener('click', () => {
     if (editIdx === null) return;
-    players[editIdx].nick = 'Гравець ' + (editIdx + 1);
+    players[editIdx].nick = '';
     players[editIdx].role = 'citizen';
-    nickEl.value = players[editIdx].nick;
+    nickEl.value = '';
+    nickEl.focus();
     renderSetup();
   });
 
@@ -511,7 +511,7 @@
     if (n > 30) n = 30;
     countEl.value = n;
     players = Array.from({ length: n }, (_, i) => ({
-      nick: players[i] ? players[i].nick : 'Гравець ' + (i + 1),
+      nick: players[i] ? players[i].nick : '',
       role: players[i] ? players[i].role : 'citizen',
       out: false
     }));
@@ -532,12 +532,13 @@
     renderSetup();
   });
 
-  function openQuickEditor(i) {
+  function openQuickEditor(i, focusNick) {
     editIdx = i;
     nickEl.value = players[i].nick;
     quickEditor.classList.remove('hidden');
     renderRoleChips();
     renderSetup();
+    if (focusNick) nickEl.focus();
   }
 
   function renderSetup() {
@@ -545,6 +546,7 @@
     grid.innerHTML = '';
     players.forEach((p, i) => {
       const r = roleById(p.role);
+      const hasNick = Boolean((p.nick || '').trim());
       const el = document.createElement('div');
       el.className = 'seat' + (editIdx === i ? ' selected' : '');
       el.innerHTML =
@@ -552,15 +554,10 @@
           '<button type="button" class="mini-icon" data-edit="' + i + '" title="Редагувати">✎</button>' +
           '<button type="button" class="mini-icon" data-cycle="' + i + '" title="Наступна роль">' + r.icon + '</button>' +
         '</div>' +
-        '<div class="nick">' + (p.nick || 'Гравець ' + (i + 1)) + '</div>' +
+        '<div class="nick' + (hasNick ? '' : ' empty') + '">' + (hasNick ? p.nick.trim() : '·') + '</div>' +
         '<div class="role">' + r.name + '</div>';
       el.addEventListener('mouseenter', () => {
-        if (editIdx === null) {
-          nickEl.value = p.nick;
-          editIdx = i;
-          quickEditor.classList.remove('hidden');
-          renderRoleChips();
-        }
+        if (editIdx === null) openQuickEditor(i, false);
       });
       el.addEventListener('click', e => {
         const cycleBtn = e.target.closest('[data-cycle]');
@@ -569,10 +566,10 @@
           const idx = Number(cycleBtn.dataset.cycle);
           const cur = ROLES.findIndex(x => x.id === players[idx].role);
           players[idx].role = ROLES[(cur + 1) % ROLES.length].id;
-          openQuickEditor(idx);
+          openQuickEditor(idx, false);
           return;
         }
-        openQuickEditor(i);
+        openQuickEditor(i, true);
       });
       grid.appendChild(el);
     });
@@ -586,7 +583,7 @@
     selectedIdx = null; isNight = true; dayNum = 1; rolesVisible = false; turn = 0;
     night = { mafia: null, doctor: null, judge: null };
     katTarget = null; gameScores = {}; scoreEvents = [];
-    players.forEach(p => { gameScores[p.nick] = 0; });
+    players.forEach((p, i) => { gameScores[seatLabel(p, i)] = 0; });
 
     currentGameId = 'g_' + Date.now();
     try {
@@ -598,7 +595,7 @@
         host: 'MAFIA KHARKIV',
         day: dayNum,
         phase: 'ніч',
-        players: players.map((p, i) => ({ id: currentGameId + '_p' + (i + 1), nick: p.nick, role: p.role }))
+        players: players.map((p, i) => ({ id: currentGameId + '_p' + (i + 1), nick: seatLabel(p, i), role: p.role }))
       });
     } catch (_) {}
 
@@ -619,9 +616,10 @@
     const grid = document.getElementById('gameGrid');
     grid.innerHTML = '';
     players.forEach((p, i) => {
+      const hasNick = Boolean((p.nick || '').trim());
       const el = document.createElement('div');
       el.className = 'seat' + (selectedIdx === i ? ' selected' : '') + (p.out ? ' out' : '');
-      el.innerHTML = '<div class="nick">' + p.nick + '</div><div class="role">' + roleById(p.role).name + '</div>';
+      el.innerHTML = '<div class="nick' + (hasNick ? '' : ' empty') + '">' + seatLabel(p, i) + '</div><div class="role">' + roleById(p.role).name + '</div>';
       el.addEventListener('click', () => { selectedIdx = i; renderGame(); });
       grid.appendChild(el);
     });
@@ -651,8 +649,8 @@
         day: dayNum,
         phase: isNight ? 'ніч' : 'день',
         type,
-        who: whoIdx == null ? '' : (players[whoIdx] ? players[whoIdx].nick : ''),
-        target: targetIdx == null ? '' : (players[targetIdx] ? players[targetIdx].nick : '')
+        who: whoIdx == null ? '' : seatLabel(players[whoIdx], whoIdx),
+        target: targetIdx == null ? '' : seatLabel(players[targetIdx], targetIdx)
       });
     } catch (_) {}
   }
@@ -671,20 +669,21 @@
         return;
       }
       night[type] = selectedIdx;
-      document.getElementById('elimStatus').textContent = 'Відмічено: ' + players[selectedIdx].nick;
+      document.getElementById('elimStatus').textContent = 'Відмічено: ' + seatLabel(players[selectedIdx], selectedIdx);
       await sendEvent(type, selectedIdx, null);
     });
   });
 
   document.getElementById('resolveNightBtn').addEventListener('click', async () => {
-    const doctorPlayer = players.find(p => p.role === 'doctor');
+    const docIdx = players.findIndex(p => p.role === 'doctor');
     const docTarget = night.doctor, mafiaTarget = night.mafia, judgeTarget = night.judge;
 
-    if (doctorPlayer && docTarget !== null && !players[docTarget].out) {
+    if (docIdx !== -1 && docTarget !== null && !players[docTarget].out) {
+      const docNick = seatLabel(players[docIdx], docIdx);
       const target = players[docTarget];
-      if (target.role === 'sheriff' && docTarget === mafiaTarget) addGameScore(doctorPlayer.nick, 5, 'лікар врятував шерифа');
-      else if (roleById(target.role).team === 'citizen' && docTarget === mafiaTarget) addGameScore(doctorPlayer.nick, 3, 'лікар врятував мирного від мафії');
-      else if (roleById(target.role).team === 'citizen') addGameScore(doctorPlayer.nick, 1, 'лікар вилікував мирного');
+      if (target.role === 'sheriff' && docTarget === mafiaTarget) addGameScore(docNick, 5, 'лікар врятував шерифа');
+      else if (roleById(target.role).team === 'citizen' && docTarget === mafiaTarget) addGameScore(docNick, 3, 'лікар врятував мирного від мафії');
+      else if (roleById(target.role).team === 'citizen') addGameScore(docNick, 1, 'лікар вилікував мирного');
     }
 
     const dead = new Set();
@@ -747,8 +746,8 @@
       document.getElementById('elimRole').textContent = '';
       return;
     }
-    document.getElementById('elimStatus').textContent = indices.map(i => 'Вибув ' + players[i].nick).join(', ');
-    document.getElementById('elimRole').textContent = indices.map(i => players[i].nick + ': ' + roleById(players[i].role).name).join(' | ');
+    document.getElementById('elimStatus').textContent = indices.map(i => 'Вибув ' + seatLabel(players[i], i)).join(', ');
+    document.getElementById('elimRole').textContent = indices.map(i => seatLabel(players[i], i) + ': ' + roleById(players[i].role).name).join(' | ');
   }
 
   document.getElementById('openFinishBtn').addEventListener('click', () => {
@@ -759,9 +758,9 @@
     btn.addEventListener('click', async () => {
       const winner = btn.dataset.win;
       document.getElementById('finishBox').classList.add('hidden');
-      players.forEach(p => {
+      players.forEach((p, i) => {
         if (roleById(p.role).team === winner) {
-          addGameScore(p.nick, 5, winner === 'mafia' ? 'перемога мафії' : 'перемога мирних');
+          addGameScore(seatLabel(p, i), 5, winner === 'mafia' ? 'перемога мафії' : 'перемога мирних');
         }
       });
       Object.entries(gameScores).forEach(([nick, pts]) => {
