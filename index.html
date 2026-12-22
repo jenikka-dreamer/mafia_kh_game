@@ -300,6 +300,24 @@
   }
   .role-item svg { width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
   .role-item.chosen { border-color: var(--gold-hi); box-shadow: 0 0 14px rgba(255,220,120,0.7); background: #3a0f17; }
+  .role-item { position: relative; }
+  .role-item .badge {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--gold);
+    color: var(--wine-deep);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+  }
+  .role-item.taken { opacity: 0.35; cursor: not-allowed; }
+  .role-summary { font-size: 11px; color: #b89a6a; text-align: center; margin: -4px 0 10px; letter-spacing: 1px; }
   .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
   .modal-actions button {
     padding: 9px 14px;
@@ -394,6 +412,7 @@
     <div class="modal-title" id="modalTitle">МІСЦЕ 1</div>
     <input id="nickInput" placeholder="нік гравця" maxlength="20">
     <div class="role-grid" id="roleGrid"></div>
+    <div class="role-summary" id="roleSummary"></div>
     <div class="modal-actions">
       <button onclick="closeModal()">скасувати</button>
       <button class="primary-btn" onclick="saveSeat()">зберегти</button>
@@ -442,6 +461,9 @@
     seer:    '<circle cx="16" cy="16" r="9"/><path d="M11 26 H21"/><path d="M12 13 Q16 10 20 13"/>',
     kat:     '<path d="M10 8 Q18 10 22 14 L21 17 Q16 14 12 13 Z"/><line x1="16" y1="16" x2="8" y2="26"/>'
   };
+
+  // роли, которых может быть несколько; остальные только по одной
+  const REPEATABLE = new Set(['mafia', 'citizen']);
 
   const roleById = id => ROLES.find(r => r.id === id);
   const iconSvg = id => `<svg viewBox="0 0 32 32">${ICONS[id] || ''}</svg>`;
@@ -530,11 +552,24 @@
     setTimeout(() => document.getElementById('nickInput').focus(), 50);
   }
 
+  // сколько мест уже с этой ролью (кроме текущего места)
+  function countRole(id, exceptSeat) {
+    return players.filter((p, i) => i !== exceptSeat && p.role === id).length;
+  }
+
   function renderRoleGrid() {
-    document.getElementById('roleGrid').innerHTML = ROLES.map(r =>
-      `<button class="role-item ${modalRole === r.id ? 'chosen' : ''}" onclick="pickRole('${r.id}')">` +
-        `<svg viewBox="0 0 32 32">${ICONS[r.id] || ''}</svg>${r.name}</button>`
-    ).join('');
+    const usedHere = players.filter((p, i) => i !== modalSeat && p.role).length;
+    document.getElementById('roleGrid').innerHTML = ROLES.map(r => {
+      const count = countRole(r.id, modalSeat);
+      const taken = !REPEATABLE.has(r.id) && count > 0;
+      const chosen = modalRole === r.id ? 'chosen' : '';
+      const badge = count > 0 ? `<span class="badge">${count}</span>` : '';
+      return `<button class="role-item ${chosen} ${taken ? 'taken' : ''}" ` +
+        `${taken ? 'disabled' : `onclick="pickRole('${r.id}')"`}>` +
+        `${badge}<svg viewBox="0 0 32 32">${ICONS[r.id] || ''}</svg>${r.name}</button>`;
+    }).join('');
+    const left = players.length - usedHere;
+    document.getElementById('roleSummary').textContent = `розподілено ${usedHere} з ${players.length}, ще ${left} місць`;
   }
 
   function pickRole(id) {
@@ -551,6 +586,9 @@
     const nick = document.getElementById('nickInput').value.trim();
     if (!nick) { setStatus('введіть нік'); return; }
     if (!modalRole) { setStatus('оберіть роль'); return; }
+    if (!REPEATABLE.has(modalRole) && countRole(modalRole, modalSeat) > 0) {
+      setStatus('ця роль вже обрана іншим місцем'); return;
+    }
     players[modalSeat].nick = nick;
     players[modalSeat].role = modalRole;
     closeModal();
