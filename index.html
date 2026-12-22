@@ -116,7 +116,6 @@
     box-shadow: 0 0 34px rgba(231,184,79,0.18), inset 0 0 40px rgba(0,0,0,0.7);
     overflow: hidden;
   }
-  /* логотип внутри стола: прозрачный фон, не мешает */
   .table-oval::before {
     content: "";
     position: absolute;
@@ -140,7 +139,6 @@
     user-select: none;
   }
   .seat .dot {
-    position: relative;
     width: 52px;
     height: 52px;
     margin: 0 auto;
@@ -154,6 +152,16 @@
     font-size: 15px;
     box-shadow: 0 0 8px rgba(231,184,79,0.25);
     transition: all 0.2s;
+  }
+  .seat .dot svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 3px rgba(255,220,120,0.55));
   }
   .seat .name {
     margin-top: 5px;
@@ -190,12 +198,12 @@
   .seat.out { opacity: 0.35; }
   .seat.out .name { text-decoration: line-through; }
 
-  /* стрелки направления рядом с голосующим, без текста */
+  /* стрелки на соседние места: поворачиваются в сторону соседа */
   .arr {
     position: absolute;
-    top: 12px;
     width: 30px;
     height: 30px;
+    margin: -15px 0 0 -15px;
     border-radius: 50%;
     border: 1px solid var(--gold);
     background: radial-gradient(circle, #4a1219, #1a0508);
@@ -205,7 +213,7 @@
     cursor: pointer;
     box-shadow: 0 0 12px rgba(255,220,120,0.6);
     padding: 0;
-    z-index: 2;
+    z-index: 3;
   }
   .arr svg {
     width: 16px;
@@ -217,8 +225,6 @@
     stroke-linejoin: round;
     filter: drop-shadow(0 0 3px rgba(255,220,120,0.8));
   }
-  .arr-l { left: -44px; }
-  .arr-r { right: -44px; }
   .arr:hover, .arr:active { box-shadow: 0 0 20px rgba(255,240,180,0.95); }
 
   /* кнопки событий */
@@ -307,8 +313,8 @@
 </div>
 
 <script>
-  // ВСТАВЬТЕ СЮДА ссылку на развертывание Apps Script (заканчивается на /exec)
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxSNHxScqSLnD8zrvBtKqUoOlrgXDgSMgy0jVQbgLbxt304BQdgGM9Q-45c9j2BNKq2Xw/exec';
+  // адрес развертывания Apps Script
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwl6TyiLqYlppdH5MU0xVFk8esZfHZrt13A1CfRhccv55-HaBUWIIxPc_AgVo5E_dhvAw/exec';
   const GAME_ID = 'game-1';
 
   const tg = window.Telegram?.WebApp;
@@ -318,6 +324,23 @@
   const players = ["Ник1","Ник2","Ник3","Ник4","Ник5","Ник6","Ник7","Ник8","Ник9","Ник10"];
   const demoRoles = ["Мафія","Мирний","Шериф","Мирний","Дон","Лікар","Мирний","Мафія","Мирний","Мирний"];
   const N = players.length;
+
+  // иконки ролей: золотые линии, как на картах клуба
+  const ROLE_ICONS = {
+    "Мафія":        '<path d="M4 19 Q16 12 28 19 Q16 23 4 19Z"/><path d="M10 16 Q10 8 16 8 Q22 8 22 16"/>',
+    "Дон":          '<path d="M6 23 L8 11 L13 16 L16 8 L19 16 L24 11 L26 23 Z"/><line x1="6" y1="26" x2="26" y2="26"/>',
+    "Вдова мафії":  '<path d="M16 26 Q7 21 7 13 Q7 6 16 6 Q25 6 25 13 Q25 21 16 26Z"/><path d="M13 13 Q16 10 19 13 Q16 16 13 13Z"/>',
+    "Адвокат мафії":'<line x1="16" y1="7" x2="16" y2="25"/><line x1="8" y1="10" x2="24" y2="10"/><path d="M8 10 L5 18 M8 10 L11 18 M24 10 L21 18 M24 10 L27 18"/><path d="M5 18 Q8 21 11 18 M21 18 Q24 21 27 18"/>',
+    "Мирний":       '<circle cx="16" cy="11" r="3.5"/><path d="M9 25 Q9 17 16 17 Q23 17 23 25"/><circle cx="8" cy="13" r="2.5"/><circle cx="24" cy="13" r="2.5"/>',
+    "Шериф":        '<path d="M16 6 L18.5 12 L25 12.5 L20 16.5 L21.5 23 L16 19.5 L10.5 23 L12 16.5 L7 12.5 L13.5 12 Z"/>',
+    "Лікар":        '<circle cx="16" cy="16" r="10"/><path d="M16 10v12M10 16h12"/>',
+    "Спадкоємець":  '<rect x="7" y="10" width="18" height="13" rx="1"/><path d="M7 11 L16 18 L25 11"/>',
+    "Суддя":        '<rect x="8" y="9" width="10" height="5" rx="1" transform="rotate(-30 13 11)"/><line x1="15" y1="16" x2="23" y2="25"/><line x1="6" y1="27" x2="16" y2="27"/>',
+    "Королева":     '<path d="M6 22 L7 13 L12 17 L16 10 L20 17 L25 13 L26 22 Z"/><circle cx="16" cy="19" r="1.5"/>',
+    "Фенікс":       '<path d="M16 6 Q22 12 20 18 Q24 16 24 22 Q20 27 16 26 Q12 27 8 22 Q8 16 12 18 Q10 12 16 6 Z"/>',
+    "Провидець":    '<circle cx="16" cy="16" r="9"/><path d="M11 26 H21"/><path d="M12 13 Q16 10 20 13"/>',
+    "Кат":          '<path d="M10 8 Q18 10 22 14 L21 17 Q16 14 12 13 Z"/><line x1="16" y1="16" x2="8" y2="26"/>'
+  };
 
   const history = [];
   const out = new Set();
@@ -335,40 +358,53 @@
   const table = document.getElementById("table");
   const CX = 170, CY = 180, RX = 125, RY = 140;
   const seatEls = [];
+  const dotPos = [];   // центр кружечка каждого места в координатах стола
 
-  // места по овалу: сверху, по часовой стрелке
   players.forEach((name, i) => {
     const angle = (-Math.PI / 2) + (2 * Math.PI * i) / N;
+    const x = CX + RX * Math.cos(angle);
+    const y = CY + RY * Math.sin(angle);
     const seat = document.createElement("div");
     seat.className = "seat";
-    seat.style.left = (CX + RX * Math.cos(angle)) + "px";
-    seat.style.top = (CY + RY * Math.sin(angle)) + "px";
+    seat.style.left = x + "px";
+    seat.style.top = y + "px";
     seat.innerHTML =
-      `<div class="dot">${i + 1}</div>` +
+      `<div class="dot"></div>` +
       `<div class="name">${name}</div>` +
       `<div class="role">${demoRoles[i]}</div>`;
     seat.onclick = () => onSeatClick(i);
     table.appendChild(seat);
     seatEls.push(seat);
+    // центр кружечка: верх блока 0, высота кружечка 52, блок смещен на -37
+    dotPos.push({ x: x, y: y - 37 + 26 });
   });
+
+  renderDots();
+
+  // кружечки: номер, или иконка роли (когда глаз открыт)
+  function renderDots() {
+    seatEls.forEach((seat, i) => {
+      const dot = seat.querySelector(".dot");
+      if (rolesOpen) {
+        dot.innerHTML = `<svg viewBox="0 0 32 32">${ROLE_ICONS[demoRoles[i]] || ''}</svg>`;
+      } else {
+        dot.textContent = i + 1;
+      }
+    });
+  }
 
   function toggleEye() {
     rolesOpen = !rolesOpen;
     table.classList.toggle("show-roles", rolesOpen);
     document.getElementById("eye-slash").style.display = rolesOpen ? "none" : "block";
+    renderDots();
   }
 
   // нажатие на место: голос подсвеченного, или выбор для события
   async function onSeatClick(i) {
-    if (stage === 'first' && i === voteStart) {
-      await voteFirst();
-      return;
-    }
-    if (stage === 'rest' && i === voteOrder[voteIdx]) {
-      await voteNext();
-      return;
-    }
-    if (stage !== 'idle') return; // во время голосования другие места не трогаем
+    if (stage === 'first' && i === voteStart) { await voteFirst(); return; }
+    if (stage === 'rest' && i === voteOrder[voteIdx]) { await voteNext(); return; }
+    if (stage !== 'idle') return;
     selectPlayer(i);
   }
 
@@ -379,10 +415,8 @@
   }
 
   function clearVoterUI() {
-    seatEls.forEach(s => {
-      s.classList.remove("voter");
-      s.querySelectorAll(".arr").forEach(a => a.remove());
-    });
+    seatEls.forEach(s => s.classList.remove("voter"));
+    table.querySelectorAll(".arr").forEach(a => a.remove());
   }
 
   function highlightVoter(idx) {
@@ -390,15 +424,40 @@
     seatEls[idx].classList.add("voter");
   }
 
-  // стрелки рядом с местом первого голосующего (после его голоса)
+  // ближайший живой сосед: направо = следующее место по часовой, налево = предыдущее
+  function neighbor(idx, dir) {
+    let j = idx;
+    for (let k = 0; k < N; k++) {
+      j = (((j + dir) % N) + N) % N;
+      if (!out.has(j) && j !== idx) return j;
+    }
+    return null;
+  }
+
+  // стрелки: каждая стоит между голосующим и соседом и смотрит на него
   function showArrows(idx) {
-    const seat = seatEls[idx];
-    seat.insertAdjacentHTML("beforeend",
-      `<button class="arr arr-l" aria-label="налево" onclick="chooseDir(-1, event)">` +
-        `<svg viewBox="0 0 16 12"><path d="M14 6H2M6 1L1 6l5 5"/></svg></button>` +
-      `<button class="arr arr-r" aria-label="направо" onclick="chooseDir(1, event)">` +
-        `<svg viewBox="0 0 16 12"><path d="M2 6h12M10 1l5 5-5 5"/></svg></button>`
-    );
+    table.querySelectorAll(".arr").forEach(a => a.remove());
+    const from = dotPos[idx];
+    [[-1, "налево"], [1, "направо"]].forEach(([dir, label]) => {
+      const nb = neighbor(idx, dir);
+      if (nb === null) return;
+      const to = dotPos[nb];
+      const dx = to.x - from.x, dy = to.y - from.y;
+      const len = Math.hypot(dx, dy);
+      const ux = dx / len, uy = dy / len;
+      const dist = 40;
+      const cx = from.x + ux * dist;
+      const cy = from.y + uy * dist;
+      const angle = Math.atan2(uy, ux) * 180 / Math.PI;
+      const btn = document.createElement("button");
+      btn.className = "arr";
+      btn.setAttribute("aria-label", label);
+      btn.style.left = cx + "px";
+      btn.style.top = cy + "px";
+      btn.innerHTML = `<svg viewBox="0 0 16 12" style="transform: rotate(${angle}deg)"><path d="M2 6h12M10 1l5 5-5 5"/></svg>`;
+      btn.onclick = (ev) => chooseDir(dir, ev);
+      table.appendChild(btn);
+    });
   }
 
   // старт голосования: ведущая выбирает место первого голосующего
@@ -414,7 +473,7 @@
     await recordEvent("Голосование начато", voteStart);
   }
 
-  // первый проголосовал: появляются стрелки
+  // первый проголосовал: появляются стрелки рядом с его местом
   async function voteFirst() {
     stage = 'dir';
     await recordEvent("Голос", voteStart);
