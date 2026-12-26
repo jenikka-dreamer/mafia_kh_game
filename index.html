@@ -11,7 +11,7 @@
     --card2: #1f1916;
     --line: #342921;
     --gold: #d4a653;
-    --gold2: #f0ca7a;
+    --gold2: #f5d388;
     --red: #9f2529;
     --red2: #c93b40;
     --text: #f5efe6;
@@ -19,14 +19,11 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
-  body { background: radial-gradient(circle at top, #1f1410 0%, #0b0908 60%); }
+  body { background: radial-gradient(circle at top, #281712 0%, #0b0908 62%); }
   button, input, select { font: inherit; color: inherit; }
   .hidden { display: none !important; }
 
-  .g-ico {
-    display: inline-flex; align-items: center; justify-content: center;
-    flex-shrink: 0; vertical-align: middle; color: var(--gold2);
-  }
+  .g-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold2); }
   .g-ico svg { width: 100%; height: 100%; display: block; }
   .g-ico.muted { color: var(--muted); }
   .g-ico.dark { color: #161006; }
@@ -35,32 +32,36 @@
   .topbar {
     position: sticky; top: 0; z-index: 20;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 10px 12px; background: rgba(11,9,8,0.92); backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+    padding: 9px 12px; background: rgba(11,9,8,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(212,166,83,0.35);
   }
-  .brand { font-weight: 800; letter-spacing: .5px; color: var(--gold2); font-size: 16px; display: flex; align-items: center; gap: 7px; }
+  .brand { font-weight: 800; letter-spacing: .5px; color: var(--gold2); font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .brand-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold2); box-shadow: 0 0 12px rgba(245,211,136,0.45); }
   .top-actions { display: flex; gap: 6px; align-items: center; }
   .icon-btn {
     background: var(--card2); border: 1px solid var(--line); color: var(--gold2);
     border-radius: 10px; padding: 7px 10px; font-size: 14px; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center;
   }
-  .icon-btn.active { border-color: var(--gold); background: rgba(212,166,83,0.14); }
+  .icon-btn.active { border-color: var(--gold2); background: rgba(212,166,83,0.18); box-shadow: 0 0 12px rgba(212,166,83,0.35); }
 
-  .wrap { max-width: 720px; margin: 0 auto; padding: 14px 12px 92px; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 14px 12px 96px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--line);
+    width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid var(--line);
     background: var(--card2); color: var(--text); font-weight: 700; cursor: pointer; font-size: 15px;
   }
-  .btn.primary { background: linear-gradient(135deg, #c79a44, #9f7328); border-color: #e0b868; color: #161006; }
+  .btn.primary {
+    background: linear-gradient(135deg, #d7ab54, #9d6f22); border-color: var(--gold2);
+    color: #161006; box-shadow: 0 0 18px rgba(212,166,83,0.28);
+  }
   .btn.danger { background: linear-gradient(135deg, var(--red2), var(--red)); border-color: #e0565b; color: #fff; }
   .btn.ghost { background: transparent; border-color: var(--line); color: var(--muted); }
   .btn.sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; width: auto; }
 
   .panel {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 16px; margin-bottom: 12px;
+    background: var(--card); border: 1px solid rgba(212,166,83,0.32); border-radius: 16px;
+    padding: 16px; margin-bottom: 12px; box-shadow: 0 0 24px rgba(0,0,0,0.45);
   }
   .panel h2, .panel h3 { margin: 0 0 10px; color: var(--gold2); }
   .muted { color: var(--muted); font-size: 13px; }
@@ -70,74 +71,99 @@
     width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line);
     background: #100d0b; color: var(--text); outline: none;
   }
-  .field input:focus, .field select:focus { border-color: var(--gold); }
+  .field input:focus, .field select:focus { border-color: var(--gold2); box-shadow: 0 0 0 2px rgba(212,166,83,0.2); }
 
-  .hero { text-align: center; padding: 28px 12px 18px; }
-  .hero h1 { margin: 0 0 6px; font-size: 28px; color: var(--gold2); letter-spacing: 1px; }
+  .hero { text-align: center; padding: 20px 12px 14px; }
+  .hero-logo {
+    width: 126px; height: 126px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--gold2); box-shadow: 0 0 28px rgba(245,211,136,0.45);
+    margin: 0 auto 10px; display: block;
+  }
+  .hero h1 { margin: 0 0 4px; font-size: 26px; color: var(--gold2); letter-spacing: 1px; }
   .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 
   .phase-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     padding: 10px 12px; border-radius: 12px; background: var(--card);
-    border: 1px solid var(--line); margin-bottom: 12px;
+    border: 1px solid rgba(212,166,83,0.38); margin-bottom: 12px;
   }
   .phase-pill {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    background: rgba(212,166,83,0.16); color: var(--gold2); border: 1px solid rgba(212,166,83,0.4);
+    background: rgba(212,166,83,0.18); color: var(--gold2); border: 1px solid rgba(245,211,136,0.5);
   }
 
+  /* Покрокова панель посадки */
+  .seat-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 10px 12px; border-radius: 14px; margin-bottom: 12px;
+    background: linear-gradient(180deg, #211712 0%, #140f0d 100%);
+    border: 1px solid var(--gold); box-shadow: 0 0 20px rgba(212,166,83,0.22);
+  }
+  .seat-bar input {
+    flex: 1; min-width: 170px; padding: 9px 12px; border-radius: 10px;
+    border: 1px solid rgba(245,211,136,0.5); background: #0d0a09; color: var(--text); outline: none;
+  }
+
+  /* Стіл (без нумерації) */
   .players-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  @media (min-width: 520px) { .players-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 560px) { .players-grid { grid-template-columns: repeat(4, 1fr); } }
   .p-card {
     position: relative; background: var(--card); border: 1px solid var(--line);
     border-radius: 14px; padding: 10px 8px 8px; text-align: center; cursor: pointer;
-    transition: transform .12s, border-color .12s;
+    transition: transform .12s, border-color .15s, box-shadow .15s;
   }
   .p-card:active { transform: scale(0.97); }
+  .p-card.active-seat {
+    border-color: var(--gold2);
+    box-shadow: 0 0 0 1.5px var(--gold2), 0 0 22px rgba(245,211,136,0.45);
+    background: linear-gradient(180deg, #261b14 0%, #161210 100%);
+  }
   .p-card.dead { opacity: 0.42; filter: grayscale(0.85); }
-  .p-card.linked { border-color: var(--red2); box-shadow: 0 0 0 1px rgba(201,59,64,0.45); }
+  .p-card.linked { border-color: var(--red2); box-shadow: 0 0 0 1px rgba(201,59,64,0.5); }
   .p-info-btn {
     position: absolute; top: 6px; right: 6px; z-index: 2;
     width: 22px; height: 22px; border-radius: 50%;
-    border: 1px solid rgba(212,166,83,0.55); background: rgba(11,9,8,0.85);
+    border: 1px solid rgba(245,211,136,0.65); background: rgba(11,9,8,0.88);
     color: var(--gold2); font-size: 12px; font-weight: 800; line-height: 1;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
   .avatar {
-    width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%;
-    overflow: hidden; border: 2px solid var(--line); background: #0f0c0a;
-    display: flex; align-items: center; justify-content: center; color: var(--gold2);
+    width: 66px; height: 66px; margin: 0 auto 6px; border-radius: 50%;
+    overflow: hidden; border: 2px solid rgba(212,166,83,0.55); background: #0f0c0a;
+    box-shadow: 0 0 12px rgba(212,166,83,0.22);
   }
+  .p-card.active-seat .avatar { border-color: var(--gold2); box-shadow: 0 0 16px rgba(245,211,136,0.55); }
   .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(1.14); }
   .p-nick { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .p-role { font-size: 11px; color: var(--gold); margin-top: 2px; min-height: 14px; }
+  .p-role { font-size: 11px; color: var(--gold2); margin-top: 2px; min-height: 14px; }
   .p-role.hidden-role { color: var(--muted); }
   .p-badges { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 16px; margin-top: 3px; }
 
   .bottom-bar {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
     background: rgba(11,9,8,0.95); backdrop-filter: blur(8px);
-    border-top: 1px solid var(--line); padding: 10px 12px;
+    border-top: 1px solid rgba(212,166,83,0.35); padding: 10px 12px;
   }
-  .bottom-inner { max-width: 720px; margin: 0 auto; display: flex; gap: 8px; }
+  .bottom-inner { max-width: 780px; margin: 0 auto; display: flex; gap: 8px; }
 
   .backdrop {
-    position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.72);
+    position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.74);
     display: flex; align-items: flex-end; justify-content: center; padding: 10px;
   }
   @media (min-width: 600px) { .backdrop { align-items: center; } }
   .modal {
-    width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto;
-    background: var(--card); border: 1px solid var(--gold); border-radius: 18px;
-    padding: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    width: 100%; max-width: 490px; max-height: 88vh; overflow-y: auto;
+    background: var(--card); border: 1.5px solid var(--gold2); border-radius: 18px;
+    padding: 16px; box-shadow: 0 0 36px rgba(212,166,83,0.25);
   }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   .modal-head h3 { margin: 0; color: var(--gold2); font-size: 18px; display: inline-flex; align-items: center; gap: 7px; }
   .stepper { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 12px 0; }
   .step-btn {
-    width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold);
+    width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--gold2);
     background: var(--card2); color: var(--gold2); font-size: 24px; cursor: pointer;
+    box-shadow: 0 0 12px rgba(212,166,83,0.25);
   }
   .step-val { font-size: 40px; font-weight: 800; color: var(--gold2); min-width: 64px; text-align: center; }
 
@@ -146,7 +172,7 @@
     display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 10px;
     border: 1px solid var(--line); background: var(--card2); cursor: pointer; text-align: left;
   }
-  .role-opt.selected { border-color: var(--gold); background: rgba(212,166,83,0.14); }
+  .role-opt.selected { border-color: var(--gold2); background: rgba(212,166,83,0.18); box-shadow: 0 0 12px rgba(212,166,83,0.28); }
   .role-opt img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; object-position: 50% 20%; }
   .role-opt .r-name { font-size: 13px; font-weight: 700; }
   .role-opt .r-side { font-size: 10px; color: var(--muted); }
@@ -157,12 +183,9 @@
     padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line);
     background: var(--card2); font-size: 12px; cursor: pointer;
   }
-  .chip.active { border-color: var(--gold); color: var(--gold2); background: rgba(212,166,83,0.14); }
+  .chip.active { border-color: var(--gold2); color: var(--gold2); background: rgba(212,166,83,0.18); }
 
-  .list-row {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 10px; border-bottom: 1px solid var(--line);
-  }
+  .list-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px; border-bottom: 1px solid var(--line); }
   .list-row:last-child { border-bottom: none; }
   .timer-box { text-align: center; font-size: 46px; font-weight: 800; color: var(--gold2); margin: 10px 0; font-variant-numeric: tabular-nums; }
   pre.copy-box {
@@ -171,16 +194,19 @@
   }
   .toast {
     position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 80;
-    background: #231b14; border: 1px solid var(--gold); color: var(--gold2);
+    background: #231b14; border: 1px solid var(--gold2); color: var(--gold2);
     padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
-    display: inline-flex; align-items: center; gap: 6px;
+    display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 0 18px rgba(212,166,83,0.3);
   }
 </style>
 </head>
 <body>
 
 <div id="topbar" class="topbar hidden">
-  <div class="brand"><span id="brandIco"></span> Mafia Kharkiv</div>
+  <div class="brand">
+    <img src="logo.jpg" alt="Mafia Kharkiv" class="brand-logo" onerror="this.style.display='none'">
+    <span>Mafia Kharkiv</span>
+  </div>
   <div class="top-actions">
     <button id="btnEye" class="icon-btn" title="Показати/приховати ролі"></button>
     <button id="btnTimer" class="icon-btn" title="Таймер"></button>
@@ -193,8 +219,9 @@
 
 <div id="screenLogin" class="wrap">
   <div class="hero">
+    <img src="logo.jpg" alt="Mafia Kharkiv" class="hero-logo" onerror="this.style.display='none'">
     <h1>MAFIA KHARKIV</h1>
-    <div class="muted">Помічник ведучої • дані зберігаються в додатку</div>
+    <div class="muted">Помічник ведучої</div>
   </div>
   <div class="panel">
     <div class="field">
@@ -202,11 +229,11 @@
       <input id="loginNick" placeholder="Наприклад: Олена">
     </div>
     <div class="field">
-      <label>Код доступу (опційно для локального режиму)</label>
+      <label>Код доступу</label>
       <input id="loginCode" type="password" inputmode="numeric" placeholder="Код із таблиці">
     </div>
     <button id="btnLogin" class="btn primary">Увійти</button>
-    <button id="btnOfflineEnter" class="btn ghost" style="margin-top:8px;">Увійти без таблиці (локально)</button>
+    <button id="btnOfflineEnter" class="btn ghost" style="margin-top:8px;">Локальний вхід</button>
     <div id="loginErr" class="muted" style="color:#ff7b7f;margin-top:8px;text-align:center;"></div>
   </div>
 </div>
@@ -214,19 +241,18 @@
 <div id="screenHome" class="wrap hidden">
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-      <h2 style="margin:0;">Вітаємо, <span id="hostName"></span></h2>
+      <h2 style="margin:0;"><span id="hostName"></span></h2>
       <span id="syncBadge" class="chip"></span>
     </div>
-    <div class="muted" style="margin-bottom:14px;">Таблиця підключається як допоміжний бекап</div>
     <button id="btnNewGame" class="btn primary"><span class="ico-slot" data-ico="sparkle" data-tone="dark"></span> Нова гра</button>
-    <button id="btnResumeGame" class="btn ghost hidden" style="margin-top:8px;"><span class="ico-slot" data-ico="play" data-tone="muted"></span> Продовжити активну гру</button>
+    <button id="btnResumeGame" class="btn ghost hidden" style="margin-top:8px;"><span class="ico-slot" data-ico="play" data-tone="muted"></span> Продовжити гру</button>
   </div>
   <div class="home-grid">
     <button id="btnOpenRatings" class="btn"><span class="ico-slot" data-ico="trophy"></span> Рейтинги й Баланс</button>
     <button id="btnEveningSummary" class="btn"><span class="ico-slot" data-ico="moon"></span> Підсумок вечора</button>
   </div>
   <div class="home-grid">
-    <button id="btnSyncNow" class="btn ghost"><span class="ico-slot" data-ico="cloud" data-tone="muted"></span> Бекап у таблицю</button>
+    <button id="btnSyncNow" class="btn ghost"><span class="ico-slot" data-ico="cloud" data-tone="muted"></span> Бекап</button>
     <button id="btnExportJson" class="btn ghost"><span class="ico-slot" data-ico="export" data-tone="muted"></span> Експорт JSON</button>
   </div>
 </div>
@@ -239,6 +265,14 @@
     </div>
     <div class="muted" id="aliveCount"></div>
   </div>
+
+  <!-- Покрокове садіння за стіл через Enter + додавання гравця -->
+  <div class="seat-bar">
+    <input id="quickSeatInput" placeholder="Ім'я гравця → Enter" autocomplete="off">
+    <button id="btnQuickRole" class="btn sm"><span class="ico-slot" data-ico="user" data-size="14"></span> Роль</button>
+    <button id="btnAddSeat" class="btn primary sm">+ Гравець</button>
+  </div>
+
   <div id="playersGrid" class="players-grid"></div>
 </div>
 
@@ -255,17 +289,15 @@
 </div>
 
 <script>
-// Допоміжний бекап (Google Apps Script) — основні дані завжди в localStorage
 const API_URL = 'https://script.google.com/macros/s/AKfycbx7lpwh-peRahxX4Sz7JSrzNqjCnqzpLED_mpFGz1cepq2JbS1H_3DHm8Tq0fU9JNr7Bw/exec';
 
 const SVG_ICONS = {
-  theater: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7V6zm4 3.5h.01M16 9.5h.01M9.5 13.5c.7.9 1.6 1.3 2.5 1.3s1.8-.4 2.5-1.3"/>',
   eye: '<path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
   eyeOff: '<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10.9 10.9 0 0 1 12 5c6.2 0 10 7 10 7a17.4 17.4 0 0 1-4.1 4.9M6.6 6.6A17.7 17.7 0 0 0 2 12s3.8 7 10 7a10.6 10.6 0 0 0 4.3-.9"/>',
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2h5"/>',
   scroll: '<path d="M18 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V6a2 2 0 0 0-1-2z"/><path d="M9 9h6M9 13h6"/>',
   home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
-  sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>',
+  sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>',
   play: '<path d="M7 5l12 7-12 7V5z"/>',
   trophy: '<path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H3a2 2 0 0 0 2 3h1M18 6h3a2 2 0 0 1-2 3h-1M12 15v5M8 20h8"/>',
   moon: '<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/>',
@@ -292,13 +324,9 @@ function ico(name, size = 16, tone = '') {
   const path = SVG_ICONS[name] || SVG_ICONS.sparkle;
   return `<span class="g-ico ${tone}" style="width:${size}px;height:${size}px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
 }
-
 function hydrateIcons(root = document) {
   root.querySelectorAll('.ico-slot').forEach(el => {
-    const name = el.dataset.ico;
-    const size = Number(el.dataset.size || 16);
-    const tone = el.dataset.tone || '';
-    el.outerHTML = ico(name, size, tone);
+    el.outerHTML = ico(el.dataset.ico, Number(el.dataset.size || 16), el.dataset.tone || '');
   });
 }
 
@@ -329,28 +357,18 @@ const SEASONS = {
 
 function loadStore() {
   try {
-    return Object.assign({
-      points: [],
-      balance: [],
-      history: [],
-      pendingQueue: []
-    }, JSON.parse(localStorage.getItem('mk_store_v1') || '{}'));
-  } catch (e) {
-    return { points: [], balance: [], history: [], pendingQueue: [] };
-  }
+    return Object.assign({ points: [], balance: [], history: [], pendingQueue: [] }, JSON.parse(localStorage.getItem('mk_store_v1') || '{}'));
+  } catch (e) { return { points: [], balance: [], history: [], pendingQueue: [] }; }
 }
-
 let store = loadStore();
-function saveStore() {
-  localStorage.setItem('mk_store_v1', JSON.stringify(store));
-  updateSyncBadge();
-}
+function saveStore() { localStorage.setItem('mk_store_v1', JSON.stringify(store)); updateSyncBadge(); }
 
 let state = {
   token: localStorage.getItem('mk_token') || '',
   host: localStorage.getItem('mk_host') || '',
   offlineMode: localStorage.getItem('mk_offline') === '1',
   revealRoles: false,
+  activeSeatIdx: 0,
   game: null,
   eveningGames: JSON.parse(localStorage.getItem('mk_evening') || '[]'),
   timerSec: 60,
@@ -359,6 +377,8 @@ let state = {
 
 const $ = id => document.getElementById(id);
 const roleById = id => ROLES.find(r => r.id === id) || ROLES[0];
+const escapeHtml = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+const escapeAttr = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
 function toast(msg, iconName = 'check') {
   const el = $('toast');
@@ -372,32 +392,17 @@ function updateSyncBadge() {
   const q = store.pendingQueue.length;
   const el = $('syncBadge');
   if (!el) return;
-  el.innerHTML = q ? `${ico('timer', 13)} <span>Бекап: ${q}</span>` : `${ico('save', 13)} <span>Локально</span>`;
+  el.innerHTML = q ? `${ico('timer', 13)} <span>${q}</span>` : `${ico('save', 13)} <span>OK</span>`;
 }
 
 function api(body, timeoutMs = 6000) {
   return new Promise((resolve, reject) => {
     const cb = 'cb_' + Math.random().toString(36).slice(2);
     const script = document.createElement('script');
-    const timer = setTimeout(() => {
-      delete window[cb];
-      script.remove();
-      reject(new Error('Тайм-аут таблиці'));
-    }, timeoutMs);
-    window[cb] = data => {
-      clearTimeout(timer);
-      delete window[cb];
-      script.remove();
-      resolve(data);
-    };
-    script.onerror = () => {
-      clearTimeout(timer);
-      delete window[cb];
-      script.remove();
-      reject(new Error('Помилка таблиці'));
-    };
-    const payload = Object.assign({}, body, { token: state.token });
-    script.src = API_URL + '?callback=' + cb + '&data=' + encodeURIComponent(JSON.stringify(payload));
+    const timer = setTimeout(() => { delete window[cb]; script.remove(); reject(new Error('timeout')); }, timeoutMs);
+    window[cb] = data => { clearTimeout(timer); delete window[cb]; script.remove(); resolve(data); };
+    script.onerror = () => { clearTimeout(timer); delete window[cb]; script.remove(); reject(new Error('error')); };
+    script.src = API_URL + '?callback=' + cb + '&data=' + encodeURIComponent(JSON.stringify(Object.assign({}, body, { token: state.token })));
     document.body.appendChild(script);
   });
 }
@@ -405,22 +410,16 @@ function api(body, timeoutMs = 6000) {
 async function queueOrSync(payload) {
   store.pendingQueue.push(payload);
   saveStore();
-  if (state.offlineMode || !state.token) return;
-  await flushQueue();
+  if (!state.offlineMode && state.token) await flushQueue();
 }
 
 async function flushQueue() {
   if (!store.pendingQueue.length || state.offlineMode || !state.token) return;
-  const remaining = [];
+  const rem = [];
   for (const item of store.pendingQueue) {
-    try {
-      const res = await api(item);
-      if (!res || !res.ok) remaining.push(item);
-    } catch (e) {
-      remaining.push(item);
-    }
+    try { const res = await api(item); if (!res || !res.ok) rem.push(item); } catch (e) { rem.push(item); }
   }
-  store.pendingQueue = remaining;
+  store.pendingQueue = rem;
   saveStore();
 }
 
@@ -437,133 +436,89 @@ function showScreen(name) {
   }
 }
 
-function openModal(html) {
-  $('modalContent').innerHTML = html;
-  $('modalBackdrop').classList.remove('hidden');
-}
-function closeModal() {
-  $('modalBackdrop').classList.add('hidden');
-  $('modalContent').innerHTML = '';
-}
+function openModal(html) { $('modalContent').innerHTML = html; $('modalBackdrop').classList.remove('hidden'); }
+function closeModal() { $('modalBackdrop').classList.add('hidden'); $('modalContent').innerHTML = ''; }
 $('modalBackdrop').addEventListener('click', e => { if (e.target === $('modalBackdrop')) closeModal(); });
-
-function saveLocalGame() {
-  if (state.game) localStorage.setItem('mk_game', JSON.stringify(state.game));
-  else localStorage.removeItem('mk_game');
-}
-
-function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
-function escapeAttr(s) { return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+function saveLocalGame() { if (state.game) localStorage.setItem('mk_game', JSON.stringify(state.game)); else localStorage.removeItem('mk_game'); }
 
 function renderTopbarIcons() {
-  $('brandIco').innerHTML = ico('theater', 18);
   $('btnEye').innerHTML = ico(state.revealRoles ? 'eye' : 'eyeOff', 16);
   $('btnTimer').innerHTML = ico('timer', 16);
   $('btnLog').innerHTML = ico('scroll', 16);
   $('btnHome').innerHTML = ico('home', 16);
 }
 
-// ===== ВХІД =====
+// Вхід
 $('btnLogin').onclick = async () => {
   const nick = $('loginNick').value.trim();
   const code = $('loginCode').value.trim();
   $('loginErr').textContent = '';
-  if (!nick) { $('loginErr').textContent = 'Введіть нік ведучої'; return; }
-  state.host = nick;
-  localStorage.setItem('mk_host', nick);
-  if (!code) {
-    state.offlineMode = true;
-    localStorage.setItem('mk_offline', '1');
-    showScreen('screenHome');
-    return;
-  }
+  if (!nick) { $('loginErr').textContent = 'Введіть нік'; return; }
+  state.host = nick; localStorage.setItem('mk_host', nick);
+  if (!code) { state.offlineMode = true; localStorage.setItem('mk_offline', '1'); showScreen('screenHome'); return; }
   try {
     const res = await api({ action: 'enter', nick, code });
     if (res && res.ok) {
-      state.token = res.token;
-      state.offlineMode = false;
-      localStorage.setItem('mk_token', res.token);
-      localStorage.removeItem('mk_offline');
-      flushQueue();
-      showScreen('screenHome');
-    } else {
-      $('loginErr').textContent = (res && res.error) || 'Невірний код';
-    }
+      state.token = res.token; state.offlineMode = false;
+      localStorage.setItem('mk_token', res.token); localStorage.removeItem('mk_offline');
+      flushQueue(); showScreen('screenHome');
+    } else $('loginErr').textContent = (res && res.error) || 'Невірний код';
   } catch (e) {
-    state.offlineMode = true;
-    localStorage.setItem('mk_offline', '1');
-    toast('Таблиця недоступна — локальний режим', 'cloud');
-    showScreen('screenHome');
+    state.offlineMode = true; localStorage.setItem('mk_offline', '1'); showScreen('screenHome');
   }
 };
-
 $('btnOfflineEnter').onclick = () => {
   state.host = $('loginNick').value.trim() || 'Ведуча';
-  state.offlineMode = true;
-  localStorage.setItem('mk_host', state.host);
-  localStorage.setItem('mk_offline', '1');
+  state.offlineMode = true; localStorage.setItem('mk_host', state.host); localStorage.setItem('mk_offline', '1');
   showScreen('screenHome');
 };
 
 $('btnSyncNow').onclick = async () => {
-  if (state.offlineMode || !state.token) return toast('Спочатку увійдіть із кодом таблиці', 'cloud');
-  await flushQueue();
-  toast(store.pendingQueue.length ? 'Частина ще в черзі' : 'Бекап синхронізовано', 'cloud');
+  if (state.offlineMode || !state.token) return toast('Локальний режим', 'cloud');
+  await flushQueue(); toast('Готово', 'cloud');
 };
-
 $('btnExportJson').onclick = () => {
   const text = JSON.stringify({ eveningGames: state.eveningGames, store }, null, 2);
   openModal(`
-    <div class="modal-head"><h3>${ico('export', 18)} Експорт даних</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
+    <div class="modal-head"><h3>${ico('export', 18)} JSON</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
     <pre class="copy-box">${escapeHtml(text)}</pre>
-    <button class="btn primary" onclick="navigator.clipboard.writeText(${JSON.stringify(text)});toast('JSON скопійовано','copy')">${ico('copy', 16, 'dark')} Скопіювати JSON</button>
+    <button class="btn primary" onclick="navigator.clipboard.writeText(${JSON.stringify(text)});toast('Скопійовано','copy')">${ico('copy', 16, 'dark')} Копіювати</button>
   `);
 };
 
-// ===== НОВА ГРА =====
+// Нова гра (починаємо з 3)
 $('btnNewGame').onclick = () => {
   const today = new Date().toISOString().slice(0, 10);
   let count = 12;
   openModal(`
     <div class="modal-head"><h3>${ico('sparkle', 18)} Нова гра</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
-    <div class="field">
-      <label>Дата гри</label>
-      <input id="ngDate" type="date" value="${today}">
-    </div>
-    <div class="muted" style="text-align:center;">Кількість гравців за столом</div>
+    <div class="field"><label>Дата</label><input id="ngDate" type="date" value="${today}"></div>
     <div class="stepper">
       <button class="step-btn" id="ngMinus">−</button>
       <div class="step-val" id="ngCount">12</div>
       <button class="step-btn" id="ngPlus">+</button>
     </div>
-    <div class="muted" style="text-align:center;margin-bottom:14px;">Без нумерації • зручно для 12, 15, 20, 22–23+</div>
-    <button class="btn primary" id="ngStart">Створити стіл</button>
+    <button class="btn primary" id="ngStart">За стіл</button>
   `);
-  $('ngMinus').onclick = () => { count = Math.max(4, count - 1); $('ngCount').textContent = count; };
+  $('ngMinus').onclick = () => { count = Math.max(3, count - 1); $('ngCount').textContent = count; };
   $('ngPlus').onclick = () => { count = Math.min(30, count + 1); $('ngCount').textContent = count; };
   $('ngStart').onclick = () => {
     const date = $('ngDate').value || today;
     const players = Array.from({ length: count }, (_, i) => ({
       id: 'p_' + i + '_' + Math.random().toString(36).slice(2, 6),
-      nick: 'Гравець ' + (i + 1),
+      nick: '',
       role: 'citizen',
       alive: true,
       katTargetId: null,
       points: 0
     }));
-    state.game = {
-      id: 'g_' + Date.now(),
-      date,
-      phase: 'Ніч знайомства',
-      day: 1,
-      players,
-      log: [{ phase: '— НІЧ ЗНАЙОМСТВА —', text: 'Роздача ролей (' + count + ' гравців)' }],
-      docSaves: []
-    };
+    state.activeSeatIdx = 0;
+    state.game = { id: 'g_' + Date.now(), date, phase: 'Ніч знайомства', day: 1, players, log: [], docSaves: [] };
     saveLocalGame();
     closeModal();
     renderGame();
     showScreen('screenGame');
+    setTimeout(() => $('quickSeatInput').focus(), 60);
   };
 };
 
@@ -577,6 +532,45 @@ $('btnEye').onclick = () => {
   renderGame();
 };
 
+// Садіння через Enter (попереднє ім'я замінюється автоматично, перехід до наступного місця)
+function commitQuickSeat() {
+  const g = state.game;
+  if (!g) return;
+  const val = $('quickSeatInput').value.trim();
+  if (!val) return;
+  const p = g.players[state.activeSeatIdx] || g.players[0];
+  p.nick = val;
+  state.activeSeatIdx = (state.activeSeatIdx + 1) % g.players.length;
+  $('quickSeatInput').value = '';
+  saveLocalGame();
+  renderGame();
+  $('quickSeatInput').focus();
+}
+$('quickSeatInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); commitQuickSeat(); } });
+$('btnAddSeat').onclick = () => {
+  const g = state.game;
+  if (!g) return;
+  const val = $('quickSeatInput').value.trim();
+  g.players.push({
+    id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    nick: val || '',
+    role: 'citizen',
+    alive: true,
+    katTargetId: null,
+    points: 0
+  });
+  state.activeSeatIdx = g.players.length - 1;
+  $('quickSeatInput').value = '';
+  saveLocalGame();
+  renderGame();
+};
+$('btnQuickRole').onclick = () => {
+  const g = state.game;
+  if (!g || !g.players.length) return;
+  const p = g.players[state.activeSeatIdx] || g.players[0];
+  openPlayerEdit(p.id);
+};
+
 function renderGame() {
   const g = state.game;
   if (!g) return;
@@ -584,37 +578,44 @@ function renderGame() {
   $('phaseLabel').innerHTML = `${ico(isNight ? 'moon' : 'sun', 13)} <span>${escapeHtml(g.phase)}</span>`;
   $('gameDateLabel').textContent = g.date;
   const alive = g.players.filter(p => p.alive).length;
-  $('aliveCount').textContent = `Живі: ${alive}/${g.players.length}`;
+  $('aliveCount').textContent = `${alive}/${g.players.length}`;
 
   const linkedIds = new Set(g.players.filter(p => p.alive && p.katTargetId).map(p => p.katTargetId));
-  $('playersGrid').innerHTML = g.players.map(p => {
+  $('playersGrid').innerHTML = g.players.map((p, idx) => {
     const r = roleById(p.role);
-    const showImg = state.revealRoles;
+    const active = idx === state.activeSeatIdx;
     const badges = [
       !p.alive ? ico('skull', 13, 'muted') : '',
       p.katTargetId ? ico('dagger', 13) : '',
       linkedIds.has(p.id) ? ico('target', 13, 'danger') : ''
     ].filter(Boolean).join('');
+    const nickSafe = escapeAttr(p.nick || '');
     return `
-      <div class="p-card ${p.alive ? '' : 'dead'} ${linkedIds.has(p.id) ? 'linked' : ''}" onclick="openPlayerEdit('${p.id}')">
-        <button class="p-info-btn" title="Профіль гравця" onclick="event.stopPropagation(); openProfile('${escapeAttr(p.nick)}')">i</button>
-        <div class="avatar">${showImg ? `<img src="${r.img}" alt="${r.name}" onerror="this.remove()">` : ico('theater', 26)}</div>
-        <div class="p-nick">${escapeHtml(p.nick)}</div>
-        <div class="p-role ${showImg ? '' : 'hidden-role'}">${showImg ? r.name : '• • •'}</div>
+      <div class="p-card ${active ? 'active-seat' : ''} ${p.alive ? '' : 'dead'} ${linkedIds.has(p.id) ? 'linked' : ''}" onclick="selectSeat(${idx})">
+        <button class="p-info-btn" title="Профіль" onclick="event.stopPropagation(); openProfile('${nickSafe}')">i</button>
+        <div class="avatar"><img src="${r.img}" alt="${r.name}" onerror="this.style.display='none'"></div>
+        <div class="p-nick">${escapeHtml(p.nick || 'Вільне місце')}</div>
+        <div class="p-role ${state.revealRoles ? '' : 'hidden-role'}">${state.revealRoles ? r.name : '• • •'}</div>
         <div class="p-badges">${badges}</div>
       </div>
     `;
   }).join('');
 }
 
+window.selectSeat = (idx) => {
+  state.activeSeatIdx = idx;
+  renderGame();
+  const p = state.game.players[idx];
+  if (p) openPlayerEdit(p.id);
+};
+
 window.openPlayerEdit = (pid) => {
   const p = state.game.players.find(x => x.id === pid);
   if (!p) return;
   const others = state.game.players.filter(x => x.id !== pid && x.alive);
   openModal(`
-    <div class="modal-head"><h3>${ico('user', 18)} Картка гравця</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
-    <div class="field"><label>Нік гравця</label><input id="epNick" value="${escapeAttr(p.nick)}"></div>
-    <label class="muted">Роль</label>
+    <div class="modal-head"><h3>${ico('user', 18)} Гравець</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
+    <div class="field"><label>Ім'я / нік</label><input id="epNick" value="${escapeAttr(p.nick)}" placeholder="Введіть нік"></div>
     <div class="roles-pick">
       ${ROLES.map(r => `
         <button type="button" class="role-opt ${p.role === r.id ? 'selected' : ''}" data-role="${r.id}">
@@ -624,18 +625,20 @@ window.openPlayerEdit = (pid) => {
       `).join('')}
     </div>
     <div id="katWrap" class="field ${p.role === 'kat' ? '' : 'hidden'}" style="margin-top:12px;">
-      <label>${ico('dagger', 14)} Жертва Ката (вибуде разом із ним завжди)</label>
+      <label>${ico('dagger', 14)} Прив'язка Ката</label>
       <select id="epKat">
-        <option value="">— не обрано —</option>
-        ${others.map(o => `<option value="${o.id}" ${p.katTargetId === o.id ? 'selected' : ''}>${escapeHtml(o.nick)}</option>`).join('')}
+        <option value="">—</option>
+        ${others.map(o => `<option value="${o.id}" ${p.katTargetId === o.id ? 'selected' : ''}>${escapeHtml(o.nick || 'Місце')}</option>`).join('')}
       </select>
     </div>
     <div style="display:flex;gap:8px;margin-top:14px;">
       <button class="btn primary" id="epSave">Зберегти</button>
-      <button class="btn" id="epProfile">i Профіль</button>
+      <button class="btn" id="epProfile">i</button>
     </div>
   `);
   let selRole = p.role;
+  const nickInp = $('epNick');
+  nickInp.addEventListener('focus', () => nickInp.select());
   document.querySelectorAll('.role-opt').forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll('.role-opt').forEach(b => b.classList.remove('selected'));
@@ -645,25 +648,24 @@ window.openPlayerEdit = (pid) => {
     };
   });
   $('epSave').onclick = () => {
-    p.nick = $('epNick').value.trim() || p.nick;
+    p.nick = $('epNick').value.trim();
     p.role = selRole;
     p.katTargetId = selRole === 'kat' ? ($('epKat').value || null) : null;
     saveLocalGame();
     closeModal();
     renderGame();
   };
-  $('epProfile').onclick = () => openProfile($('epNick').value.trim() || p.nick);
+  $('epProfile').onclick = () => { const n = $('epNick').value.trim(); if (n) openProfile(n); };
 };
 
 window.openProfile = (nick) => {
+  if (!nick) return toast('Спочатку введіть нік', 'user');
   const pts = store.points.filter(x => x.nick.toLowerCase() === nick.toLowerCase());
   const bal = store.balance.filter(x => x.nick.toLowerCase() === nick.toLowerCase());
   const hist = store.history.filter(x => x.nick.toLowerCase() === nick.toLowerCase());
-
   const totalEarned = pts.reduce((a, b) => a + b.points, 0);
   const totalAdj = bal.reduce((a, b) => a + b.amount, 0);
   const currentBalance = totalEarned + totalAdj;
-
   const bySeason = { winter: 0, spring: 0, summer: 0, autumn: 0 };
   pts.forEach(x => {
     const m = Number((x.date || '').slice(5, 7));
@@ -676,126 +678,100 @@ window.openProfile = (nick) => {
   openModal(`
     <div class="modal-head"><h3>${ico('user', 18)} ${escapeHtml(nick)}</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
     <div class="panel" style="text-align:center;margin-bottom:10px;">
-      <div class="muted">Поточний баланс</div>
+      <div class="muted">Баланс</div>
       <div style="font-size:36px;font-weight:800;color:var(--gold2);">${currentBalance}</div>
-      <div class="muted">Набрано: ${totalEarned} • Списання/правки: ${totalAdj} • Ігор: ${hist.length}</div>
+      <div class="muted">Бали: ${totalEarned} • Правки: ${totalAdj} • Ігор: ${hist.length}</div>
     </div>
     <div class="chips" style="justify-content:center;">
-      <span class="chip">${ico('snowflake', 13)} Зима: <b>${bySeason.winter}</b></span>
-      <span class="chip">${ico('flower', 13)} Весна: <b>${bySeason.spring}</b></span>
-      <span class="chip">${ico('sun', 13)} Літо: <b>${bySeason.summer}</b></span>
-      <span class="chip">${ico('leaf', 13)} Осінь: <b>${bySeason.autumn}</b></span>
+      <span class="chip">${ico('snowflake', 13)} ${bySeason.winter}</span>
+      <span class="chip">${ico('flower', 13)} ${bySeason.spring}</span>
+      <span class="chip">${ico('sun', 13)} ${bySeason.summer}</span>
+      <span class="chip">${ico('leaf', 13)} ${bySeason.autumn}</span>
     </div>
     <div class="panel" style="margin-bottom:10px;">
-      <h3 style="font-size:14px;margin-bottom:8px;">Списання / коригування балів</h3>
       <div style="display:flex;gap:8px;margin-bottom:8px;">
-        <button class="btn danger sm" id="profMinus200">−200 за роль</button>
-        <input id="profCustomAmt" type="number" placeholder="Сума (напр. -100)" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:#100d0b;">
+        <button class="btn danger sm" id="profMinus200">−200</button>
+        <input id="profCustomAmt" type="number" placeholder="Сума" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:#100d0b;">
       </div>
-      <button class="btn sm" id="profApplyAmt" style="width:100%;">Застосувати суму</button>
+      <button class="btn sm" id="profApplyAmt" style="width:100%;">Застосувати</button>
     </div>
-    <div class="muted" style="margin-bottom:6px;">Останні операції</div>
     <div style="max-height:140px;overflow-y:auto;">
-      ${bal.slice(-5).reverse().map(b => `<div class="list-row"><span>${b.date} • ${escapeHtml(b.reason)}</span><b style="color:${b.amount<0?'#ff7b7f':'#6ee7b7'}">${b.amount>0?'+':''}${b.amount}</b></div>`).join('') || '<div class="muted">Списань ще немає</div>'}
+      ${bal.slice(-5).reverse().map(b => `<div class="list-row"><span>${b.date} • ${escapeHtml(b.reason)}</span><b style="color:${b.amount<0?'#ff7b7f':'#6ee7b7'}">${b.amount>0?'+':''}${b.amount}</b></div>`).join('') || '<div class="muted">—</div>'}
     </div>
   `);
-
   const doAdj = async (amount, reason) => {
     const date = new Date().toISOString().slice(0, 10);
-    store.balance.push({ nick, date, amount, reason });
-    saveStore();
+    store.balance.push({ nick, date, amount, reason }); saveStore();
     await queueOrSync({ action: 'adjustBalance', nick, amount, reason, date });
-    toast(`Готово: ${amount > 0 ? '+' : ''}${amount} балів`);
-    openProfile(nick);
+    toast(`${amount > 0 ? '+' : ''}${amount}`); openProfile(nick);
   };
-  $('profMinus200').onclick = () => doAdj(-200, 'купив роль');
-  $('profApplyAmt').onclick = () => {
-    const v = Number($('profCustomAmt').value);
-    if (!v) return toast('Введіть число', 'timer');
-    doAdj(v, v < 0 ? 'списання балів' : 'бонус');
-  };
+  $('profMinus200').onclick = () => doAdj(-200, 'роль');
+  $('profApplyAmt').onclick = () => { const v = Number($('profCustomAmt').value); if (v) doAdj(v, v < 0 ? 'списання' : 'бонус'); };
 };
 
 $('btnNightStep').onclick = () => {
   const alive = state.game.players.filter(p => p.alive);
-  const opts = `<option value="">— нікого —</option>` + alive.map(p => `<option value="${p.id}">${escapeHtml(p.nick)}</option>`).join('');
+  const opts = `<option value="">—</option>` + alive.map(p => `<option value="${p.id}">${escapeHtml(p.nick || 'Місце')}</option>`).join('');
   openModal(`
-    <div class="modal-head"><h3>${ico('moon', 18)} Нічні дії</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
-    <div class="field"><label>${ico('target', 14)} Постріл мафії</label><select id="nMafia">${opts}</select></div>
-    <div class="field"><label>${ico('scale', 14)} Вирок судді</label><select id="nJudge">${opts}</select></div>
-    <div class="field"><label>${ico('shield', 14)} Порятунок лікаря (скасовує мафію і суддю)</label><select id="nDoc">${opts}</select></div>
-    <button class="btn primary" id="nApply">Завершити ніч</button>
+    <div class="modal-head"><h3>${ico('moon', 18)} Ніч</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
+    <div class="field"><label>${ico('target', 14)} Мафія</label><select id="nMafia">${opts}</select></div>
+    <div class="field"><label>${ico('scale', 14)} Суддя</label><select id="nJudge">${opts}</select></div>
+    <div class="field"><label>${ico('shield', 14)} Лікар</label><select id="nDoc">${opts}</select></div>
+    <button class="btn primary" id="nApply">Далі</button>
   `);
   $('nApply').onclick = () => {
     const mId = $('nMafia').value, jId = $('nJudge').value, dId = $('nDoc').value;
     const g = state.game;
     const doc = g.players.find(p => p.role === 'doctor' && p.alive);
     const out = [];
-
     if (doc && dId) {
       const target = g.players.find(p => p.id === dId);
-      if (target) {
-        let pts = 1;
-        if (mId === dId) pts = target.role === 'sheriff' ? 5 : 3;
-        doc.points += pts;
-        g.docSaves.push({ nick: doc.nick, pts, reason: `лікар (${target.nick})` });
-      }
+      if (target) doc.points += (mId === dId ? (target.role === 'sheriff' ? 5 : 3) : 1);
     }
-
     const mafiaKilled = mId && mId !== dId ? g.players.find(p => p.id === mId) : null;
     const judgeKilled = jId && jId !== dId ? g.players.find(p => p.id === jId) : null;
-
     [mafiaKilled, judgeKilled].forEach(victim => {
       if (victim && victim.alive) {
-        victim.alive = false;
-        out.push(victim);
+        victim.alive = false; out.push(victim);
         if (victim === mafiaKilled && victim.role === 'kat' && victim.katTargetId) {
           const linked = g.players.find(p => p.id === victim.katTargetId);
-          if (linked && linked.alive) {
-            linked.alive = false;
-            out.push(linked);
-          }
+          if (linked && linked.alive) { linked.alive = false; out.push(linked); }
         }
       }
     });
-
     g.phase = `День ${g.day}`;
-    g.log.push({ phase: `— НІЧ ${g.day} —`, text: out.length ? 'Вибули: ' + out.map(x => x.nick).join(', ') : 'Ніхто не вибув' });
-    g.day += 1;
-    saveLocalGame();
-    closeModal();
-    renderGame();
+    g.log.push({ phase: `— НІЧ ${g.day} —`, text: out.length ? out.map(x => x.nick || 'Місце').join(', ') : '—' });
+    g.day += 1; saveLocalGame(); closeModal(); renderGame();
     if (out.length) {
       openModal(`
         <div class="modal-head"><h3>${ico('sun', 18)} Ранок</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
         <div style="text-align:center;padding:12px 0;">
-          ${out.map(x => `<div style="font-size:20px;font-weight:800;margin:6px 0;">Вибув: ${escapeHtml(x.nick)}</div><div class="muted" style="margin-bottom:8px;">(роль для ведучої: ${roleById(x.role).name})</div>`).join('')}
+          ${out.map(x => `<div style="font-size:20px;font-weight:800;margin:6px 0;">Вибув: ${escapeHtml(x.nick || 'Місце')}</div><div class="muted">${roleById(x.role).name}</div>`).join('')}
         </div>
-        <button class="btn primary" onclick="closeModal()">Зрозуміло</button>
+        <button class="btn primary" onclick="closeModal()">ОК</button>
       `);
-    } else toast('Цієї ночі ніхто не вибув', 'moon');
+    }
   };
 };
 
 $('btnDayVote').onclick = () => {
   const alive = state.game.players.filter(p => p.alive);
   openModal(`
-    <div class="modal-head"><h3>${ico('sun', 18)} Денне вибуття</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
-    <div>${alive.map(p => `<button class="btn" style="margin-bottom:6px;justify-content:space-between;" onclick="kickPlayer('${p.id}')"><span>${escapeHtml(p.nick)}</span><span class="muted">Вибуває</span></button>`).join('')}</div>
+    <div class="modal-head"><h3>${ico('sun', 18)} Вибуття</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
+    <div>${alive.map(p => `<button class="btn" style="margin-bottom:6px;justify-content:space-between;" onclick="kickPlayer('${p.id}')"><span>${escapeHtml(p.nick || 'Місце')}</span><span class="muted">${roleById(p.role).name}</span></button>`).join('')}</div>
   `);
 };
 window.kickPlayer = (pid) => {
   const p = state.game.players.find(x => x.id === pid);
   if (!p) return;
   p.alive = false;
-  state.game.log.push({ phase: `— ${state.game.phase.toUpperCase()} —`, text: `Вибув: ${p.nick}` });
-  saveLocalGame();
-  renderGame();
+  state.game.log.push({ phase: `— ${state.game.phase.toUpperCase()} —`, text: p.nick || 'Місце' });
+  saveLocalGame(); renderGame();
   openModal(`
-    <div class="modal-head"><h3>${ico('skull', 18)} Вибуття</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
+    <div class="modal-head"><h3>${ico('skull', 18)} Вибув</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
     <div style="text-align:center;padding:14px 0;">
-      <div style="font-size:22px;font-weight:800;">Вибув: ${escapeHtml(p.nick)}</div>
-      <div class="muted" style="margin-top:6px;">(для ведучої: ${roleById(p.role).name})</div>
+      <div style="font-size:22px;font-weight:800;">${escapeHtml(p.nick || 'Місце')}</div>
+      <div class="muted" style="margin-top:6px;">${roleById(p.role).name}</div>
     </div>
     <button class="btn primary" onclick="closeModal()">ОК</button>
   `);
@@ -803,56 +779,35 @@ window.kickPlayer = (pid) => {
 
 $('btnFinishGame').onclick = () => {
   openModal(`
-    <div class="modal-head"><h3>${ico('flag', 18)} Завершити гру</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
-    <div class="field">
-      <label>Хто переміг?</label>
-      <select id="fgWinner">
-        <option value="peace">Мирне місто</option>
-        <option value="mafia">Мафія</option>
-      </select>
-    </div>
-    <button class="btn primary" id="fgSave">Зберегти в додатку й показати бали</button>
+    <div class="modal-head"><h3>${ico('flag', 18)} Фінал</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
+    <div class="field"><select id="fgWinner"><option value="peace">Мирне місто</option><option value="mafia">Мафія</option></select></div>
+    <button class="btn primary" id="fgSave">Зберегти</button>
   `);
   $('fgSave').onclick = async () => {
     const winner = $('fgWinner').value;
     const g = state.game;
     const points = [];
     g.players.forEach(p => {
+      if (!p.nick) return;
       const r = roleById(p.role);
       store.history.push({ gameId: g.id, date: g.date, nick: p.nick, role: r.name, side: r.side });
-      const winPts = r.side === winner ? 5 : 0;
-      const total = winPts + (p.points || 0);
+      const total = (r.side === winner ? 5 : 0) + (p.points || 0);
       if (total > 0) {
-        const reason = winPts ? `перемога (${r.name})` : r.name;
-        points.push({ nick: p.nick, points: total, reason });
-        store.points.push({ gameId: g.id, date: g.date, nick: p.nick, points: total, reason });
+        points.push({ nick: p.nick, points: total, reason: r.name });
+        store.points.push({ gameId: g.id, date: g.date, nick: p.nick, points: total, reason: r.name });
       }
     });
     saveStore();
     points.sort((a, b) => b.points - a.points);
-
     state.eveningGames.push({ date: g.date, winner, points });
     localStorage.setItem('mk_evening', JSON.stringify(state.eveningGames));
-    state.game = null;
-    saveLocalGame();
-
-    await queueOrSync({
-      action: 'saveGame',
-      gameId: g.id,
-      date: g.date,
-      eveningNum: state.eveningGames.length,
-      winner,
-      players: g.players.map(p => ({ nick: p.nick, role: roleById(p.role).name, side: roleById(p.role).side })),
-      points
-    });
-
-    const text = `Гра (${g.date}) — перемогли: ${winner === 'peace' ? 'Мирне місто' : 'Мафія'}\n` +
-      points.map((x, i) => `${i + 1}. ${x.nick} — +${x.points}`).join('\n');
+    state.game = null; saveLocalGame();
+    await queueOrSync({ action: 'saveGame', gameId: g.id, date: g.date, eveningNum: state.eveningGames.length, winner, points });
+    const text = points.map((x, i) => `${i + 1}. ${x.nick} — +${x.points}`).join('\n') || '—';
     openModal(`
-      <div class="modal-head"><h3>${ico('check', 18)} Гру збережено</h3><button class="icon-btn" onclick="closeModal();showScreen('screenHome')">${ico('close', 15)}</button></div>
+      <div class="modal-head"><h3>${ico('check', 18)} Збережено</h3><button class="icon-btn" onclick="closeModal();showScreen('screenHome')">${ico('close', 15)}</button></div>
       <pre class="copy-box">${escapeHtml(text)}</pre>
-      <button class="btn primary" onclick="navigator.clipboard.writeText(${JSON.stringify(text)});toast('Скопійовано','copy')">${ico('copy', 16, 'dark')} Скопіювати</button>
-      <button class="btn ghost" style="margin-top:8px;" onclick="closeModal();showScreen('screenHome')">На головну</button>
+      <button class="btn primary" onclick="navigator.clipboard.writeText(${JSON.stringify(text)});toast('Скопійовано','copy')">${ico('copy', 16, 'dark')} Копіювати</button>
     `);
   };
 };
@@ -861,104 +816,75 @@ $('btnEveningSummary').onclick = () => {
   const agg = {};
   state.eveningGames.forEach(g => g.points.forEach(p => { agg[p.nick] = (agg[p.nick] || 0) + p.points; }));
   const sorted = Object.entries(agg).sort((a, b) => b[1] - a[1]);
-  const text = sorted.length
-    ? `Підсумок ігрового вечора (${state.eveningGames.length} ігор):\n` + sorted.map(([n, v], i) => `${i + 1}. ${n} — ${v} балів`).join('\n')
-    : 'За цей вечір ще немає збережених ігор.';
+  const text = sorted.length ? sorted.map(([n, v], i) => `${i + 1}. ${n} — ${v}`).join('\n') : '—';
   openModal(`
-    <div class="modal-head"><h3>${ico('moon', 18)} Підсумок вечора</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
+    <div class="modal-head"><h3>${ico('moon', 18)} Вечір</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
     <pre class="copy-box">${escapeHtml(text)}</pre>
     <div style="display:flex;gap:8px;margin-top:10px;">
-      <button class="btn primary" onclick="navigator.clipboard.writeText(${JSON.stringify(text)});toast('Скопійовано','copy')">${ico('copy', 16, 'dark')} Скопіювати</button>
+      <button class="btn primary" onclick="navigator.clipboard.writeText(${JSON.stringify(text)});toast('Скопійовано','copy')">${ico('copy', 16, 'dark')} Копіювати</button>
       <button class="btn danger sm" id="evClear">Скинути</button>
     </div>
   `);
-  $('evClear').onclick = () => { state.eveningGames = []; localStorage.setItem('mk_evening', '[]'); closeModal(); toast('Вечір очищено'); };
+  $('evClear').onclick = () => { state.eveningGames = []; localStorage.setItem('mk_evening', '[]'); closeModal(); };
 };
 
 $('btnOpenRatings').onclick = () => renderRatingsModal('winter');
 window.renderRatingsModal = (seasonKey) => {
   const s = SEASONS[seasonKey] || SEASONS.all;
-
   const balanceTotals = {};
-  store.points.forEach(x => {
-    const key = x.nick.toLowerCase();
-    balanceTotals[key] = (balanceTotals[key] || 0) + x.points;
-  });
-  store.balance.forEach(x => {
-    const key = x.nick.toLowerCase();
-    balanceTotals[key] = (balanceTotals[key] || 0) + x.amount;
-  });
-
+  store.points.forEach(x => { const k = x.nick.toLowerCase(); balanceTotals[k] = (balanceTotals[k] || 0) + x.points; });
+  store.balance.forEach(x => { const k = x.nick.toLowerCase(); balanceTotals[k] = (balanceTotals[k] || 0) + x.amount; });
   const seasonTotals = {};
   store.points.forEach(x => {
     const m = Number((x.date || '').slice(5, 7));
-    if (seasonKey === 'all' || s.months.includes(m)) {
-      seasonTotals[x.nick] = (seasonTotals[x.nick] || 0) + x.points;
-    }
+    if (seasonKey === 'all' || s.months.includes(m)) seasonTotals[x.nick] = (seasonTotals[x.nick] || 0) + x.points;
   });
-
   const sorted = Object.entries(seasonTotals).sort((a, b) => b[1] - a[1]);
-
   openModal(`
     <div class="modal-head"><h3>${ico('trophy', 18)} Рейтинги</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
-    <div class="chips">
-      ${Object.keys(SEASONS).map(k => `<button class="chip ${k === seasonKey ? 'active' : ''}" onclick="renderRatingsModal('${k}')">${ico(SEASONS[k].icon, 13)} <span>${SEASONS[k].label}</span></button>`).join('')}
-    </div>
+    <div class="chips">${Object.keys(SEASONS).map(k => `<button class="chip ${k === seasonKey ? 'active' : ''}" onclick="renderRatingsModal('${k}')">${ico(SEASONS[k].icon, 13)} <span>${SEASONS[k].label}</span></button>`).join('')}</div>
     <div style="max-height:50vh;overflow-y:auto;">
       ${sorted.length ? `
-        <div class="list-row" style="font-size:12px;color:var(--muted);padding-top:4px;padding-bottom:6px;border-bottom:1px solid var(--line);">
-          <span style="flex:1;">Гравець</span>
-          <span style="width:60px;text-align:right;">Бали</span>
-          <span style="width:72px;text-align:right;">Баланс</span>
-          <span style="width:26px;"></span>
+        <div class="list-row" style="font-size:12px;color:var(--muted);padding-top:4px;padding-bottom:6px;">
+          <span style="flex:1;">Гравець</span><span style="width:58px;text-align:right;">Бали</span><span style="width:72px;text-align:right;">Баланс</span><span style="width:26px;"></span>
         </div>
         ${sorted.map(([n, v], i) => {
           const bal = balanceTotals[n.toLowerCase()] ?? v;
-          return `
-            <div class="list-row">
-              <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>${i + 1}.</b> ${escapeHtml(n)}</span>
-              <b style="width:60px;text-align:right;color:var(--gold2);">${v}</b>
-              <b style="width:72px;text-align:right;color:${bal < 0 ? '#ff7b7f' : '#6ee7b7'};">${bal}</b>
-              <button class="p-info-btn" style="position:static;margin-left:4px;" onclick="openProfile('${escapeAttr(n)}')">i</button>
-            </div>
-          `;
+          return `<div class="list-row">
+            <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>${i + 1}.</b> ${escapeHtml(n)}</span>
+            <b style="width:58px;text-align:right;color:var(--gold2);">${v}</b>
+            <b style="width:72px;text-align:right;color:${bal < 0 ? '#ff7b7f' : '#6ee7b7'};">${bal}</b>
+            <button class="p-info-btn" style="position:static;" onclick="openProfile('${escapeAttr(n)}')">i</button>
+          </div>`;
         }).join('')}
-      ` : '<div class="muted">Даних за цей період ще немає</div>'}
+      ` : '<div class="muted">—</div>'}
     </div>
   `);
 };
 
 $('btnLog').onclick = () => {
-  const g = state.game;
-  if (!g) return;
+  const g = state.game; if (!g) return;
   openModal(`
     <div class="modal-head"><h3>${ico('scroll', 18)} Журнал</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
-    ${g.log.map(l => `<div style="margin-bottom:8px;"><div style="font-size:11px;color:var(--gold);letter-spacing:1px;">${escapeHtml(l.phase)}</div><div>${escapeHtml(l.text)}</div></div>`).join('')}
+    ${g.log.map(l => `<div style="margin-bottom:8px;"><div style="font-size:11px;color:var(--gold);">${escapeHtml(l.phase)}</div><div>${escapeHtml(l.text)}</div></div>`).join('') || '<div class="muted">—</div>'}
   `);
 };
 
 $('btnTimer').onclick = () => {
-  const draw = () => {
-    const m = Math.floor(state.timerSec / 60);
-    const s = String(state.timerSec % 60).padStart(2, '0');
-    $('tmVal') && ($('tmVal').textContent = `${m}:${s}`);
-  };
+  const draw = () => { const m = Math.floor(state.timerSec / 60), s = String(state.timerSec % 60).padStart(2, '0'); $('tmVal') && ($('tmVal').textContent = `${m}:${s}`); };
   openModal(`
-    <div class="modal-head"><h3>${ico('timer', 18)} Таймер промови</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
+    <div class="modal-head"><h3>${ico('timer', 18)} Таймер</h3><button class="icon-btn" onclick="closeModal()">${ico('close', 15)}</button></div>
     <div id="tmVal" class="timer-box">1:00</div>
     <div style="display:flex;gap:8px;justify-content:center;">
-      <button class="btn primary sm" id="tmStart">Старт / Пауза</button>
-      <button class="btn sm" id="tmPlus">+30 с</button>
-      <button class="btn ghost sm" id="tmReset">Скинути</button>
+      <button class="btn primary sm" id="tmStart">Старт</button>
+      <button class="btn sm" id="tmPlus">+30</button>
+      <button class="btn ghost sm" id="tmReset">0</button>
     </div>
   `);
   draw();
   $('tmStart').onclick = () => {
     if (state.timerId) { clearInterval(state.timerId); state.timerId = null; return; }
-    state.timerId = setInterval(() => {
-      if (state.timerSec > 0) { state.timerSec--; draw(); }
-      else { clearInterval(state.timerId); state.timerId = null; toast('Час вийшов', 'timer'); }
-    }, 1000);
+    state.timerId = setInterval(() => { if (state.timerSec > 0) { state.timerSec--; draw(); } else { clearInterval(state.timerId); state.timerId = null; } }, 1000);
   };
   $('tmPlus').onclick = () => { state.timerSec += 30; draw(); };
   $('tmReset').onclick = () => { clearInterval(state.timerId); state.timerId = null; state.timerSec = 60; draw(); };
