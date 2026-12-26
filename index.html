@@ -473,7 +473,7 @@
 </div>
 
 <script>
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxlt8K92q_4ORYrfqIuVR67QfueTwZfwHmABJr9lSTnJGXstvQIDfPTPOWyComrJNnO1Q/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycby3xAXx4jDUnfyYMjl9C3HXVjGy5E90FGGeA4Q8iyquTmxwHYGHeH3rsGUJxL7DnFGJMQ/exec';
   const dateEl = document.getElementById('gameDate');
   let GAME_ID = 'game-1';
   let token = null;
@@ -600,7 +600,7 @@
     setStatus(ready ? 'всі місця заповнені, можна починати' : 'заповнено ' + filled + ' з ' + N);
   }
 
-  const MAX_ONE_TABLE = 15;
+  const MAX_ONE_TABLE = 12;
 
   function setCount(count) {
     const n = parseInt(count, 10);
@@ -611,7 +611,7 @@
     const hint = document.getElementById('tableHint');
     hint.textContent = n <= MAX_ONE_TABLE
       ? 'один стіл. натисніть місце, щоб ввести нік і роль'
-      : 'понад 15 гравців: два столи з’являться в наступному кроці';
+      : 'понад 12 гравців: два столи з’являться в наступному кроці';
     renderSetup();
   }
 
@@ -678,7 +678,7 @@
   let gameDots = [];
 
   function startGame() {
-    if (N > MAX_ONE_TABLE) { setStatus('поки що один стіл, до 15 гравців'); return; }
+    if (N > MAX_ONE_TABLE) { setStatus('поки що один стіл, до 12 гравців'); return; }
     if (!players.every(p => p.nick.trim() && p.role)) return;
     GAME_ID = 'g_' + Date.now();
     N = players.length;
