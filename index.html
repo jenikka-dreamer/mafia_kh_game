@@ -456,7 +456,7 @@
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbzY0mRTB-A7ZDwK3BbeKpTGyT2o-BhZTl89eUIDyOdDnKpFitTu8c-FWIySan9l5KWmcw/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzJwNhSAgGLH9m4OPVIc2W3IGfCHDdHIyHgm_-Dt0Mp6j4pkct1MwBNXfB9LPMRfAp-OA/exec';
 const MIN_PLAYERS = 4;
 const MAX_PLAYERS = 23;
 
@@ -489,7 +489,7 @@ const $ = id => document.getElementById(id);
 const roleById = id => ROLES.find(r => r.id === id) || ROLES[0];
 const normNick = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-const escA = s => String(s).replace(/\/g, '\\').replace(/'/g, "\'");
+const escA = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
 function getHostKey() {
   const h = normNick(localStorage.getItem('mk_host') || 'local');
@@ -1164,8 +1164,7 @@ function openEveningReport() {
   const text = [
     `Підсумок вечора (${eveningGames.length} ігор):`,
     ...ranked.map(([k, v], i) => `${i + 1}. ${labels[k]} — ${v}`)
-  ].join('
-');
+  ].join('\n');
   $('modalBox').innerHTML = `
     <div class="modal-head">
       <div class="modal-title">Підсумок вечора</div>
