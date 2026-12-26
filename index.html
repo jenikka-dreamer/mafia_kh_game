@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mafia Kharkiv</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,6 +142,13 @@
     border: 1px solid var(--gold); background: #1a0508; color: var(--gold-hi);
     font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;
   }
+  .seat .votes-badge {
+    position: absolute; left: 2px; top: -2px; z-index: 4;
+    min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px;
+    border: 1px solid var(--gold-hi); background: #c8901e; color: var(--wine-deep);
+    font-size: 10px; font-weight: 700; display: none; align-items: center; justify-content: center;
+  }
+  .seat.has-votes .votes-badge { display: flex; }
   .seat .name { margin-top: 4px; font-size: 11px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .seat .name.empty { color: var(--muted); }
   .seat .role { font-size: 10px; color: var(--gold); min-height: 13px; opacity: 0; transition: opacity 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -154,6 +161,11 @@
     border-color: var(--gold-hi); background: radial-gradient(circle, #7a2a1a, #2a0a10);
     box-shadow: 0 0 18px rgba(255,220,120,0.95), 0 0 40px rgba(231,184,79,0.65);
     animation: pulse 1.4s ease-in-out infinite;
+  }
+  .seat.target-pick .dot {
+    border-style: dashed;
+    border-color: var(--gold-hi);
+    box-shadow: 0 0 14px rgba(255,220,120,0.6);
   }
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
   .seat.out { opacity: 0.35; }
@@ -187,12 +199,23 @@
     display: flex; align-items: center; justify-content: center; z-index: 20; padding: 16px;
   }
   .modal-box {
+    position: relative;
     width: 100%; max-width: 350px; max-height: 86vh; overflow-y: auto;
     border: 1.5px solid var(--gold); border-radius: 14px; padding: 16px;
     background: linear-gradient(180deg, #2a0810, #0e0205);
     box-shadow: 0 0 30px rgba(231,184,79,0.35);
   }
-  .modal-title { text-align: center; letter-spacing: 2px; color: var(--gold); font-size: 13px; margin-bottom: 10px; }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .modal-title { letter-spacing: 2px; color: var(--gold); font-size: 13px; }
+  .modal-x {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid rgba(231,184,79,0.65); background: rgba(26,5,8,0.95);
+    color: var(--gold-hi); font-size: 18px; line-height: 1;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
   .modal-box input {
     width: 100%; min-width: 0; padding: 10px 12px; border-radius: 8px;
     border: 1px solid rgba(231,184,79,0.6); background: #1a0508;
@@ -215,7 +238,6 @@
     border: 1px solid rgba(231,184,79,0.6); background: #1a0508; color: var(--text);
   }
 
-  /* Фікс поля дати для iOS Safari / Telegram Mini App */
   input[type="date"] {
     -webkit-appearance: none;
     appearance: none;
@@ -245,7 +267,7 @@
   #log {
     margin-top: 10px; background: rgba(26,5,8,0.75); border: 0.5px solid rgba(231,184,79,0.35);
     border-radius: 10px; padding: 10px 12px; font-family: Georgia, serif; font-size: 12px;
-    line-height: 1.7; color: #d9c48a; max-height: 130px; overflow-y: auto;
+    line-height: 1.7; color: #d9c48a; max-height: 140px; overflow-y: auto;
   }
   .list-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 2px; border-bottom: 0.5px solid rgba(231,184,79,0.25); font-size: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-bottom: 8px; }
@@ -322,7 +344,7 @@
       <div class="events">
         <button onclick="addEvent('Вбивство')">Вбивство</button>
         <button onclick="addEvent('Перевірка')">Перевірка</button>
-        <button class="primary" onclick="startVoting()">Голосування</button>
+        <button class="primary" id="voteBtn" onclick="startVoting()">Голосування</button>
         <button onclick="addEvent('Вибування')">Вибування</button>
         <button onclick="undo()">Відмінити</button>
         <button onclick="openFinish()">Завершити</button>
@@ -343,6 +365,7 @@
 </div>
 
 <script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbzJwNhSAgGLH9m4OPVIc2W3IGfCHDdHIyHgm_-Dt0Mp6j4pkct1MwBNXfB9LPMRfAp-OA/exec';
 const MAX_ONE_TABLE = 15;
 const CX = 170, CY = 180, RX = 125, RY = 140;
 
@@ -371,12 +394,30 @@ const SEASONS = {
 };
 
 function loadStore() {
-  try { return Object.assign({ points: [], balance: [], history: [] }, JSON.parse(localStorage.getItem('mk_store_v1') || '{}')); }
-  catch (e) { return { points: [], balance: [], history: [] }; }
+  try { return Object.assign({ points: [], balance: [], history: [], rules: [] }, JSON.parse(localStorage.getItem('mk_store_v1') || '{}')); }
+  catch (e) { return { points: [], balance: [], history: [], rules: [] }; }
 }
 let store = loadStore();
 function saveStore() { localStorage.setItem('mk_store_v1', JSON.stringify(store)); }
 let eveningGames = JSON.parse(localStorage.getItem('mk_evening') || '[]');
+
+function apiCall(payload) {
+  return new Promise(resolve => {
+    const cb = 'mk_cb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    const script = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); resolve({ ok: false, error: 'timeout' }); }, 8000);
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cb];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+    window[cb] = res => { cleanup(); resolve(res || { ok: false, error: 'empty' }); };
+    const body = Object.assign({ token: localStorage.getItem('mk_token') || '' }, payload);
+    script.src = `${API_URL}?callback=${encodeURIComponent(cb)}&data=${encodeURIComponent(JSON.stringify(body))}`;
+    script.onerror = () => { cleanup(); resolve({ ok: false, error: 'network' }); };
+    document.body.appendChild(script);
+  });
+}
 
 let N = 4;
 let players = Array.from({ length: 4 }, (_, i) => ({ seat: i + 1, nick: '', role: 'citizen' }));
@@ -385,6 +426,7 @@ let GAME_ID = 'g_' + Date.now();
 const history = [], out = new Set();
 let selected = null, rolesOpen = false;
 let stage = 'idle', voteStart = null, voteOrder = [], voteIdx = 0;
+let votesByTarget = {};
 let phase = 'день', day = 1;
 
 const $ = id => document.getElementById(id);
@@ -392,11 +434,20 @@ const roleById = id => ROLES.find(r => r.id === id) || ROLES[0];
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 const escA = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
-function doEnter() {
+async function doEnter() {
   const n = $('nickLogin').value.trim();
+  const code = $('codeLogin').value.trim();
   if (!n) { $('loginStatus').textContent = 'Введіть нік'; return; }
-  localStorage.setItem('mk_host', n);
-  enterOffline();
+  $('loginStatus').textContent = 'Вхід...';
+  const res = await apiCall({ action: 'enter', nick: n, code });
+  if (res && res.ok && res.token) {
+    localStorage.setItem('mk_token', res.token);
+    localStorage.setItem('mk_host', res.host || n);
+    $('loginStatus').textContent = '';
+    enterOffline();
+  } else {
+    $('loginStatus').textContent = (res && res.error) || 'Невірний код або офлайн';
+  }
 }
 function enterOffline() {
   $('login').classList.add('hidden');
@@ -417,7 +468,7 @@ function buildTable(container, onClick) {
     seat.className = 'seat';
     seat.style.left = x + 'px';
     seat.style.top = y + 'px';
-    seat.innerHTML = `<span class="info-i" title="Профіль">i</span><div class="dot"></div><div class="name"></div><div class="role"></div>`;
+    seat.innerHTML = `<span class="votes-badge">0</span><span class="info-i" title="Профіль">i</span><div class="dot"></div><div class="name"></div><div class="role"></div>`;
     seat.querySelector('.info-i').onclick = ev => { ev.stopPropagation(); openProfile(players[i].nick); };
     seat.onclick = () => onClick(i);
     container.appendChild(seat);
@@ -485,7 +536,10 @@ function openModal(i) {
 function renderRoleModal() {
   const p = players[modalSeat];
   $('modalBox').innerHTML = `
-    <div class="modal-title">Гравець</div>
+    <div class="modal-head">
+      <div class="modal-title">Гравець</div>
+      <button class="modal-x" onclick="closeModal()" aria-label="закрити">×</button>
+    </div>
     <input id="nickInput" value="${escA(p.nick)}" placeholder="Нік">
     <div class="role-grid">
       ${ROLES.map(r => `<button class="role-item ${modalRole === r.id ? 'chosen' : ''}" onclick="modalRole='${r.id}';renderRoleModal()">
@@ -493,7 +547,6 @@ function renderRoleModal() {
       </button>`).join('')}
     </div>
     <div class="modal-actions">
-      <button class="ghost-btn" onclick="closeModal()">Скасувати</button>
       <button class="primary-btn" onclick="saveSeat()">Зберегти</button>
     </div>
   `;
@@ -513,24 +566,33 @@ let gameSeats = [], gameDots = [];
 function startGame() {
   if (!players.every(p => p.nick.trim())) return;
   GAME_ID = 'g_' + Date.now();
-  out.clear(); history.length = 0; selected = null; stage = 'idle'; phase = 'день'; day = 1;
+  out.clear(); history.length = 0; selected = null; stage = 'idle'; votesByTarget = {}; phase = 'день'; day = 1;
   $('log').innerHTML = '';
   const built = buildTable($('gameTable'), onSeatClick);
   gameSeats = built.seats; gameDots = built.dots;
   renderGame(); renderPhase();
+  apiCall({ action: 'saveState', gameId: GAME_ID, state: { players, phase, day, out: [] } });
   $('setup').classList.add('hidden'); $('game').classList.remove('hidden');
 }
 function backToSetup() { if (stage === 'idle') { $('game').classList.add('hidden'); $('setup').classList.remove('hidden'); renderSetup(); } }
 function renderGame() {
   $('gameTable').classList.toggle('show-roles', rolesOpen);
+  const curVoter = stage === 'pick' ? voteOrder[voteIdx] : null;
   players.forEach((p, i) => {
     const s = gameSeats[i], r = roleById(p.role);
+    const vCount = votesByTarget[i] || 0;
     s.querySelector('.dot').innerHTML = `<img src="${r.img}" onerror="this.remove()">`;
     s.querySelector('.name').textContent = p.nick || '—';
     s.querySelector('.role').textContent = r.name;
+    const vb = s.querySelector('.votes-badge');
+    vb.textContent = vCount;
+    s.classList.toggle('has-votes', vCount > 0);
     s.classList.toggle('out', out.has(i));
-    s.classList.toggle('selected', selected === i);
+    s.classList.toggle('selected', selected === i && stage === 'idle');
+    s.classList.toggle('voter', curVoter === i);
+    s.classList.toggle('target-pick', stage === 'pick' && !out.has(i) && i !== curVoter);
   });
+  $('voteBtn').textContent = stage === 'idle' ? 'Голосування' : 'Без голосу';
 }
 function toggleEye() { rolesOpen = !rolesOpen; $('eye-slash').style.display = rolesOpen ? 'none' : 'block'; renderGame(); }
 function renderPhase() {
@@ -541,13 +603,19 @@ function renderPhase() {
 function togglePhase() { if (phase === 'день') phase = 'ніч'; else { phase = 'день'; day++; } renderPhase(); }
 
 function onSeatClick(i) {
-  if (stage === 'first' && i === voteStart) { voteFirst(); return; }
-  if (stage === 'rest' && i === voteOrder[voteIdx]) { voteNext(); return; }
+  if (stage === 'pick') {
+    if (out.has(i)) return;
+    castVote(voteOrder[voteIdx], i);
+    return;
+  }
   if (stage !== 'idle') return;
-  selected = i; renderGame();
+  selected = i;
+  renderGame();
 }
-function clearVoterUI() { gameSeats.forEach(s => s.classList.remove('voter')); $('gameTable').querySelectorAll('.arr').forEach(a => a.remove()); }
-function highlightVoter(idx) { clearVoterUI(); gameSeats[idx].classList.add('voter'); }
+function clearVoterUI() {
+  gameSeats.forEach(s => s.classList.remove('voter', 'target-pick'));
+  $('gameTable').querySelectorAll('.arr').forEach(a => a.remove());
+}
 function neighbor(idx, dir) {
   let j = idx;
   for (let k = 0; k < N; k++) { j = (((j + dir) % N) + N) % N; if (!out.has(j) && j !== idx) return j; }
@@ -568,47 +636,102 @@ function showArrows(idx) {
     $('gameTable').appendChild(btn);
   });
 }
-function recordEvent(type, idx) {
-  const line = `${phase.toUpperCase()} ${day}: ${type}${idx !== null && players[idx] ? ' — ' + players[idx].nick : ''}`;
-  history.push({ type, idx, line });
+function recordEvent(type, idx, extra = '') {
+  const who = idx !== null && players[idx] ? players[idx].nick : '';
+  const target = extra.includes('→') ? extra.split('→').pop().trim() : '';
+  const line = `${phase.toUpperCase()} ${day}: ${type}${who ? ' — ' + who : ''}${extra}`;
+  history.push({ type, idx, extra, line });
   const div = document.createElement('div'); div.textContent = line; $('log').prepend(div);
+  apiCall({ action: 'addEvent', gameId: GAME_ID, turn: history.length, day, phase, type, who, target });
 }
 function startVoting() {
-  if (stage !== 'idle' || selected === null) { $('gameStatus').textContent = 'Оберіть гравця'; return; }
-  stage = 'first'; voteStart = selected; voteOrder = []; voteIdx = 0;
-  highlightVoter(voteStart); recordEvent('Голосування', voteStart);
+  if (stage === 'pick') {
+    castVote(voteOrder[voteIdx], null);
+    return;
+  }
+  if (selected === null || out.has(selected)) { $('gameStatus').textContent = 'Оберіть живого гравця'; return; }
+  votesByTarget = {};
+  voteStart = selected;
+  stage = 'dir';
+  showArrows(voteStart);
+  $('gameStatus').textContent = `Напрямок від ${players[voteStart].nick}`;
 }
-function voteFirst() { stage = 'dir'; highlightVoter(voteStart); showArrows(voteStart); }
 function chooseDir(dir) {
   if (stage !== 'dir') return;
   voteOrder = [];
-  for (let k = 1; k < N; k++) { const idx = (((voteStart + dir * k) % N) + N) % N; if (!out.has(idx)) voteOrder.push(idx); }
-  clearVoterUI();
+  for (let k = 0; k < N; k++) {
+    const idx = (((voteStart + dir * k) % N) + N) % N;
+    if (!out.has(idx)) voteOrder.push(idx);
+  }
+  $('gameTable').querySelectorAll('.arr').forEach(a => a.remove());
   if (!voteOrder.length) { finishVoting(); return; }
-  stage = 'rest'; voteIdx = 0; highlightVoter(voteOrder[0]);
+  stage = 'pick';
+  voteIdx = 0;
+  $('gameStatus').textContent = `Голосує ${players[voteOrder[0]].nick} → оберіть ціль`;
+  renderGame();
 }
-function voteNext() { recordEvent('Голос', voteOrder[voteIdx]); voteIdx++; if (voteIdx < voteOrder.length) highlightVoter(voteOrder[voteIdx]); else finishVoting(); }
-function finishVoting() { clearVoterUI(); stage = 'idle'; voteStart = null; voteOrder = []; }
-function addEvent(type) { if (selected === null) return; if (type === 'Вбивство' || type === 'Вибування') out.add(selected); recordEvent(type, selected); renderGame(); }
+function castVote(voterIdx, targetIdx) {
+  if (targetIdx !== null) {
+    votesByTarget[targetIdx] = (votesByTarget[targetIdx] || 0) + 1;
+    recordEvent('Голос', voterIdx, ` → ${players[targetIdx].nick}`);
+  } else {
+    recordEvent('Голос', voterIdx, ' → 0');
+  }
+  voteIdx++;
+  if (voteIdx < voteOrder.length) {
+    $('gameStatus').textContent = `Голосує ${players[voteOrder[voteIdx]].nick} → оберіть ціль`;
+    renderGame();
+  } else {
+    finishVoting();
+  }
+}
+function finishVoting() {
+  const summary = Object.entries(votesByTarget)
+    .sort((a, b) => b[1] - a[1])
+    .map(([i, c]) => `${players[i].nick}: ${c}`)
+    .join(', ');
+  $('gameStatus').textContent = summary ? `Підсумок: ${summary}` : 'Голосів немає';
+  clearVoterUI();
+  stage = 'idle';
+  voteOrder = [];
+  voteIdx = 0;
+  renderGame();
+}
+function addEvent(type) {
+  if (selected === null) return;
+  if (type === 'Вбивство' || type === 'Вибування') out.add(selected);
+  recordEvent(type, selected);
+  renderGame();
+}
 function undo() {
   const last = history.pop(); if (!last) return;
   if ((last.type === 'Вбивство' || last.type === 'Вибування') && last.idx !== null) out.delete(last.idx);
   if ($('log').firstChild) $('log').removeChild($('log').firstChild);
+  apiCall({ action: 'undo', gameId: GAME_ID });
   renderGame();
 }
 function openFinish() { $('finishBox').classList.toggle('hidden'); }
 function finishGame(winner) {
   const date = $('gameDate').value || new Date().toISOString().slice(0, 10);
   const pts = [];
-  players.forEach(p => {
+  const part = [];
+  players.forEach((p, i) => {
     if (!p.nick.trim()) return;
     const r = roleById(p.role);
+    part.push({ nick: p.nick.trim(), role: r.name, side: r.team });
     store.history.push({ gameId: GAME_ID, date, nick: p.nick, role: r.name, side: r.team });
-    if (r.team === winner) { pts.push({ nick: p.nick, points: 5 }); store.points.push({ gameId: GAME_ID, date, nick: p.nick, points: 5 }); }
+    let earned = 0;
+    if (r.team === winner) earned += 5;
+    if (!out.has(i)) earned += 10;
+    if (earned > 0) {
+      pts.push({ nick: p.nick, points: earned, reason: r.team === winner ? 'перемога/фінал' : 'фінал' });
+      store.points.push({ gameId: GAME_ID, date, nick: p.nick, points: earned, reason: 'гра' });
+    }
   });
   saveStore();
   eveningGames.push({ date, winner, points: pts });
   localStorage.setItem('mk_evening', JSON.stringify(eveningGames));
+  apiCall({ action: 'saveGame', gameId: GAME_ID, date, eveningNum: eveningGames.length, winner, players: part, points: pts });
   $('finishBox').classList.add('hidden');
   $('game').classList.add('hidden'); $('setup').classList.remove('hidden'); renderSetup();
 }
@@ -619,7 +742,10 @@ function openProfile(nick) {
   const bal = store.balance.filter(x => x.nick.toLowerCase() === nick.toLowerCase());
   const adj = bal.reduce((a, b) => a + b.amount, 0);
   $('modalBox').innerHTML = `
-    <div class="modal-title">${esc(nick)}</div>
+    <div class="modal-head">
+      <div class="modal-title">${esc(nick)}</div>
+      <button class="modal-x" onclick="closeModal()" aria-label="закрити">×</button>
+    </div>
     <div style="text-align:center;font-size:28px;color:var(--gold-hi);margin-bottom:8px;">${earned + adj}</div>
     <div class="actions">
       <button class="ghost-btn" onclick="adjBal('${escA(nick)}', -200, 'роль')">−200</button>
@@ -629,14 +755,27 @@ function openProfile(nick) {
     <div style="max-height:120px;overflow-y:auto;margin-top:8px;">
       ${bal.slice(-5).reverse().map(b => `<div class="list-row"><span>${b.date} • ${esc(b.reason)}</span><b>${b.amount > 0 ? '+' : ''}${b.amount}</b></div>`).join('')}
     </div>
-    <div class="modal-actions" style="margin-top:10px;"><button class="ghost-btn" onclick="closeModal()">Закрити</button></div>
   `;
   $('modal').classList.remove('hidden');
 }
-function adjBal(nick, amount, reason) { store.balance.push({ nick, date: new Date().toISOString().slice(0, 10), amount, reason }); saveStore(); openProfile(nick); }
+function adjBal(nick, amount, reason) {
+  const date = new Date().toISOString().slice(0, 10);
+  store.balance.push({ nick, date, amount, reason });
+  saveStore();
+  apiCall({ action: 'adjustBalance', nick, date, amount, reason });
+  openProfile(nick);
+}
 function applyCustomBal(nick) { const v = Number($('customBal').value); if (v) adjBal(nick, v, v < 0 ? 'списання' : 'бонус'); }
 
-function openRatings(seasonKey) {
+async function openRatings(seasonKey) {
+  const stats = await apiCall({ action: 'getStats' });
+  if (stats && stats.ok) {
+    store.points = stats.points || store.points;
+    store.balance = stats.balance || store.balance;
+    store.history = stats.history || store.history;
+    store.rules = stats.rules || store.rules;
+    saveStore();
+  }
   const s = SEASONS[seasonKey] || SEASONS.all;
   const balMap = {};
   store.points.forEach(x => { const k = x.nick.toLowerCase(); balMap[k] = (balMap[k] || 0) + x.points; });
@@ -645,18 +784,23 @@ function openRatings(seasonKey) {
   store.points.forEach(x => { const m = Number((x.date || '').slice(5, 7)); if (seasonKey === 'all' || s.months.includes(m)) seasonMap[x.nick] = (seasonMap[x.nick] || 0) + x.points; });
   const rows = Object.entries(seasonMap).sort((a, b) => b[1] - a[1]);
   $('modalBox').innerHTML = `
-    <div class="modal-title">Рейтинги</div>
+    <div class="modal-head">
+      <div class="modal-title">Рейтинги</div>
+      <button class="modal-x" onclick="closeModal()" aria-label="закрити">×</button>
+    </div>
     <div class="chips">${Object.keys(SEASONS).map(k => `<button class="chip ${k === seasonKey ? 'active' : ''}" onclick="openRatings('${k}')">${SEASONS[k].label}</button>`).join('')}</div>
     <div class="list-row" style="color:var(--muted);"><span>Гравець</span><span>Бали / Баланс</span></div>
     <div style="max-height:48vh;overflow-y:auto;">
       ${rows.length ? rows.map(([n, v], i) => `<div class="list-row" onclick="openProfile('${escA(n)}')" style="cursor:pointer;"><span>${i + 1}. ${esc(n)}</span><b>${v} / ${balMap[n.toLowerCase()] ?? v}</b></div>`).join('') : '<div class="status">—</div>'}
     </div>
-    <div class="modal-actions" style="margin-top:10px;"><button class="ghost-btn" onclick="closeModal()">Закрити</button></div>
   `;
   $('modal').classList.remove('hidden');
 }
 
-if (localStorage.getItem('mk_host')) enterOffline();
+if (localStorage.getItem('mk_token') && localStorage.getItem('mk_host')) {
+  $('nickLogin').value = localStorage.getItem('mk_host');
+  enterOffline();
+}
 </script>
 </body>
 </html>
