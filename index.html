@@ -1,806 +1,1014 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Mafia Kharkiv — Модуль ведучої</title>
+<title>Стол мафии</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
     --gold: #e7b84f;
     --gold-hi: #fff0b8;
-    --text: #f5e6bd;
+    --wine-deep: #1a0508;
+    --text: #f3e3b3;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     min-height: 100vh;
+    font-family: 'Cinzel', Georgia, serif;
     color: var(--text);
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    background: radial-gradient(ellipse at top, #3d0b14 0%, #190509 58%, #090204 100%);
-    padding: calc(10px + env(safe-area-inset-top, 0px)) 10px calc(18px + env(safe-area-inset-bottom, 0px));
+    background: radial-gradient(ellipse at top, #3a0a12 0%, #1a0508 50%, #0a0203 100%);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     position: relative;
-  }
-  body.night {
-    background: radial-gradient(ellipse at top, #171b33 0%, #0b0e1d 58%, #04050d 100%);
   }
   body::before {
     content: "";
     position: fixed;
     inset: 0;
-    background: url('logo.jpg') center 45% / 76% no-repeat;
+    background: url('logo.jpg') center 40% / 75% no-repeat;
     opacity: 0.08;
     pointer-events: none;
     z-index: 0;
   }
   .hidden { display: none !important; }
-
-  .app {
-    position: relative;
-    z-index: 1;
-    max-width: 480px;
-    margin: 0 auto;
-    border: 1.5px solid var(--gold);
-    border-radius: 18px;
-    padding: 14px 12px 18px;
-    background: linear-gradient(180deg, rgba(58,10,18,0.65), rgba(10,2,4,0.94));
-    box-shadow: 0 0 26px rgba(231,184,79,0.25);
-  }
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .title {
+  .phase-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
+    background: rgba(26,5,8,0.9);
+    color: var(--text);
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 14px;
-    letter-spacing: 2px;
-    color: var(--gold);
-    text-align: center;
-    flex: 1;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
   }
-  .icon-btn {
-    width: 42px;
-    height: 42px;
+  body.night {
+    background: radial-gradient(ellipse at top, #15182e 0%, #0a0c1a 50%, #04050c 100%);
+  }
+  body.night .day { color: #9fb2ff; text-shadow: 0 0 10px rgba(120,150,255,0.6); }
+  body.night .frame { border-color: #7f97e0; box-shadow: 0 0 22px rgba(120,150,255,0.25); }
+
+  .wrap { position: relative; z-index: 1; max-width: 380px; margin: 0 auto; padding: 14px; }
+  .frame {
+    position: relative;
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 14px 12px 16px;
+    background: linear-gradient(180deg, rgba(58,10,18,0.55), rgba(10,2,4,0.9));
+    box-shadow: 0 0 22px rgba(231,184,79,0.28), inset 0 0 26px rgba(231,184,79,0.07);
+  }
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 0.5px solid rgba(231,184,79,0.45);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .logo {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 4px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 18px rgba(231,184,79,0.45);
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .round-btn {
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     border: 1px solid var(--gold);
     background: radial-gradient(circle, #4a1219, #1a0508);
     color: var(--gold);
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    flex: 0 0 42px;
+    box-shadow: 0 0 10px rgba(231,184,79,0.35);
     padding: 0;
   }
-  .icon-btn:hover {
-    border-color: var(--gold-hi);
-    box-shadow: 0 0 12px rgba(231,184,79,0.45);
-  }
-
-  .setup-bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  input, select {
-    padding: 9px 10px;
-    border-radius: 10px;
-    border: 1px solid rgba(231,184,79,0.65);
-    background: rgba(20,5,8,0.95);
-    color: var(--text);
-    font-size: 14px;
-  }
-  input[type="number"] { width: 78px; text-align: center; }
-
-  .table-wrap {
-    position: relative;
-    border-radius: 36px;
-    padding: 18px 10px;
-    border: 1px solid rgba(231,184,79,0.45);
-    background: radial-gradient(ellipse at center, rgba(231,184,79,0.08), rgba(24,5,9,0.78) 75%);
-    box-shadow: inset 0 0 36px rgba(0,0,0,0.65);
-  }
-  .table-wrap::before {
-    content: "";
-    position: absolute;
-    inset: 14% 22%;
-    background: url('logo.jpg') center / contain no-repeat;
-    opacity: 0.14;
-    pointer-events: none;
-  }
-  .grid {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-    gap: 8px;
-  }
-  .seat {
-    position: relative;
-    border-radius: 22px;
-    border: 1px solid rgba(231,184,79,0.6);
-    background: radial-gradient(circle at top, #3b1018, #160407);
-    padding: 9px 6px;
-    text-align: center;
-    cursor: pointer;
-    min-height: 68px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-  }
-  .seat:hover {
-    border-color: var(--gold-hi);
-    transform: translateY(-1px);
-  }
-  .seat.selected {
-    border-color: var(--gold-hi);
-    box-shadow: 0 0 14px rgba(255,220,120,0.75);
-  }
-  .seat.out { opacity: 0.38; }
-  .seat.out .nick { text-decoration: line-through; }
-
-  .nick {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-height: 14px;
-  }
-  .nick.empty { color: rgba(245,230,189,0.35); font-weight: 400; }
-  .role {
-    font-style: italic;
-    font-size: 12px;
-    color: var(--gold);
-    display: none;
-  }
-  .show-roles .role, .setup-mode .role { display: block; }
-
-  .seat-hover-tools {
-    position: absolute;
-    top: -8px;
-    right: -6px;
-    display: flex;
-    gap: 3px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.15s ease;
-    z-index: 3;
-  }
-  .seat:hover .seat-hover-tools,
-  .seat.selected .seat-hover-tools {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .mini-icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 1px solid var(--gold);
-    background: #1a0508;
-    color: var(--gold-hi);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    padding: 0;
-  }
-
-  .quick-role-strip {
-    margin-top: 10px;
-    border: 1px solid rgba(231,184,79,0.5);
-    border-radius: 14px;
-    padding: 10px;
-    background: rgba(18,4,7,0.94);
-  }
-  .quick-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 8px;
-  }
-  .quick-row input { flex: 1; min-width: 0; }
-  .role-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .role-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 9px;
-    border-radius: 999px;
-    border: 1px solid rgba(231,184,79,0.55);
-    background: #22060b;
-    color: var(--text);
-    font-family: 'Cormorant Garamond', Georgia, serif;
+  .round-btn svg { width: 24px; height: 16px; filter: drop-shadow(0 0 4px rgba(255,220,120,0.6)); }
+  .day {
     font-size: 13px;
-    cursor: pointer;
-  }
-  .role-chip.active {
-    background: linear-gradient(180deg, #f7d77a, #c8901e);
-    color: #1a0508;
-    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(231,184,79,0.6);
   }
 
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    justify-content: center;
-    margin-top: 12px;
-  }
-  button {
+  /* выбор количества мест */
+  .count-row { display: flex; justify-content: center; gap: 8px; margin: 6px 0 4px; }
+  .count-row button {
     padding: 8px 12px;
     border-radius: 10px;
     border: 1px solid var(--gold);
-    background: rgba(28,6,10,0.92);
+    background: rgba(26,5,8,0.9);
     color: var(--text);
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 11px;
+    font-size: 12px;
     cursor: pointer;
   }
-  button.primary {
-    background: linear-gradient(180deg, #f7d77a, #c8901e);
-    color: #1a0508;
-    font-weight: 700;
-    border-color: var(--gold-hi);
+  .count-row button.active { background: linear-gradient(180deg,#f7d77a,#c8901e); color: var(--wine-deep); font-weight: 700; }
+  .count-row button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .hint { font-size: 11px; color: #b89a6a; text-align: center; margin: 6px 0 0; letter-spacing: 1px; }
+
+  /* стол */
+  .table { position: relative; width: 340px; height: 360px; margin: 0 auto; }
+  .table-oval {
+    position: absolute;
+    left: 170px;
+    top: 180px;
+    width: 210px;
+    height: 262px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(231,184,79,0.55);
+    background: radial-gradient(ellipse, rgba(231,184,79,0.08), rgba(58,10,18,0.3) 70%);
+    box-shadow: 0 0 34px rgba(231,184,79,0.18), inset 0 0 40px rgba(0,0,0,0.7);
+    overflow: hidden;
   }
-  .card {
-    border: 1px solid rgba(231,184,79,0.45);
-    border-radius: 12px;
-    padding: 12px;
-    background: rgba(16,4,7,0.88);
-    margin-top: 10px;
+  .table-oval::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 150px;
+    height: 150px;
+    transform: translate(-50%, -50%);
+    background: url('logo.jpg') center / contain no-repeat;
+    opacity: 0.16;
+    pointer-events: none;
   }
-  .status {
-    margin-top: 10px;
+  .seat {
+    position: absolute;
+    width: 66px;
+    height: 74px;
+    margin: -37px 0 0 -33px;
     text-align: center;
-    font-size: 15px;
-    color: var(--gold-hi);
-    min-height: 22px;
+    cursor: pointer;
+    user-select: none;
   }
-  .elim-role {
-    text-align: center;
-    font-size: 14px;
+  .seat .dot {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 1px solid rgba(231,184,79,0.6);
+    background: radial-gradient(circle, #3a0f17, #1a0508);
     color: var(--gold);
-    min-height: 18px;
-  }
-  .row-item {
     display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 7px 4px;
-    border-bottom: 1px solid rgba(231,184,79,0.18);
+    align-items: center;
+    justify-content: center;
     font-size: 15px;
+    box-shadow: 0 0 8px rgba(231,184,79,0.25);
+    transition: all 0.2s;
   }
-  .muted { color: #c7b183; font-size: 13px; }
+  .seat .dot svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 3px rgba(255,220,120,0.55));
+  }
+  .seat .name {
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .seat .name.empty { color: #7d6a4a; }
+  .seat .role { font-size: 10px; color: var(--gold); min-height: 13px; opacity: 0; transition: opacity 0.2s; }
+  .table.show-roles .seat .role { opacity: 1; }
+  .seat.selected .dot {
+    border-color: var(--gold-hi);
+    background: radial-gradient(circle, #6a1f28, #2a0a10);
+    box-shadow: 0 0 16px rgba(255,220,120,0.85), 0 0 34px rgba(231,184,79,0.45);
+  }
+  .seat.voter .dot {
+    border-color: var(--gold-hi);
+    background: radial-gradient(circle, #7a2a1a, #2a0a10);
+    box-shadow: 0 0 18px rgba(255,220,120,0.95), 0 0 40px rgba(231,184,79,0.6);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .seat.out { opacity: 0.35; }
+  .seat.out .name { text-decoration: line-through; }
+
+  .arr {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: radial-gradient(circle, #4a1219, #1a0508);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255,220,120,0.6);
+    padding: 0;
+    z-index: 3;
+  }
+  .arr svg {
+    width: 16px;
+    height: 12px;
+    stroke: var(--gold-hi);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* кнопки */
+  .actions { display: flex; justify-content: center; margin-top: 12px; }
+  .primary-btn, .events button.primary {
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: 1px solid var(--gold-hi);
+    background: linear-gradient(180deg, #f7d77a, #c8901e);
+    color: var(--wine-deep);
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(245,196,81,0.6);
+  }
+  .primary-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+  .events { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  .events button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
+    background: linear-gradient(180deg, rgba(58,10,18,0.95), rgba(26,5,8,0.95));
+    color: var(--text);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(231,184,79,0.25);
+  }
+
+  /* модальное окно выбора ника и роли */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,1,2,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    padding: 16px;
+  }
+  .modal-box {
+    width: 100%;
+    max-width: 340px;
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 16px;
+    background: linear-gradient(180deg, #2a0810, #0e0205);
+    box-shadow: 0 0 30px rgba(231,184,79,0.35);
+  }
+  .modal-title { text-align: center; letter-spacing: 3px; color: var(--gold); font-size: 13px; margin-bottom: 10px; }
+  .modal-box input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(231,184,79,0.6);
+    background: #1a0508;
+    color: var(--text);
+    font-family: Georgia, serif;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .role-item {
+    border: 1px solid rgba(231,184,79,0.45);
+    border-radius: 10px;
+    padding: 8px 4px;
+    background: rgba(26,5,8,0.8);
+    color: var(--text);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .role-item svg { width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .role-item.chosen { border-color: var(--gold-hi); box-shadow: 0 0 14px rgba(255,220,120,0.7); background: #3a0f17; }
+  .avatar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+  .avatar-item {
+    aspect-ratio: 1;
+    border: 1px solid rgba(231,184,79,0.45);
+    border-radius: 50%;
+    background: rgba(26,5,8,0.8);
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .avatar-item svg { width: 100%; height: 100%; fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .avatar-item.chosen { border-color: var(--gold-hi); box-shadow: 0 0 14px rgba(255,220,120,0.7); background: #3a0f17; }
+  .avatar-item.taken { opacity: 0.3; cursor: not-allowed; }
+  .seat .num {
+    position: absolute;
+    left: -2px;
+    top: 14px;
+    font-size: 12px;
+    color: var(--gold);
+    text-shadow: 0 0 6px rgba(231,184,79,0.5);
+  }
+  .role-item { position: relative; }
+  .role-item .badge {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--gold);
+    color: var(--wine-deep);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+  }
+  .role-item.taken { opacity: 0.35; cursor: not-allowed; }
+  .role-summary { font-size: 11px; color: #b89a6a; text-align: center; margin: -4px 0 10px; letter-spacing: 1px; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .modal-actions button {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
+    background: rgba(26,5,8,0.9);
+    color: var(--text);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .modal-actions button.primary-btn { padding: 9px 16px; font-size: 12px; }
+
+  #login { text-align: center; padding: 20px 0; }
+  .field { margin: 12px 0; }
+  .field input, .setup-row input, .setup-row select, .pass-box input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(231,184,79,0.6);
+    background: #1a0508;
+    color: var(--text);
+    font-family: Georgia, serif;
+    font-size: 14px;
+  }
+  .setup-row { display: flex; gap: 10px; margin: 8px 0; }
+  .field-lbl { flex: 1; font-size: 11px; color: #b89a6a; letter-spacing: 1px; display: flex; flex-direction: column; gap: 4px; }
+  .pass-box { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .small-btn {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
+    background: rgba(26,5,8,0.9);
+    color: var(--text);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  #status {
+    font-size: 12px;
+    color: var(--gold);
+    text-align: center;
+    margin-top: 10px;
+    min-height: 16px;
+    letter-spacing: 1px;
+  }
+  #log {
+    margin-top: 10px;
+    background: rgba(26,5,8,0.7);
+    border: 0.5px solid rgba(231,184,79,0.35);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #d9c48a;
+    min-height: 20px;
+    max-height: 140px;
+    overflow-y: auto;
+  }
 </style>
 </head>
 <body>
-<div class="app">
-  <!-- ЕКРАН 1: СТАРТ -->
-  <section id="setupScreen">
-    <div class="topbar">
-      <div class="title">ПОЧАТОК ГРИ</div>
-      <button type="button" class="icon-btn" id="randomRolesBtn" title="Додатково: випадково роздати ролі" aria-label="Випадково роздати ролі">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="8.5" r="2.6"/>
-          <path d="M7.8 16.6a4.8 4.8 0 0 1 8.4 0"/>
-          <path d="M4.2 12a7.8 7.8 0 0 1 11.7-6.8"/>
-          <path d="M2.2 10.2 4.2 12.3l2.1-2.1"/>
-          <path d="M19.8 12a7.8 7.8 0 0 1-11.7 6.8"/>
-          <path d="M21.8 13.8 19.8 11.7l-2.1 2.1"/>
-        </svg>
-      </button>
+<div class="wrap">
+  <div class="frame">
+    <img class="logo" src="logo.jpg" alt="Mafia Kharkiv">
+
+    <!-- ВХОД -->
+    <div id="login">
+      <div class="top"><div class="day">ВХІД</div></div>
+      <div class="field"><input type="password" id="passInput" placeholder="пароль" autocomplete="current-password"></div>
+      <div class="actions"><button class="primary-btn" onclick="doLogin()">увійти</button></div>
     </div>
 
-    <div class="setup-bar">
-      <input type="date" id="gameDate">
-      <input type="number" id="playerCount" min="5" max="30" value="15" aria-label="Кількість гравців">
-      <button type="button" id="createSeatsBtn">Створити</button>
+    <!-- ЭКРАН 1: НОВА ГРА -->
+    <div id="setup" class="hidden">
+      <div class="top"><div class="day">НОВА ГРА</div></div>
+      <div class="setup-row">
+        <label class="field-lbl">дата<input type="date" id="gameDate"></label>
+        <label class="field-lbl">гравців<select id="playerCount" onchange="setCount(this.value)"></select></label>
+      </div>
+      <div class="table" id="setupTable"><div class="table-oval"></div></div>
+      <div class="hint" id="tableHint"></div>
+      <div class="actions">
+        <button class="primary-btn" id="startBtn" onclick="startGame()" disabled>почати гру</button>
+      </div>
+      <div class="pass-box">
+        <input type="password" id="oldPass" placeholder="старий пароль">
+        <input type="password" id="newPass" placeholder="новий пароль">
+        <button class="small-btn" onclick="changePass()">змінити пароль</button>
+      </div>
     </div>
 
-    <div class="table-wrap setup-mode">
-      <div class="grid" id="setupGrid"></div>
-    </div>
-
-    <div class="quick-role-strip hidden" id="quickEditor">
-      <div class="quick-row">
-        <input type="text" id="nickInput" placeholder="Нік" maxlength="20">
-        <button type="button" class="icon-btn" id="clearPlayerBtn" title="Очистити слот" aria-label="Очистити слот">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+    <!-- ЭКРАН 2: СТОЛ ИГРЫ -->
+    <div id="game" class="hidden">
+      <div class="top">
+        <button class="round-btn" aria-label="назад до підготовки" onclick="backToSetup()">
+          <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 8H3M8 2L2 8l6 6"/></svg>
+        </button>
+        <div class="day" id="phaseLabel">ДЕНЬ 1</div>
+        <button class="round-btn" id="eye" aria-label="показати або сховати ролі" onclick="toggleEye()">
+          <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M1.5 8 Q12 -2 22.5 8 Q12 18 1.5 8 Z"/>
+            <circle cx="12" cy="8" r="3.2"/>
+            <line id="eye-slash" x1="3" y1="1.5" x2="21" y2="14.5" stroke-width="1.8"/>
           </svg>
         </button>
       </div>
-      <div class="role-chips" id="roleChips"></div>
-    </div>
-
-    <div class="actions">
-      <button type="button" class="primary" id="startGameBtn">Почати гру (1-ша ніч)</button>
-      <button type="button" id="eveningSummaryBtn">Ігровий вечір закінчено</button>
-    </div>
-    <div class="status" id="setupStatus"></div>
-  </section>
-
-  <!-- ЕКРАН 2: ГРА -->
-  <section id="gameScreen" class="hidden">
-    <div class="topbar">
-      <button type="button" class="icon-btn" id="backSetupBtn" aria-label="Налаштування">←</button>
-      <div class="title" id="phaseTitle">НІЧ 1</div>
-      <button type="button" class="icon-btn" id="eyeBtn" aria-label="Показати або приховати ролі">
-        <svg width="22" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.7">
-          <path d="M1.5 8 Q12 -2 22.5 8 Q12 18 1.5 8 Z"/>
-          <circle cx="12" cy="8" r="3"/>
-          <line id="eyeSlash" x1="3" y1="1.5" x2="21" y2="14.5" stroke-width="1.9"/>
-        </svg>
-      </button>
-    </div>
-
-    <div class="table-wrap" id="gameTableWrap">
-      <div class="grid" id="gameGrid"></div>
-    </div>
-
-    <div class="actions" id="nightActions">
-      <button type="button" data-night="mafia">Ціль Мафії</button>
-      <button type="button" data-night="doctor">Лікар</button>
-      <button type="button" data-night="judge">Суддя</button>
-      <button type="button" data-night="kat">Прив'язати Ката</button>
-      <button type="button" class="primary" id="resolveNightBtn">Завершити ніч</button>
-    </div>
-
-    <div class="actions">
-      <button type="button" class="primary" id="togglePhaseBtn">День / Ніч</button>
-      <button type="button" id="elimBtn">Вибув</button>
-      <button type="button" id="undoBtn">Відмінити</button>
-      <button type="button" id="openFinishBtn">Завершити гру</button>
-    </div>
-
-    <div class="status" id="elimStatus"></div>
-    <div class="elim-role" id="elimRole"></div>
-
-    <div class="card hidden" id="finishBox">
-      <div class="title" style="margin-bottom:8px;">ХТО ПЕРЕМІГ?</div>
-      <div class="actions" style="margin-top:0;">
-        <button type="button" class="primary" data-win="citizen">Мирні</button>
-        <button type="button" class="primary" data-win="mafia">Мафія</button>
+      <div class="actions">
+        <button class="phase-btn" id="phaseBtn" onclick="togglePhase()">перейти до ночі</button>
       </div>
+      <div class="table" id="gameTable"><div class="table-oval"></div></div>
+      <div class="events">
+        <button onclick="addEvent('Вбивство')">Вбивство</button>
+        <button onclick="addEvent('Перевірка')">Перевірка</button>
+        <button class="primary" onclick="startVoting()">Голосування</button>
+        <button onclick="addEvent('Вибування')">Вибування</button>
+        <button onclick="undo()">Відмінити</button>
+      </div>
+      <div id="status"></div>
+      <div id="log"></div>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- ЕКРАН 3: ПІДСУМОК -->
-  <section id="summaryScreen" class="hidden">
-    <div class="topbar">
-      <div class="title" id="summaryTitle">ПІДСУМОК</div>
+<!-- МОДАЛКА: ник и роль -->
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle">МІСЦЕ 1</div>
+    <input id="nickInput" placeholder="нік гравця" maxlength="20">
+    <div class="avatar-grid" id="avatarGrid"></div>
+    <div class="role-grid" id="roleGrid"></div>
+    <div class="role-summary" id="roleSummary"></div>
+    <div class="modal-actions">
+      <button onclick="closeModal()">скасувати</button>
+      <button class="primary-btn" onclick="saveSeat()">зберегти</button>
     </div>
-    <div class="card" id="summaryList"></div>
-    <div class="actions">
-      <button type="button" class="primary" id="newGameBtn">Нова гра</button>
-      <button type="button" id="resetEveningBtn">Новий вечір</button>
-    </div>
-  </section>
+  </div>
 </div>
 
 <script>
-(function () {
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxT6YcxvUrHQTpHzt6fZRC0gSxh73wu5jSYy6J3S0pdhmKz7X5z-mqvkDyv5Ss8dlJECQ/exec';
-  const STORAGE_KEY = 'mafia_kharkiv_evening_v7';
+  // адрес развертывания Apps Script
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwl6TyiLqYlppdH5MU0xVFk8esZfHZrt13A1CfRhccv55-HaBUWIIxPc_AgVo5E_dhvAw/exec';
+  let GAME_ID = 'game-1';
 
-  try {
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.ready();
-      window.Telegram.WebApp.expand();
-    }
-  } catch (_) {}
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
 
+  // 13 ролей клуба
   const ROLES = [
-    { id: 'citizen', name: 'Мирний', team: 'citizen', icon: '✦' },
-    { id: 'sheriff', name: 'Шериф', team: 'citizen', icon: '★' },
-    { id: 'doctor', name: 'Лікар', team: 'citizen', icon: '✚' },
-    { id: 'judge', name: 'Суддя', team: 'citizen', icon: '⚖' },
-    { id: 'kat', name: 'Кат', team: 'citizen', icon: '⚔' },
-    { id: 'queen', name: 'Королева', team: 'citizen', icon: '♛' },
-    { id: 'phoenix', name: 'Фенікс', team: 'citizen', icon: '❖' },
-    { id: 'heir', name: 'Спадкоємець', team: 'citizen', icon: '◈' },
-    { id: 'seer', name: 'Провидець', team: 'citizen', icon: '◎' },
-    { id: 'mafia', name: 'Мафія', team: 'mafia', icon: '♠' },
-    { id: 'don', name: 'Дон мафії', team: 'mafia', icon: '♚' },
-    { id: 'widow', name: 'Вдова мафії', team: 'mafia', icon: '♦' },
-    { id: 'lawyer', name: 'Адвокат', team: 'mafia', icon: '§' }
+    { id: 'mafia',   name: 'Мафія',          team: 'mafia' },
+    { id: 'don',     name: 'Дон мафії',      team: 'mafia' },
+    { id: 'widow',   name: 'Вдова мафії',    team: 'mafia' },
+    { id: 'lawyer',  name: 'Адвокат мафії',  team: 'mafia' },
+    { id: 'citizen', name: 'Мирний житель',  team: 'citizen' },
+    { id: 'sheriff', name: 'Шериф',          team: 'citizen' },
+    { id: 'doctor',  name: 'Лікар',          team: 'citizen' },
+    { id: 'heir',    name: 'Спадкоємець',    team: 'citizen' },
+    { id: 'judge',   name: 'Суддя',          team: 'citizen' },
+    { id: 'queen',   name: 'Королева',       team: 'citizen' },
+    { id: 'phoenix', name: 'Фенікс',         team: 'citizen' },
+    { id: 'seer',    name: 'Провидець',      team: 'citizen' },
+    { id: 'kat',     name: 'Кат',            team: 'kat' }
   ];
-  const roleById = id => ROLES.find(r => r.id === id) || ROLES[0];
 
-  let evening = { date: '', games: 0, scores: {} };
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (saved && saved.scores) evening = saved;
-  } catch (_) {}
+  // иконки ролей: золотые линии, как на картах клуба
+  const ICONS = {
+    mafia:   '<path d="M4 19 Q16 12 28 19 Q16 23 4 19Z"/><path d="M10 16 Q10 8 16 8 Q22 8 22 16"/>',
+    don:     '<path d="M6 23 L8 11 L13 16 L16 8 L19 16 L24 11 L26 23 Z"/><line x1="6" y1="26" x2="26" y2="26"/>',
+    widow:   '<path d="M16 26 Q7 21 7 13 Q7 6 16 6 Q25 6 25 13 Q25 21 16 26Z"/><path d="M13 13 Q16 10 19 13 Q16 16 13 13Z"/>',
+    lawyer:  '<line x1="16" y1="7" x2="16" y2="25"/><line x1="8" y1="10" x2="24" y2="10"/><path d="M8 10 L5 18 M8 10 L11 18 M24 10 L21 18 M24 10 L27 18"/><path d="M5 18 Q8 21 11 18 M21 18 Q24 21 27 18"/>',
+    citizen: '<circle cx="16" cy="11" r="3.5"/><path d="M9 25 Q9 17 16 17 Q23 17 23 25"/><circle cx="8" cy="13" r="2.5"/><circle cx="24" cy="13" r="2.5"/>',
+    sheriff: '<path d="M16 6 L18.5 12 L25 12.5 L20 16.5 L21.5 23 L16 19.5 L10.5 23 L12 16.5 L7 12.5 L13.5 12 Z"/>',
+    doctor:  '<circle cx="16" cy="16" r="10"/><path d="M16 10v12M10 16h12"/>',
+    heir:    '<rect x="7" y="10" width="18" height="13" rx="1"/><path d="M7 11 L16 18 L25 11"/>',
+    judge:   '<rect x="8" y="9" width="10" height="5" rx="1" transform="rotate(-30 13 11)"/><line x1="15" y1="16" x2="23" y2="25"/><line x1="6" y1="27" x2="16" y2="27"/>',
+    queen:   '<path d="M6 22 L7 13 L12 17 L16 10 L20 17 L25 13 L26 22 Z"/><circle cx="16" cy="19" r="1.5"/>',
+    phoenix: '<path d="M16 6 Q22 12 20 18 Q24 16 24 22 Q20 27 16 26 Q12 27 8 22 Q8 16 12 18 Q10 12 16 6 Z"/>',
+    seer:    '<circle cx="16" cy="16" r="9"/><path d="M11 26 H21"/><path d="M12 13 Q16 10 20 13"/>',
+    kat:     '<path d="M10 8 Q18 10 22 14 L21 17 Q16 14 12 13 Z"/><line x1="16" y1="16" x2="8" y2="26"/>'
+  };
 
-  function saveEvening() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(evening)); } catch (_) {}
-  }
+  // роли, которых может быть несколько; остальные только по одной
+  const REPEATABLE = new Set(['mafia', 'citizen']);
 
-  async function apiPost(payload) {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-    return res.json();
-  }
+  // 10 фигур для выбора (по одной на место, без повторов)
+  const AVATARS = {
+    f1: '<circle cx="16" cy="11" r="5"/><path d="M7 27 Q7 18 16 18 Q25 18 25 27"/>',
+    f2: '<path d="M10 13 Q10 5 16 5 Q22 5 22 13 L23 20 Q16 24 9 20 Z"/><circle cx="16" cy="13" r="4"/><path d="M8 28 Q9 20 16 20 Q23 20 24 28"/>',
+    f3: '<path d="M8 11 Q16 4 24 11"/><line x1="6" y1="11" x2="26" y2="11"/><circle cx="16" cy="16" r="4.5"/><path d="M8 28 Q9 21 16 21 Q23 21 24 28"/>',
+    f4: '<path d="M7 11 Q16 2 25 11 Z"/><line x1="5" y1="11" x2="27" y2="11"/><circle cx="16" cy="16" r="4"/><path d="M8 28 Q9 21 16 21 Q23 21 24 28"/>',
+    f5: '<circle cx="16" cy="11" r="5"/><path d="M12 14 Q16 19 20 14"/><path d="M7 28 Q8 18 16 18 Q24 18 25 28"/>',
+    f6: '<circle cx="16" cy="6" r="3"/><circle cx="16" cy="14" r="5"/><path d="M7 28 Q8 19 16 19 Q24 19 25 28"/>',
+    f7: '<circle cx="16" cy="11" r="5"/><circle cx="13.5" cy="11" r="1.6"/><circle cx="18.5" cy="11" r="1.6"/><line x1="15" y1="11" x2="17" y2="11"/><path d="M7 28 Q8 18 16 18 Q24 18 25 28"/>',
+    f8: '<path d="M10 12 Q16 5 22 12"/><line x1="10" y1="12" x2="24" y2="12"/><path d="M22 12 L27 13"/><circle cx="16" cy="16" r="4.5"/><path d="M8 28 Q9 21 16 21 Q23 21 24 28"/>',
+    f9: '<path d="M8 10 Q16 6 24 10 Q24 17 16 19 Q8 17 8 10 Z"/><path d="M7 28 Q8 21 16 21 Q24 21 25 28"/>',
+    f10:'<circle cx="16" cy="11" r="5"/><path d="M11 9 Q11 4 16 4 Q21 4 21 9"/><path d="M7 28 Q8 19 16 19 Q24 19 25 28"/>'
+  };
+  const AVATAR_IDS = Object.keys(AVATARS);
+  const avatarSvg = id => id ? `<svg viewBox="0 0 32 32">${AVATARS[id]}</svg>` : '';
 
-  const dateEl = document.getElementById('gameDate');
-  const countEl = document.getElementById('playerCount');
-  const nickEl = document.getElementById('nickInput');
-  const quickEditor = document.getElementById('quickEditor');
-  const roleChipsEl = document.getElementById('roleChips');
-  dateEl.value = evening.date || new Date().toISOString().slice(0, 10);
+  const roleById = id => ROLES.find(r => r.id === id);
+  const iconSvg = id => `<svg viewBox="0 0 32 32">${ICONS[id] || ''}</svg>`;
 
-  let players = Array.from({ length: 15 }, () => ({ nick: '', role: 'citizen', out: false }));
-  let editIdx = null;
-  let selectedIdx = null;
-  let isNight = true;
-  let dayNum = 1;
-  let rolesVisible = false;
+  // состояние
+  let players = [];
+  let N = 10;
+  const CX = 170, CY = 180, RX = 125, RY = 140;
+
+  const history = [];
+  const out = new Set();
+  let selected = null;
   let turn = 0;
-  let currentGameId = null;
-  let night = { mafia: null, doctor: null, judge: null };
-  let katTarget = null;
-  let gameScores = {};
-  let scoreEvents = [];
+  let rolesOpen = false;
 
-  const seatLabel = (p, i) => (p.nick || '').trim() || ('Слот ' + (i + 1));
+  // голосование
+  let stage = 'idle';   // idle | first | dir | rest
+  let voteStart = null;
+  let voteOrder = [];
+  let voteIdx = 0;
 
-  function showSection(id) {
-    ['setupScreen', 'gameScreen', 'summaryScreen'].forEach(s => {
-      document.getElementById(s).classList.toggle('hidden', s !== id);
-    });
+  // фаза: день или ночь, номер дня
+  let phase = 'день';
+  let day = 1;
+
+  let modalSeat = null;
+  let modalRole = null;
+  let modalAvatar = null;
+
+  // ---------- построение стола ----------
+  // возвращает массив элементов мест и массив центров кружечков
+  function buildTable(container, onClick) {
+    container.querySelectorAll('.seat, .arr').forEach(el => el.remove());
+    const seats = [];
+    const dots = [];
+    for (let i = 0; i < N; i++) {
+      const angle = (-Math.PI / 2) + (2 * Math.PI * i) / N;
+      const x = CX + RX * Math.cos(angle);
+      const y = CY + RY * Math.sin(angle);
+      const seat = document.createElement('div');
+      seat.className = 'seat';
+      seat.style.left = x + 'px';
+      seat.style.top = y + 'px';
+      seat.innerHTML = `<span class="num"></span><div class="dot"></div><div class="name"></div><div class="role"></div>`;
+      seat.onclick = () => onClick(i);
+      container.appendChild(seat);
+      seats.push(seat);
+      dots.push({ x: x, y: y - 37 + 26 });
+    }
+    return { seats, dots };
   }
 
-  function addGameScore(nick, pts, reason) {
-    if (!nick || !pts) return;
-    gameScores[nick] = (gameScores[nick] || 0) + pts;
-    scoreEvents.push({ playerNick: nick, points: pts, reason: reason || '' });
-  }
+  // ---------- ЭКРАН ПОДГОТОВКИ ----------
+  let setupSeats = [];
 
-  function renderRoleChips() {
-    const activeRole = editIdx !== null ? players[editIdx].role : 'citizen';
-    roleChipsEl.innerHTML = ROLES.map(r =>
-      '<button type="button" class="role-chip' + (r.id === activeRole ? ' active' : '') + '" data-role="' + r.id + '">' +
-      '<span>' + r.icon + '</span><span>' + r.name + '</span></button>'
-    ).join('');
-  }
-
-  roleChipsEl.addEventListener('click', e => {
-    const chip = e.target.closest('.role-chip');
-    if (!chip || editIdx === null) return;
-    players[editIdx].role = chip.dataset.role;
+  function buildSetup() {
+    setupSeats = buildTable(document.getElementById('setupTable'), openModal).seats;
     renderSetup();
-  });
-
-  nickEl.addEventListener('input', () => {
-    if (editIdx === null) return;
-    players[editIdx].nick = nickEl.value;
-    renderSetup();
-  });
-
-  document.getElementById('clearPlayerBtn').addEventListener('click', () => {
-    if (editIdx === null) return;
-    players[editIdx].nick = '';
-    players[editIdx].role = 'citizen';
-    nickEl.value = '';
-    nickEl.focus();
-    renderSetup();
-  });
-
-  document.getElementById('createSeatsBtn').addEventListener('click', () => {
-    let n = parseInt(countEl.value, 10);
-    if (isNaN(n) || n < 5) n = 5;
-    if (n > 30) n = 30;
-    countEl.value = n;
-    players = Array.from({ length: n }, (_, i) => ({
-      nick: players[i] ? players[i].nick : '',
-      role: players[i] ? players[i].role : 'citizen',
-      out: false
-    }));
-    editIdx = null;
-    quickEditor.classList.add('hidden');
-    renderSetup();
-  });
-
-  document.getElementById('randomRolesBtn').addEventListener('click', () => {
-    const base = ['don', 'widow', 'lawyer', 'sheriff', 'doctor', 'judge', 'kat', 'queen', 'phoenix', 'heir', 'seer'];
-    const mafiaExtra = Math.max(1, Math.floor(players.length / 5));
-    const deck = [];
-    for (let i = 0; i < mafiaExtra; i++) deck.push('mafia');
-    base.forEach(r => { if (deck.length < players.length) deck.push(r); });
-    while (deck.length < players.length) deck.push('citizen');
-    deck.sort(() => Math.random() - 0.5);
-    players.forEach((p, i) => { p.role = deck[i]; });
-    renderSetup();
-  });
-
-  function openQuickEditor(i, focusNick) {
-    editIdx = i;
-    nickEl.value = players[i].nick;
-    quickEditor.classList.remove('hidden');
-    renderRoleChips();
-    renderSetup();
-    if (focusNick) nickEl.focus();
   }
 
   function renderSetup() {
-    const grid = document.getElementById('setupGrid');
-    grid.innerHTML = '';
     players.forEach((p, i) => {
-      const r = roleById(p.role);
-      const hasNick = Boolean((p.nick || '').trim());
-      const el = document.createElement('div');
-      el.className = 'seat' + (editIdx === i ? ' selected' : '');
-      el.innerHTML =
-        '<div class="seat-hover-tools">' +
-          '<button type="button" class="mini-icon" data-edit="' + i + '" title="Редагувати">✎</button>' +
-          '<button type="button" class="mini-icon" data-cycle="' + i + '" title="Наступна роль">' + r.icon + '</button>' +
-        '</div>' +
-        '<div class="nick' + (hasNick ? '' : ' empty') + '">' + (hasNick ? p.nick.trim() : '·') + '</div>' +
-        '<div class="role">' + r.name + '</div>';
-      el.addEventListener('mouseenter', () => {
-        if (editIdx === null) openQuickEditor(i, false);
-      });
-      el.addEventListener('click', e => {
-        const cycleBtn = e.target.closest('[data-cycle]');
-        if (cycleBtn) {
-          e.stopPropagation();
-          const idx = Number(cycleBtn.dataset.cycle);
-          const cur = ROLES.findIndex(x => x.id === players[idx].role);
-          players[idx].role = ROLES[(cur + 1) % ROLES.length].id;
-          openQuickEditor(idx, false);
-          return;
-        }
-        openQuickEditor(i, true);
-      });
-      grid.appendChild(el);
+      const seat = setupSeats[i];
+      const dot = seat.querySelector('.dot');
+      const name = seat.querySelector('.name');
+      const role = seat.querySelector('.role');
+      dot.innerHTML = avatarSvg(p.avatar);
+      seat.querySelector('.num').textContent = i + 1;
+      name.textContent = p.nick || '—';
+      name.classList.toggle('empty', !p.nick);
+      role.textContent = p.role ? roleById(p.role).name : '';
     });
-    document.getElementById('setupStatus').textContent = 'Гравців: ' + players.length;
+    const ready = N > 0 && N <= MAX_ONE_TABLE && players.every(p => p.nick.trim() && p.role);
+    document.getElementById('startBtn').disabled = !ready;
+    const filled = players.filter(p => p.nick.trim() && p.role).length;
+    setStatus(ready ? 'всі місця заповнені, можна починати' : 'заповнено ' + filled + ' з ' + N);
   }
 
-  document.getElementById('startGameBtn').addEventListener('click', async () => {
-    evening.date = dateEl.value;
-    saveEvening();
-    players.forEach(p => { p.out = false; });
-    selectedIdx = null; isNight = true; dayNum = 1; rolesVisible = false; turn = 0;
-    night = { mafia: null, doctor: null, judge: null };
-    katTarget = null; gameScores = {}; scoreEvents = [];
-    players.forEach((p, i) => { gameScores[seatLabel(p, i)] = 0; });
+  const MAX_ONE_TABLE = 15;
 
-    currentGameId = 'g_' + Date.now();
-    try {
-      await apiPost({
-        action: 'saveGameSetup',
-        gameId: currentGameId,
-        date: evening.date,
-        eveningNum: evening.games + 1,
-        host: 'MAFIA KHARKIV',
-        day: dayNum,
-        phase: 'ніч',
-        players: players.map((p, i) => ({ id: currentGameId + '_p' + (i + 1), nick: seatLabel(p, i), role: p.role }))
-      });
-    } catch (_) {}
-
-    showSection('gameScreen');
-    document.getElementById('elimStatus').textContent = 'Перша ніч: роздача ролей';
-    document.getElementById('elimRole').textContent = '';
-    updatePhaseUI();
-    renderGame();
-  });
-
-  document.getElementById('backSetupBtn').addEventListener('click', () => {
-    document.body.classList.remove('night');
-    showSection('setupScreen');
+  function setCount(count) {
+    const n = parseInt(count, 10);
+    N = n;
+    while (players.length < n) players.push({ seat: players.length + 1, nick: '', role: null, avatar: null });
+    players.length = n;
+    buildSetup();
+    const hint = document.getElementById('tableHint');
+    if (n <= MAX_ONE_TABLE) hint.textContent = 'один стіл. натисніть місце, щоб ввести нік і роль';
+    else hint.textContent = 'понад 15 гравців: два столи з\'являться в наступному кроці';
     renderSetup();
-  });
+  }
+
+  function openModal(i) {
+    modalSeat = i;
+    modalRole = players[i].role;
+    modalAvatar = players[i].avatar;
+    document.getElementById('modalTitle').textContent = 'МІСЦЕ ' + (i + 1);
+    document.getElementById('nickInput').value = players[i].nick;
+    renderAvatarGrid();
+    renderRoleGrid();
+    document.getElementById('modal').classList.remove('hidden');
+    setTimeout(() => document.getElementById('nickInput').focus(), 50);
+  }
+
+  // сколько мест уже с этой ролью (кроме текущего места)
+  function countRole(id, exceptSeat) {
+    return players.filter((p, i) => i !== exceptSeat && p.role === id).length;
+  }
+
+  function renderRoleGrid() {
+    const usedHere = players.filter((p, i) => i !== modalSeat && p.role).length;
+    document.getElementById('roleGrid').innerHTML = ROLES.map(r => {
+      const count = countRole(r.id, modalSeat);
+      const taken = !REPEATABLE.has(r.id) && count > 0;
+      const chosen = modalRole === r.id ? 'chosen' : '';
+      const badge = count > 0 ? `<span class="badge">${count}</span>` : '';
+      return `<button class="role-item ${chosen} ${taken ? 'taken' : ''}" ` +
+        `${taken ? 'disabled' : `onclick="pickRole('${r.id}')"`}>` +
+        `${badge}<svg viewBox="0 0 32 32">${ICONS[r.id] || ''}</svg>${r.name}</button>`;
+    }).join('');
+    const left = players.length - usedHere;
+    document.getElementById('roleSummary').textContent = `розподілено ${usedHere} з ${players.length}, ще ${left} місць`;
+  }
+
+  function renderAvatarGrid() {
+    const taken = id => players.some((p, i) => i !== modalSeat && p.avatar === id);
+    document.getElementById('avatarGrid').innerHTML = AVATAR_IDS.map(id => {
+      const chosen = modalAvatar === id ? 'chosen' : '';
+      const off = taken(id) ? 'taken' : '';
+      return `<button class="avatar-item ${chosen} ${off}" ${off ? 'disabled' : `onclick="pickAvatar('${id}')"`}>` +
+        `<svg viewBox="0 0 32 32">${AVATARS[id]}</svg></button>`;
+    }).join('');
+  }
+
+  function pickAvatar(id) {
+    modalAvatar = id;
+    renderAvatarGrid();
+  }
+
+  function pickRole(id) {
+    modalRole = id;
+    renderRoleGrid();
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.add('hidden');
+    modalSeat = null;
+  }
+
+  function saveSeat() {
+    const nick = document.getElementById('nickInput').value.trim();
+    if (!nick) { setStatus('введіть нік'); return; }
+    if (!modalRole) { setStatus('оберіть роль'); return; }
+    if (!REPEATABLE.has(modalRole) && countRole(modalRole, modalSeat) > 0) {
+      setStatus('ця роль вже обрана іншим місцем'); return;
+    }
+    players[modalSeat].nick = nick;
+    players[modalSeat].role = modalRole;
+    players[modalSeat].avatar = modalAvatar;
+    closeModal();
+    renderSetup();
+  }
+
+  // ---------- СТОЛ ИГРЫ ----------
+  let gameSeats = [];
+  let gameDots = [];
+
+  function startGame() {
+    if (N > MAX_ONE_TABLE) { setStatus('поки що один стіл, до 15 гравців'); return; }
+    if (!players.every(p => p.nick.trim() && p.role)) return;
+    const d = document.getElementById('gameDate').value || 'без-дати';
+    GAME_ID = 'game-' + d;
+    N = players.length;
+    const built = buildTable(document.getElementById('gameTable'), onSeatClick);
+    gameSeats = built.seats;
+    gameDots = built.dots;
+    renderGame();
+    renderPhase();
+    document.getElementById('setup').classList.add('hidden');
+    document.getElementById('game').classList.remove('hidden');
+    setStatus('игра начата. выберите место или нажмите «голосування»');
+  }
+
+  function backToSetup() {
+    if (stage !== 'idle') { setStatus('сначала завершите голосование'); return; }
+    document.getElementById('game').classList.add('hidden');
+    document.getElementById('setup').classList.remove('hidden');
+    renderSetup();
+  }
 
   function renderGame() {
-    const grid = document.getElementById('gameGrid');
-    grid.innerHTML = '';
     players.forEach((p, i) => {
-      const hasNick = Boolean((p.nick || '').trim());
-      const el = document.createElement('div');
-      el.className = 'seat' + (selectedIdx === i ? ' selected' : '') + (p.out ? ' out' : '');
-      el.innerHTML = '<div class="nick' + (hasNick ? '' : ' empty') + '">' + seatLabel(p, i) + '</div><div class="role">' + roleById(p.role).name + '</div>';
-      el.addEventListener('click', () => { selectedIdx = i; renderGame(); });
-      grid.appendChild(el);
+      const seat = gameSeats[i];
+      const dot = seat.querySelector('.dot');
+      dot.innerHTML = avatarSvg(p.avatar);
+      seat.querySelector('.num').textContent = i + 1;
+      seat.querySelector('.name').textContent = p.nick;
+      seat.querySelector('.role').textContent = roleById(p.role).name;
+      seat.classList.toggle('out', out.has(i));
     });
-    document.getElementById('gameTableWrap').classList.toggle('show-roles', rolesVisible);
-    document.getElementById('eyeSlash').style.display = rolesVisible ? 'none' : 'block';
   }
 
-  document.getElementById('eyeBtn').addEventListener('click', () => {
-    rolesVisible = !rolesVisible;
+  function toggleEye() {
+    rolesOpen = !rolesOpen;
+    document.getElementById('gameTable').classList.toggle('show-roles', rolesOpen);
+    document.getElementById('eye-slash').style.display = rolesOpen ? 'none' : 'block';
     renderGame();
-  });
-
-  function updatePhaseUI() {
-    document.body.classList.toggle('night', isNight);
-    document.getElementById('phaseTitle').textContent = isNight ? 'НІЧ ' + dayNum : 'ДЕНЬ ' + dayNum;
-    document.getElementById('nightActions').classList.toggle('hidden', !isNight);
   }
 
-  async function sendEvent(type, whoIdx, targetIdx) {
-    if (!currentGameId) return;
-    turn += 1;
-    try {
-      await apiPost({
-        action: 'addEvent',
-        gameId: currentGameId,
-        turn,
-        day: dayNum,
-        phase: isNight ? 'ніч' : 'день',
-        type,
-        who: whoIdx == null ? '' : seatLabel(players[whoIdx], whoIdx),
-        target: targetIdx == null ? '' : seatLabel(players[targetIdx], targetIdx)
-      });
-    } catch (_) {}
+  async function onSeatClick(i) {
+    if (stage === 'first' && i === voteStart) { await voteFirst(); return; }
+    if (stage === 'rest' && i === voteOrder[voteIdx]) { await voteNext(); return; }
+    if (stage !== 'idle') return;
+    selectPlayer(i);
   }
 
-  document.querySelectorAll('[data-night]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      if (selectedIdx === null) {
-        document.getElementById('elimStatus').textContent = 'Оберіть гравця за столом';
-        return;
-      }
-      const type = btn.dataset.night;
-      if (type === 'kat') {
-        katTarget = selectedIdx;
-        document.getElementById('elimStatus').textContent = 'Ціль Ката прив’язано';
-        await sendEvent('Кат', selectedIdx, null);
-        return;
-      }
-      night[type] = selectedIdx;
-      document.getElementById('elimStatus').textContent = 'Відмічено: ' + seatLabel(players[selectedIdx], selectedIdx);
-      await sendEvent(type, selectedIdx, null);
-    });
-  });
+  function selectPlayer(i) {
+    gameSeats.forEach(s => s.classList.remove('selected'));
+    selected = i;
+    gameSeats[i].classList.add('selected');
+  }
 
-  document.getElementById('resolveNightBtn').addEventListener('click', async () => {
-    const docIdx = players.findIndex(p => p.role === 'doctor');
-    const docTarget = night.doctor, mafiaTarget = night.mafia, judgeTarget = night.judge;
+  function clearVoterUI() {
+    gameSeats.forEach(s => s.classList.remove('voter'));
+    document.getElementById('gameTable').querySelectorAll('.arr').forEach(a => a.remove());
+  }
 
-    if (docIdx !== -1 && docTarget !== null && !players[docTarget].out) {
-      const docNick = seatLabel(players[docIdx], docIdx);
-      const target = players[docTarget];
-      if (target.role === 'sheriff' && docTarget === mafiaTarget) addGameScore(docNick, 5, 'лікар врятував шерифа');
-      else if (roleById(target.role).team === 'citizen' && docTarget === mafiaTarget) addGameScore(docNick, 3, 'лікар врятував мирного від мафії');
-      else if (roleById(target.role).team === 'citizen') addGameScore(docNick, 1, 'лікар вилікував мирного');
+  function highlightVoter(idx) {
+    clearVoterUI();
+    gameSeats[idx].classList.add('voter');
+  }
+
+  function neighbor(idx, dir) {
+    let j = idx;
+    for (let k = 0; k < N; k++) {
+      j = (((j + dir) % N) + N) % N;
+      if (!out.has(j) && j !== idx) return j;
     }
+    return null;
+  }
 
-    const dead = new Set();
-    if (mafiaTarget !== null && mafiaTarget !== docTarget) dead.add(mafiaTarget);
-    if (judgeTarget !== null && judgeTarget !== docTarget) dead.add(judgeTarget);
+  function showArrows(idx) {
+    document.getElementById('gameTable').querySelectorAll('.arr').forEach(a => a.remove());
+    const from = gameDots[idx];
+    [[-1, 'налево'], [1, 'направо']].forEach(([dir, label]) => {
+      const nb = neighbor(idx, dir);
+      if (nb === null) return;
+      const to = gameDots[nb];
+      const dx = to.x - from.x, dy = to.y - from.y;
+      const len = Math.hypot(dx, dy);
+      const ux = dx / len, uy = dy / len;
+      const angle = Math.atan2(uy, ux) * 180 / Math.PI;
+      const btn = document.createElement('button');
+      btn.className = 'arr';
+      btn.setAttribute('aria-label', label);
+      btn.style.left = (from.x + ux * 40) + 'px';
+      btn.style.top = (from.y + uy * 40) + 'px';
+      btn.innerHTML = `<svg viewBox="0 0 16 12" style="transform: rotate(${angle}deg)"><path d="M2 6h12M10 1l5 5-5 5"/></svg>`;
+      btn.onclick = (ev) => chooseDir(dir, ev);
+      document.getElementById('gameTable').appendChild(btn);
+    });
+  }
 
-    const katDead = [...dead].some(i => players[i].role === 'kat');
-    if (katDead && katTarget !== null) dead.add(katTarget);
+  async function startVoting() {
+    if (stage !== 'idle') { setStatus('голосування вже йде'); return; }
+    if (selected === null) { setStatus('спершу натисніть місце того, хто голосує першим'); return; }
+    stage = 'first';
+    voteStart = selected;
+    voteOrder = [];
+    voteIdx = 0;
+    highlightVoter(voteStart);
+    setStatus('натисніть підсвічене місце, коли ' + players[voteStart].nick + ' проголосував');
+    await recordEvent('Голосування початок', voteStart);
+  }
 
-    const list = [...dead].filter(i => !players[i].out);
-    list.forEach(i => { players[i].out = true; });
-    showEliminated(list);
-    for (const i of list) await sendEvent('Вибування', i, null);
+  async function voteFirst() {
+    stage = 'dir';
+    await recordEvent('Голос', voteStart);
+    highlightVoter(voteStart);
+    showArrows(voteStart);
+    setStatus('оберіть напрямок стрілкою');
+  }
 
-    isNight = false;
-    updatePhaseUI();
-    renderGame();
-  });
+  async function chooseDir(dir, ev) {
+    if (ev) ev.stopPropagation();
+    if (stage !== 'dir') return;
+    voteOrder = [];
+    for (let k = 1; k < N; k++) {
+      const idx = (((voteStart + dir * k) % N) + N) % N;
+      if (!out.has(idx)) voteOrder.push(idx);
+    }
+    clearVoterUI();
+    if (voteOrder.length === 0) { await finishVoting(); return; }
+    stage = 'rest';
+    voteIdx = 0;
+    highlightVoter(voteOrder[0]);
+    setStatus('голосує: ' + players[voteOrder[0]].nick);
+  }
 
-  document.getElementById('togglePhaseBtn').addEventListener('click', async () => {
-    if (isNight) {
-      isNight = false;
-      document.getElementById('elimStatus').textContent =
-        dayNum === 1 ? 'Перший день: вітання та обговорення' : 'День ' + dayNum + ': обговорення';
-      document.getElementById('elimRole').textContent = '';
-      await sendEvent('День', null, null);
+  async function voteNext() {
+    const who = voteOrder[voteIdx];
+    await recordEvent('Голос', who);
+    voteIdx++;
+    if (voteIdx < voteOrder.length) {
+      highlightVoter(voteOrder[voteIdx]);
+      setStatus('голосує: ' + players[voteOrder[voteIdx]].nick);
     } else {
-      dayNum += 1; isNight = true;
-      night = { mafia: null, doctor: null, judge: null };
-      document.getElementById('elimStatus').textContent = 'Ніч ' + dayNum;
-      document.getElementById('elimRole').textContent = '';
-      await sendEvent('Ніч', null, null);
+      await finishVoting();
     }
-    updatePhaseUI();
-  });
-
-  document.getElementById('elimBtn').addEventListener('click', async () => {
-    if (selectedIdx === null) return;
-    const list = [];
-    if (!players[selectedIdx].out) { players[selectedIdx].out = true; list.push(selectedIdx); }
-    if (players[selectedIdx].role === 'kat' && katTarget !== null && !players[katTarget].out) {
-      players[katTarget].out = true; list.push(katTarget);
-    }
-    showEliminated(list);
-    for (const i of list) await sendEvent('Вибування', i, null);
-    renderGame();
-  });
-
-  document.getElementById('undoBtn').addEventListener('click', async () => {
-    if (!currentGameId) return;
-    try {
-      const res = await apiPost({ action: 'undo', gameId: currentGameId });
-      document.getElementById('elimStatus').textContent = res.ok ? 'Останню дію скасовано' : (res.error || 'Немає що скасовувати');
-    } catch (_) {}
-  });
-
-  function showEliminated(indices) {
-    if (!indices.length) {
-      document.getElementById('elimStatus').textContent = 'Ніхто не вибув';
-      document.getElementById('elimRole').textContent = '';
-      return;
-    }
-    document.getElementById('elimStatus').textContent = indices.map(i => 'Вибув ' + seatLabel(players[i], i)).join(', ');
-    document.getElementById('elimRole').textContent = indices.map(i => seatLabel(players[i], i) + ': ' + roleById(players[i].role).name).join(' | ');
   }
 
-  document.getElementById('openFinishBtn').addEventListener('click', () => {
-    document.getElementById('finishBox').classList.remove('hidden');
-  });
+  async function finishVoting() {
+    stage = 'idle';
+    clearVoterUI();
+    voteOrder = [];
+    voteIdx = 0;
+    await recordEvent('Голосування завершено', null);
+    setStatus('голосування завершено');
+  }
 
-  document.querySelectorAll('[data-win]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const winner = btn.dataset.win;
-      document.getElementById('finishBox').classList.add('hidden');
-      players.forEach((p, i) => {
-        if (roleById(p.role).team === winner) {
-          addGameScore(seatLabel(p, i), 5, winner === 'mafia' ? 'перемога мафії' : 'перемога мирних');
-        }
-      });
-      Object.entries(gameScores).forEach(([nick, pts]) => {
-        evening.scores[nick] = (evening.scores[nick] || 0) + pts;
-      });
-      evening.games += 1;
-      saveEvening();
-      try {
-        await apiPost({ action: 'finishGame', gameId: currentGameId, host: 'MAFIA KHARKIV', winner, scoreItems: scoreEvents });
-      } catch (_) {}
-      const sorted = Object.entries(gameScores).sort((a, b) => b[1] - a[1]);
-      renderSummary('Підсумок гри #' + evening.games + ' (' + (winner === 'mafia' ? 'Мафія' : 'Мирні') + ')', sorted);
+  async function addEvent(type) {
+    if (stage !== 'idle') { setStatus('спершу завершіть голосування'); return; }
+    if (selected === null) { setStatus('оберіть гравця'); return; }
+    await recordEvent(type, selected);
+    if (type === 'Вибування') {
+      out.add(selected);
+      renderGame();
+    }
+  }
+
+  async function undo() {
+    const last = history.pop();
+    if (!last) return;
+    turn--;
+    if (last.type === 'Вибування') {
+      out.delete(last.player);
+      renderGame();
+    }
+    if (last.type === 'Голосування початок') {
+      stage = 'idle'; clearVoterUI(); voteOrder = []; voteIdx = 0;
+    } else if (last.type === 'Голос' && stage === 'rest' && voteIdx > 0) {
+      voteIdx--;
+      highlightVoter(voteOrder[voteIdx]);
+    } else if (last.type === 'Голос' && stage === 'rest' && voteIdx === 0) {
+      stage = 'dir'; clearVoterUI(); highlightVoter(voteStart); showArrows(voteStart);
+    } else if (last.type === 'Голос' && stage === 'dir') {
+      stage = 'first'; clearVoterUI(); highlightVoter(voteStart);
+    }
+    renderLog();
+    await send({ action: 'undo', gameId: GAME_ID });
+  }
+
+  function renderPhase() {
+    document.getElementById('phaseLabel').textContent =
+      (phase === 'день' ? 'ДЕНЬ ' : 'НІЧ ') + day;
+    document.getElementById('phaseBtn').textContent =
+      phase === 'день' ? 'перейти до ночі' : 'перейти до дня';
+    document.body.classList.toggle('night', phase === 'ніч');
+  }
+
+  async function togglePhase() {
+    if (stage !== 'idle') { setStatus('спершу завершіть голосування'); return; }
+    if (phase === 'день') {
+      phase = 'ніч';
+      await recordEvent('Початок ночі ' + day, null);
+    } else {
+      phase = 'день';
+      day++;
+      await recordEvent('Початок дня ' + day, null);
+    }
+    renderPhase();
+  }
+
+  async function recordEvent(type, who) {
+    turn++;
+    history.push({ type, player: who });
+    renderLog();
+    await send({
+      action: 'addEvent', gameId: GAME_ID, turn: turn,
+      day: day, phase: phase, type: type,
+      who: who === null ? '' : players[who].nick, target: ''
     });
-  });
-
-  function showEveningSummary() {
-    const sorted = Object.entries(evening.scores).sort((a, b) => b[1] - a[1]);
-    renderSummary('Підсумок вечора (' + (evening.date || 'без дати') + ', ігор: ' + evening.games + ')', sorted);
   }
 
-  document.getElementById('eveningSummaryBtn').addEventListener('click', showEveningSummary);
-
-  function renderSummary(title, entries) {
-    document.body.classList.remove('night');
-    showSection('summaryScreen');
-    document.getElementById('summaryTitle').textContent = title;
-    document.getElementById('summaryList').innerHTML = entries.length
-      ? entries.map((pair, i) => '<div class="row-item"><span>' + (i + 1) + '. ' + pair[0] + '</span><strong>' + pair[1] + ' б.</strong></div>').join('')
-      : '<div class="muted">Ще немає збережених балів</div>';
+  async function send(data) {
+    if (API_URL.includes('ВСТАВЬТЕ')) { setStatus('не задана ссылка API_URL'); return; }
+    setStatus('зберігаю...');
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ token: token }, data))
+      });
+      const json = await res.json();
+      setStatus(json.ok ? 'збережено' : 'помилка: ' + json.error);
+    } catch (err) {
+      setStatus('не вдалося зберегти: ' + err.message);
+    }
   }
 
-  document.getElementById('newGameBtn').addEventListener('click', () => { showSection('setupScreen'); renderSetup(); });
-  document.getElementById('resetEveningBtn').addEventListener('click', () => {
-    evening = { date: dateEl.value, games: 0, scores: {} };
-    saveEvening();
-    showEveningSummary();
-  });
+  let token = null;
 
-  renderSetup();
-})();
+  function showView(id) {
+    ['login', 'setup', 'game'].forEach(v => document.getElementById(v).classList.toggle('hidden', v !== id));
+  }
+
+  async function doLogin() {
+    const pass = document.getElementById('passInput').value;
+    if (!pass) { setStatus('введіть пароль'); return; }
+    setStatus('перевіряю...');
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'login', password: pass })
+      });
+      const json = await res.json();
+      if (!json.ok) { setStatus(json.error); return; }
+      token = json.token;
+      document.getElementById('passInput').value = '';
+      setStatus('');
+      showView('setup');
+    } catch (err) {
+      setStatus('не вдалося зайти: ' + err.message);
+    }
+  }
+
+  async function changePass() {
+    const oldPassword = document.getElementById('oldPass').value;
+    const newPassword = document.getElementById('newPass').value;
+    await send({ action: 'setPassword', oldPassword: oldPassword, newPassword: newPassword });
+  }
+
+  function setStatus(text) { document.getElementById('status').textContent = text; }
+
+  function renderLog() {
+    document.getElementById('log').innerHTML = history
+      .map((h, n) => `${n + 1}. ${h.type}${h.player === null ? '' : ': ' + players[h.player].nick}`)
+      .join('<br>');
+  }
+
+  // старт: вхід, дата сьогодні, за замовчуванням 10 гравців
+  (function init() {
+    const sel = document.getElementById('playerCount');
+    for (let i = 1; i <= 30; i++) sel.add(new Option(i, i));
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    document.getElementById('gameDate').value = now.toISOString().slice(0, 10);
+    sel.value = 10;
+    setCount(10);
+    showView('login');
+  })();
 </script>
 </body>
 </html>
