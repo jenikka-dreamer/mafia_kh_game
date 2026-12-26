@@ -395,7 +395,7 @@
     font-size: 12px;
     cursor: pointer;
   }
-  #status {
+  .status {
     font-size: 12px;
     color: var(--gold);
     text-align: center;
@@ -429,6 +429,7 @@
       <div class="top"><div class="day">ВХІД</div></div>
       <div class="field"><input type="password" id="passInput" placeholder="пароль" autocomplete="current-password"></div>
       <div class="actions"><button class="primary-btn" onclick="doLogin()">увійти</button></div>
+      <div class="status"></div>
     </div>
 
     <!-- ЭКРАН 1: НОВА ГРА -->
@@ -443,6 +444,7 @@
       <div class="actions">
         <button class="primary-btn" id="startBtn" onclick="startGame()" disabled>почати гру</button>
       </div>
+      <div class="status"></div>
       <div class="pass-box">
         <input type="password" id="oldPass" placeholder="старий пароль">
         <input type="password" id="newPass" placeholder="новий пароль">
@@ -476,7 +478,7 @@
         <button onclick="addEvent('Вибування')">Вибування</button>
         <button onclick="undo()">Відмінити</button>
       </div>
-      <div id="status"></div>
+      <div class="status"></div>
       <div id="log"></div>
     </div>
   </div>
@@ -990,7 +992,7 @@
     await send({ action: 'setPassword', oldPassword: oldPassword, newPassword: newPassword });
   }
 
-  function setStatus(text) { document.getElementById('status').textContent = text; }
+  function setStatus(text) { document.querySelectorAll('.status').forEach(el => el.textContent = text); }
 
   function renderLog() {
     document.getElementById('log').innerHTML = history
