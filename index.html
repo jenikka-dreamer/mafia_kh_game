@@ -428,6 +428,7 @@
     <div id="login">
       <div class="top"><div class="day">ВХІД</div></div>
       <div class="field"><input type="text" id="nickLogin" placeholder="ваш нік (ведуча)" maxlength="30"></div>
+      <div class="field"><input type="password" id="codeLogin" placeholder="код доступу" inputmode="numeric" autocomplete="off"></div>
       <div class="actions"><button class="primary-btn" onclick="doEnter()">увійти</button></div>
       <div class="status" id="loginStatus"></div>
     </div>
@@ -993,6 +994,8 @@
     try {
       const saved = localStorage.getItem('mafia_host_nick');
       if (saved) document.getElementById('nickLogin').value = saved;
+      const savedCode = localStorage.getItem('mafia_access_code');
+      if (savedCode) document.getElementById('codeLogin').value = savedCode;
     } catch (_) {}
   })();
 
@@ -1000,13 +1003,15 @@
 
   async function doEnter() {
     const nick = document.getElementById('nickLogin').value.trim();
+    const code = document.getElementById('codeLogin').value.trim();
     if (!nick) { setLoginStatus('введіть нік'); return; }
+    if (!code) { setLoginStatus('введіть код доступу'); return; }
     setLoginStatus('входжу...');
     try {
-      const res = await callApi({ action: 'enter', nick: nick });
+      const res = await callApi({ action: 'enter', nick: nick, code: code });
       if (!res.ok) { setLoginStatus(res.error); return; }
       token = res.token;
-      try { localStorage.setItem('mafia_host_nick', nick); } catch (_) {}
+      try { localStorage.setItem('mafia_host_nick', nick); localStorage.setItem('mafia_access_code', code); } catch (_) {}
       setLoginStatus('');
       showView('setup');
     } catch (err) {
