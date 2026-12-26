@@ -424,10 +424,12 @@
   <div class="frame">
     <img class="logo" src="logo.jpg" alt="Mafia Kharkiv">
 
-    <!-- ВХІД ЧЕРЕЗ TELEGRAM -->
+    <!-- ВХІД: тільки нік ведучої -->
     <div id="login">
       <div class="top"><div class="day">ВХІД</div></div>
-      <div class="status" id="loginStatus">перевіряю доступ...</div>
+      <div class="field"><input type="text" id="nickLogin" placeholder="ваш нік (ведуча)" maxlength="30"></div>
+      <div class="actions"><button class="primary-btn" onclick="doEnter()">увійти</button></div>
+      <div class="status" id="loginStatus"></div>
     </div>
 
     <!-- ЭКРАН 1: НОВА ГРА -->
@@ -470,6 +472,14 @@
         <button class="primary" onclick="startVoting()">Голосування</button>
         <button onclick="addEvent('Вибування')">Вибування</button>
         <button onclick="undo()">Відмінити</button>
+        <button onclick="openFinish()">Завершити гру</button>
+      </div>
+      <div class="finish-box hidden" id="finishBox">
+        <div class="vote-who">хто переміг?</div>
+        <div class="actions">
+          <button class="primary-btn" onclick="finishGame('citizen')">Мирні</button>
+          <button class="primary-btn" onclick="finishGame('mafia')">Мафія</button>
+        </div>
       </div>
       <div class="status"></div>
       <div id="log"></div>
@@ -494,7 +504,7 @@
 
 <script>
   // адрес развертывания Apps Script
-  const API_URL = 'https://script.google.com/macros/s/AKfycbzXcpu9j7IIVxFKvMTW2rVmQ-8eRHW_Ql9jGPrAY-HKr7Fli_4XeRUJOHPi1zioIYsfYw/exec';
+  const API_URL = '<?= url ?>';
   let GAME_ID = 'game-1';
 
   const tg = window.Telegram?.WebApp;
@@ -723,7 +733,7 @@
     if (N > MAX_ONE_TABLE) { setStatus('поки що один стіл, до 15 гравців'); return; }
     if (!players.every(p => p.nick.trim() && p.role)) return;
     const d = document.getElementById('gameDate').value || 'без-дати';
-    GAME_ID = 'game-' + d;
+    GAME_ID = 'g_' + Date.now();
     N = players.length;
     const built = buildTable(document.getElementById('gameTable'), onSeatClick);
     gameSeats = built.seats;
@@ -968,26 +978,78 @@
     });
   }
 
-  async function autoLogin() {
-    const loginStatus = document.getElementById('loginStatus');
-    const initData = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.initData : '';
-    if (!initData) {
-      loginStatus.textContent = 'відкрийте застосунок через Telegram';
-      return;
-    }
-    loginStatus.textContent = 'перевіряю доступ...';
+  // нік ведучої запам'ятовується на телефоні, щоб не вводити щоразу
+  (function prefillNick() {
     try {
-      const json = await callApi({ action: 'auth', initData: initData });
-      if (!json.ok) { loginStatus.textContent = json.error; return; }
-      token = json.token;
-      isAdmin = !!json.isAdmin;
+      const saved = localStorage.getItem('mafia_host_nick');
+      if (saved) document.getElementById('nickLogin').value = saved;
+    } catch (_) {}
+  })();
+
+  function setLoginStatus(text) { document.getElementById('loginStatus').textContent = text; }
+
+  async function doEnter() {
+    const nick = document.getElementById('nickLogin').value.trim();
+    if (!nick) { setLoginStatus('введіть нік'); return; }
+    setLoginStatus('входжу...');
+    try {
+      const res = await callApi({ action: 'enter', nick: nick });
+      if (!res.ok) { setLoginStatus(res.error); return; }
+      token = res.token;
+      try { localStorage.setItem('mafia_host_nick', nick); } catch (_) {}
+      setLoginStatus('');
       showView('setup');
     } catch (err) {
-      loginStatus.textContent = 'не вдалося зайти: ' + err.message + ' (сервер недоступний або доступ у розгортанні не «Усі»)';
+      setLoginStatus('помилка: ' + err.message);
     }
   }
 
-  let isAdmin = false;
+
+
+  // ----- завершення гри: зберігаємо гру, учасників і бали переможців -----
+  function openFinish() {
+    document.getElementById('finishBox').classList.toggle('hidden');
+  }
+
+  function sideOf(role) {
+    return roleById(role).team === 'mafia' ? 'mafia' : 'citizen';
+  }
+
+  // номер гри у вечорі: рахується на телефоні за датою
+  function nextEveningNum() {
+    const key = 'evening_' + dateEl.value;
+    const n = (parseInt(localStorage.getItem(key) || '0', 10) || 0) + 1;
+    try { localStorage.setItem(key, String(n)); } catch (_) {}
+    return n;
+  }
+
+  async function finishGame(winner) {
+    openFinish();
+    const list = players.map((p, i) => ({
+      nick: (p.nick || '').trim() || ('Місце ' + (i + 1)),
+      role: p.role,
+      side: sideOf(p.role)
+    }));
+    const points = list
+      .filter(p => p.side === winner)
+      .map(p => ({ nick: p.nick, points: 5, reason: 'перемога команди' }));
+    setStatus('зберігаю гру...');
+    try {
+      const res = await callApi({
+        token: token,
+        action: 'saveGame',
+        gameId: GAME_ID,
+        date: dateEl.value,
+        eveningNum: nextEveningNum(),
+        winner: winner,
+        players: list,
+        points: points
+      });
+      setStatus(res.ok ? 'гру збережено' : 'помилка: ' + res.error);
+    } catch (err) {
+      setStatus('не вдалося зберегти: ' + err.message);
+    }
+  }
 
   function setStatus(text) { document.querySelectorAll('.status').forEach(el => el.textContent = text); }
 
@@ -1007,7 +1069,7 @@
     sel.value = 10;
     setCount(10);
     showView('login');
-    autoLogin();
+
   })();
 </script>
 </body>
