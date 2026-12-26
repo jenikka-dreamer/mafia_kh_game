@@ -494,7 +494,7 @@
 
 <script>
   // адрес развертывания Apps Script
-  const API_URL = 'https://script.google.com/macros/s/AKfycbybl0wFCEOkfBCwU2oGsubjgox_CSq2PvmhoLJZV4pHkP103hXkfVxtK6rOVGoq75YoIA/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwgXfjgFdUPfPTqWA7KQ41oAuX_7_WCMdHAqo6BI-0_ymw6jd4isorBP_msOLgM8HPA9Q/exec';
   let GAME_ID = 'game-1';
 
   const tg = window.Telegram?.WebApp;
@@ -979,7 +979,7 @@
       isAdmin = !!json.isAdmin;
       showView('setup');
     } catch (err) {
-      loginStatus.textContent = 'не вдалося зайти: ' + err.message;
+      loginStatus.textContent = 'не вдалося зайти: ' + err.message + ' (сервер недоступний або доступ у розгортанні не «Усі»)';
     }
   }
 
