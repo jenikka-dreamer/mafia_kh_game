@@ -494,7 +494,7 @@
 
 <script>
   // адрес развертывания Apps Script
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwgXfjgFdUPfPTqWA7KQ41oAuX_7_WCMdHAqo6BI-0_ymw6jd4isorBP_msOLgM8HPA9Q/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzXcpu9j7IIVxFKvMTW2rVmQ-8eRHW_Ql9jGPrAY-HKr7Fli_4XeRUJOHPi1zioIYsfYw/exec';
   let GAME_ID = 'game-1';
 
   const tg = window.Telegram?.WebApp;
@@ -940,12 +940,7 @@
     if (API_URL.includes('ВСТАВЬТЕ')) { setStatus('не задана ссылка API_URL'); return; }
     setStatus('зберігаю...');
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(Object.assign({ token: token }, data))
-      });
-      const json = await res.json();
+      const json = await callApi(Object.assign({ token: token }, data));
       setStatus(json.ok ? 'збережено' : 'помилка: ' + json.error);
     } catch (err) {
       setStatus('не вдалося зберегти: ' + err.message);
@@ -968,12 +963,7 @@
     }
     loginStatus.textContent = 'перевіряю доступ...';
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'auth', initData: initData })
-      });
-      const json = await res.json();
+      const json = await callApi({ action: 'auth', initData: initData });
       if (!json.ok) { loginStatus.textContent = json.error; return; }
       token = json.token;
       isAdmin = !!json.isAdmin;
