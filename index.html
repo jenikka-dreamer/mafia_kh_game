@@ -424,12 +424,10 @@
   <div class="frame">
     <img class="logo" src="logo.jpg" alt="Mafia Kharkiv">
 
-    <!-- ВХОД -->
+    <!-- ВХІД ЧЕРЕЗ TELEGRAM -->
     <div id="login">
       <div class="top"><div class="day">ВХІД</div></div>
-      <div class="field"><input type="password" id="passInput" placeholder="пароль" autocomplete="current-password"></div>
-      <div class="actions"><button class="primary-btn" onclick="doLogin()">увійти</button></div>
-      <div class="status"></div>
+      <div class="status" id="loginStatus">перевіряю доступ...</div>
     </div>
 
     <!-- ЭКРАН 1: НОВА ГРА -->
@@ -445,11 +443,6 @@
         <button class="primary-btn" id="startBtn" onclick="startGame()" disabled>почати гру</button>
       </div>
       <div class="status"></div>
-      <div class="pass-box">
-        <input type="password" id="oldPass" placeholder="старий пароль">
-        <input type="password" id="newPass" placeholder="новий пароль">
-        <button class="small-btn" onclick="changePass()">змінити пароль</button>
-      </div>
     </div>
 
     <!-- ЭКРАН 2: СТОЛ ИГРЫ -->
@@ -965,32 +958,32 @@
     ['login', 'setup', 'game'].forEach(v => document.getElementById(v).classList.toggle('hidden', v !== id));
   }
 
-  async function doLogin() {
-    const pass = document.getElementById('passInput').value;
-    if (!pass) { setStatus('введіть пароль'); return; }
-    setStatus('перевіряю...');
+  // вход: Telegram сам передает данные пользователя, сервер проверяет подпись
+  async function autoLogin() {
+    const loginStatus = document.getElementById('loginStatus');
+    const initData = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.initData : '';
+    if (!initData) {
+      loginStatus.textContent = 'відкрийте застосунок через Telegram';
+      return;
+    }
+    loginStatus.textContent = 'перевіряю доступ...';
     try {
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'login', password: pass })
+        body: JSON.stringify({ action: 'auth', initData: initData })
       });
       const json = await res.json();
-      if (!json.ok) { setStatus(json.error); return; }
+      if (!json.ok) { loginStatus.textContent = json.error; return; }
       token = json.token;
-      document.getElementById('passInput').value = '';
-      setStatus('');
+      isAdmin = !!json.isAdmin;
       showView('setup');
     } catch (err) {
-      setStatus('не вдалося зайти: ' + err.message);
+      loginStatus.textContent = 'не вдалося зайти: ' + err.message;
     }
   }
 
-  async function changePass() {
-    const oldPassword = document.getElementById('oldPass').value;
-    const newPassword = document.getElementById('newPass').value;
-    await send({ action: 'setPassword', oldPassword: oldPassword, newPassword: newPassword });
-  }
+  let isAdmin = false;
 
   function setStatus(text) { document.querySelectorAll('.status').forEach(el => el.textContent = text); }
 
@@ -1010,6 +1003,7 @@
     sel.value = 10;
     setCount(10);
     showView('login');
+    autoLogin();
   })();
 </script>
 </body>
