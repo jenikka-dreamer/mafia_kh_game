@@ -95,13 +95,13 @@
 
   /* Екран 0: лого на весь екран */
   .splash {
-    min-height: calc(100dvh - 56px);
+    min-height: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 10px 4px;
+    justify-content: center;
+    gap: 22px;
+    padding: 16px 8px 24px;
     text-align: center;
   }
   .lang-switch {
@@ -132,7 +132,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
   .splash-logo {
     width: min(74vw, 310px);
@@ -148,10 +148,13 @@
     color: var(--gold-hi);
   }
   .splash-cta {
-    width: 100%;
-    padding: 15px 20px;
-    font-size: 14px;
-    letter-spacing: 1.4px;
+    width: auto;
+    min-width: 190px;
+    max-width: 260px;
+    padding: 11px 24px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 4px;
   }
 
   .logo {
@@ -267,7 +270,7 @@
   .table {
     position: relative;
     width: 100%;
-    height: 460px;
+    height: 470px;
     margin: 4px auto;
     border: 1px solid rgba(231,184,79,0.42);
     border-radius: 26px;
@@ -293,14 +296,12 @@
     text-align: center; cursor: pointer; user-select: none;
     z-index: 2;
   }
-  .table.dense .seat { width: 46px; height: 50px; margin: -25px 0 0 -23px; }
   .seat .dot {
     width: 42px; height: 42px; margin: 0 auto; border-radius: 50%;
     border: 1px solid rgba(231,184,79,0.7); background: radial-gradient(circle, #3a0f17, #1a0508);
     color: var(--gold); display: flex; align-items: center; justify-content: center;
     overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .table.dense .seat .dot { width: 32px; height: 32px; }
   .seat .dot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(1.12); }
 
   .seat .edit-pencil {
@@ -309,7 +310,6 @@
     border: 1px solid var(--gold); background: #1a0508; color: var(--gold-hi);
     display: flex; align-items: center; justify-content: center;
   }
-  .table.dense .seat .edit-pencil { width: 14px; height: 14px; right: 1px; top: -1px; }
   .seat .edit-pencil svg { width: 9px; height: 9px; stroke: currentColor; fill: none; stroke-width: 2; }
 
   .seat .votes-badge {
@@ -324,7 +324,7 @@
     position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
     display: flex; gap: 2px; z-index: 5; pointer-events: none;
   }
-  .table.dense .seat .status-icons { bottom: 13px; }
+  .table.dense .status-icons { bottom: 13px; }
   .st-ico {
     width: 14px; height: 14px; border-radius: 50%;
     background: rgba(15,4,8,0.94); border: 1px solid var(--gold); color: var(--gold-hi);
@@ -333,10 +333,35 @@
   .st-ico svg { width: 9px; height: 9px; stroke: currentColor; fill: none; stroke-width: 1.8; }
 
   .seat .name { margin-top: 2px; font-size: 10px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .table.dense .seat .name { font-size: 8.5px; margin-top: 1px; }
   .seat .name.empty { color: var(--muted); }
   .seat .role { font-size: 9px; color: var(--gold); min-height: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .table.hide-roles .seat .role, .table.dense .seat .role { display: none; }
+
+  /* Щільний стіл (16–25 гравців) */
+  .table.dense .seat {
+    width: 34px;
+    height: 40px;
+    margin: -20px 0 0 -17px;
+  }
+  .table.dense .seat .dot {
+    width: 26px;
+    height: 26px;
+  }
+  .table.dense .seat .edit-pencil {
+    width: 11px;
+    height: 11px;
+    right: -1px;
+    top: -1px;
+  }
+  .table.dense .seat .edit-pencil svg {
+    width: 7px;
+    height: 7px;
+  }
+  .table.dense .seat .name {
+    font-size: 7.5px;
+    margin-top: 1px;
+    letter-spacing: 0;
+  }
 
   .seat.selected .dot { border-color: #ffffff; box-shadow: 0 0 12px rgba(255,255,255,0.6); }
   .seat.voter .dot { border-color: #ffffff; }
@@ -486,7 +511,7 @@
         <img class="splash-logo" src="logo.jpg" alt="Mafia Kharkiv">
         <div class="splash-title">MAFIA KHARKIV</div>
       </div>
-      <button type="button" class="primary-btn splash-cta" id="splashStartBtn" onclick="openLogin()">Почати гру</button>
+      <button type="button" class="primary-btn splash-cta" id="splashStartBtn" onclick="openLogin()" data-i18n="startGame">Почати гру</button>
     </div>
 
     <img class="logo hidden" id="innerLogo" src="logo.jpg" alt="Mafia Kharkiv">
@@ -1098,13 +1123,19 @@ function resumeGame() {
 }
 
 function ovalPoints(w, h, count, isDense) {
-  const cardW = isDense ? 50 : 62, cardH = isDense ? 54 : 72;
-  const cx = w / 2, cy = h / 2;
-  const rx = Math.max(56, cx - cardW / 2 - 8), ry = Math.max(76, cy - cardH / 2 - 10);
+  const cardW = isDense ? 34 : 62;
+  const cardH = isDense ? 40 : 72;
+  const cx = w / 2;
+  const cy = h / 2;
+  const rx = Math.max(56, cx - cardW / 2 - 2);
+  const ry = Math.max(76, cy - cardH / 2 - 2);
   const pts = [];
   for (let i = 0; i < count; i++) {
     const angle = (-Math.PI / 2) + (2 * Math.PI * i) / count;
-    pts.push({ x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) });
+    pts.push({
+      x: cx + rx * Math.cos(angle),
+      y: cy + ry * Math.sin(angle)
+    });
   }
   return pts;
 }
@@ -1113,7 +1144,8 @@ function buildTable(container, onClick) {
   container.querySelectorAll('.seat, .arr').forEach(el => el.remove());
   const isDense = N >= 16;
   container.classList.toggle('dense', isDense);
-  const w = container.clientWidth || 390, h = isDense ? 560 : 470;
+  const w = container.clientWidth || 390;
+  const h = N >= 23 ? 720 : (N >= 20 ? 660 : (isDense ? 580 : 470));
   container.style.height = h + 'px';
   const pts = ovalPoints(w, h, N, isDense);
   const seats = [], dots = [];
@@ -1121,13 +1153,14 @@ function buildTable(container, onClick) {
     const pt = pts[i] || { x: w / 2, y: h / 2 };
     const seat = document.createElement('div');
     seat.className = 'seat';
-    seat.style.left = pt.x + 'px'; seat.style.top = pt.y + 'px';
+    seat.style.left = pt.x + 'px';
+    seat.style.top = pt.y + 'px';
     seat.innerHTML = `<span class="votes-badge">0</span><span class="edit-pencil">${SVG_ICONS.pencil}</span><div class="status-icons"></div><div class="dot"></div><div class="name"></div><div class="role"></div>`;
     seat.querySelector('.edit-pencil').onclick = ev => { ev.stopPropagation(); openModal(i); };
     seat.onclick = () => onClick(i);
     container.appendChild(seat);
     seats.push(seat);
-    dots.push({ x: pt.x, y: pt.y - (isDense ? 8 : 12) });
+    dots.push({ x: pt.x, y: pt.y - (isDense ? 5 : 12) });
   }
   return { seats, dots };
 }
