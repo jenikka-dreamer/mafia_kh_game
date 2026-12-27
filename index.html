@@ -1,9 +1,10 @@
-<!doctype html>
+html_code = r'''<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mafia Kharkiv</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
@@ -40,10 +41,10 @@
   }
   body.night .day { color: #9fb2ff; text-shadow: 0 0 10px rgba(120,150,255,0.6); }
   body.night .frame { border-color: #7f97e0; box-shadow: 0 0 22px rgba(120,150,255,0.25); }
-  button, input, select { font: inherit; color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
   .hidden { display: none !important; }
 
-  .wrap { position: relative; z-index: 1; max-width: 430px; margin: 0 auto; padding: 12px; }
+  .wrap { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 12px; }
   .frame {
     position: relative;
     border: 1.5px solid var(--gold);
@@ -62,8 +63,8 @@
   }
   .logo {
     display: block;
-    width: 82px;
-    height: 82px;
+    width: 78px;
+    height: 78px;
     margin: 0 auto 6px;
     border-radius: 50%;
     object-fit: cover;
@@ -76,154 +77,165 @@
     justify-content: space-between;
     align-items: center;
     gap: 6px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .top-right { display: flex; gap: 6px; align-items: center; }
-  .round-btn {
+  .round-btn, .icon-btn {
     width: 36px; height: 36px; border-radius: 50%;
     border: 1px solid var(--gold);
     background: radial-gradient(circle, #4a1219, #1a0508);
     color: var(--gold);
-    display: flex; align-items: center; justify-content: center;
+    display: inline-flex; align-items: center; justify-content: center;
     cursor: pointer; padding: 0;
-    box-shadow: 0 0 10px rgba(231,184,79,0.35);
+    box-shadow: 0 0 10px rgba(231,184,79,0.3);
   }
-  .round-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-  .day { font-size: 13px; letter-spacing: 2.5px; color: var(--gold); text-shadow: 0 0 10px rgba(231,184,79,0.6); }
+  .icon-btn { width: 32px; height: 32px; border-radius: 8px; }
+  .round-btn svg, .icon-btn svg, .ico-inline {
+    width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .ico-inline { width: 15px; height: 15px; vertical-align: -2px; color: var(--gold); }
+  .day { font-size: 13px; letter-spacing: 2px; color: var(--gold); text-shadow: 0 0 10px rgba(231,184,79,0.6); }
 
   .step-card {
-    border: 1px solid rgba(231,184,79,0.35);
+    border: 1px solid rgba(231,184,79,0.38);
     border-radius: 12px;
-    padding: 10px;
+    padding: 12px;
     margin-bottom: 10px;
-    background: rgba(26,5,8,0.55);
+    background: rgba(26,5,8,0.62);
   }
   .step-lbl {
     font-size: 11px;
-    letter-spacing: 1.4px;
+    letter-spacing: 1.3px;
     color: var(--gold);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
   }
 
   .phase-btn, .ghost-btn {
     padding: 8px 11px; border-radius: 10px;
-    border: 1px solid var(--gold); background: rgba(26,5,8,0.9);
-    color: var(--text); font-size: 11px; letter-spacing: 0.8px; cursor: pointer;
+    border: 1px solid var(--gold); background: rgba(26,5,8,0.92);
+    color: var(--text); font-size: 11px; letter-spacing: 0.7px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
   }
   .menu-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-  .menu-stack .primary-btn, .menu-stack .ghost-btn { width: 100%; padding: 13px 16px; font-size: 13px; }
+  .menu-stack .primary-btn, .menu-stack .ghost-btn { width: 100%; justify-content: center; padding: 13px 16px; font-size: 13px; }
 
-  .stepper { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 4px 0; }
+  .stepper { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 8px 0; }
   .stepper button {
-    width: 36px; height: 36px; border-radius: 50%;
-    border: 1px solid var(--gold); background: rgba(26,5,8,0.9);
-    color: var(--gold-hi); font-size: 18px; cursor: pointer;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--gold); background: rgba(26,5,8,0.92);
+    color: var(--gold-hi); font-size: 20px; cursor: pointer;
   }
-  .stepper span { min-width: 36px; text-align: center; font-size: 20px; color: var(--gold-hi); font-weight: 700; }
-  .presets { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 6px; }
+  .stepper span { min-width: 44px; text-align: center; font-size: 24px; color: var(--gold-hi); font-weight: 700; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
   .preset {
-    padding: 4px 9px; border-radius: 999px;
+    padding: 5px 11px; border-radius: 999px;
     border: 1px solid rgba(231,184,79,0.45); background: #1a0508;
     font-size: 11px; cursor: pointer;
   }
-  .preset.active { border-color: var(--gold-hi); color: var(--gold-hi); background: rgba(231,184,79,0.2); }
+  .preset.active { border-color: var(--gold-hi); color: var(--gold-hi); background: rgba(231,184,79,0.22); }
 
-  .quick-bar { display: flex; gap: 6px; margin: 6px 0; }
+  .quick-bar { display: flex; gap: 6px; margin: 6px 0 8px; }
   .quick-bar input {
     flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px;
     border: 1px solid rgba(231,184,79,0.6); background: #1a0508;
     color: var(--text); font-family: Georgia, serif; font-size: 13px;
   }
 
-  /* Адаптивний стіл для 4..23 гравців */
-  .table { position: relative; width: 100%; max-width: 396px; height: 370px; margin: 0 auto; }
-  .table.compact { height: 420px; }
-  .table-oval {
-    position: absolute; left: 50%; top: 50%; width: 58%; height: 70%;
-    transform: translate(-50%, -50%); border-radius: 50%;
-    border: 1px solid rgba(231,184,79,0.55);
-    background: radial-gradient(ellipse, rgba(231,184,79,0.08), rgba(58,10,18,0.3) 70%);
-    box-shadow: 0 0 34px rgba(231,184,79,0.18), inset 0 0 40px rgba(0,0,0,0.7);
-    overflow: hidden;
+  /* Прямокутний периметр столу для 4..23 гравців */
+  .table {
+    position: relative;
+    width: 100%;
+    min-height: 450px;
+    margin: 4px auto;
+    border: 1px solid rgba(231,184,79,0.42);
+    border-radius: 18px;
+    background: radial-gradient(ellipse at center, rgba(231,184,79,0.07), rgba(14,3,6,0.72));
+    padding: 10px;
   }
-  .table-oval::before {
-    content: ""; position: absolute; left: 50%; top: 50%; width: 120px; height: 120px;
-    transform: translate(-50%, -50%); background: url('logo.jpg') center / contain no-repeat;
-    opacity: 0.14; pointer-events: none;
+  .table-center {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 112px; height: 112px;
+    border-radius: 50%;
+    border: 1px solid rgba(231,184,79,0.35);
+    background: url('logo.jpg') center / cover no-repeat;
+    opacity: 0.16;
+    pointer-events: none;
   }
 
   .seat {
-    position: absolute; width: 58px; height: 68px; margin: -34px 0 0 -29px;
+    position: absolute;
+    width: 56px; height: 68px;
+    margin: -34px 0 0 -28px;
     text-align: center; cursor: pointer; user-select: none;
+    z-index: 2;
   }
-  .table.compact .seat { width: 48px; height: 58px; margin: -29px 0 0 -24px; }
+  .table.dense .seat { width: 48px; height: 58px; margin: -29px 0 0 -24px; }
   .seat .dot {
-    width: 44px; height: 44px; margin: 0 auto; border-radius: 50%;
-    border: 1px solid rgba(231,184,79,0.65); background: radial-gradient(circle, #3a0f17, #1a0508);
+    width: 42px; height: 42px; margin: 0 auto; border-radius: 50%;
+    border: 1px solid rgba(231,184,79,0.7); background: radial-gradient(circle, #3a0f17, #1a0508);
     color: var(--gold); display: flex; align-items: center; justify-content: center;
-    overflow: hidden; box-shadow: 0 0 10px rgba(231,184,79,0.28); transition: all 0.2s;
+    overflow: hidden; box-shadow: 0 0 10px rgba(231,184,79,0.25); transition: all 0.2s;
   }
-  .table.compact .seat .dot { width: 36px; height: 36px; }
-  .seat .dot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(1.14); }
-  .seat .dot-fallback { font-size: 13px; font-weight: 700; color: var(--gold-hi); }
+  .table.dense .seat .dot { width: 35px; height: 35px; }
+  .seat .dot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(1.12); }
 
-  .seat .info-i {
+  .seat .edit-pencil {
     position: absolute; right: 0; top: -2px; z-index: 4;
-    width: 16px; height: 16px; border-radius: 50%;
+    width: 17px; height: 17px; border-radius: 50%;
     border: 1px solid var(--gold); background: #1a0508; color: var(--gold-hi);
-    font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    display: flex; align-items: center; justify-content: center;
   }
+  .seat .edit-pencil svg { width: 9px; height: 9px; stroke: currentColor; fill: none; stroke-width: 2; }
+
   .seat .votes-badge {
-    position: absolute; left: 0; top: -2px; z-index: 4;
-    min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px;
-    border: 1px solid var(--gold-hi); background: #c8901e; color: var(--wine-deep);
-    font-size: 9px; font-weight: 700; display: none; align-items: center; justify-content: center;
+    position: absolute; left: -2px; top: -2px; z-index: 4;
+    min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px;
+    border: 1px solid var(--gold-hi); background: #e7b84f; color: var(--wine-deep);
+    font-size: 10px; font-weight: 700; display: none; align-items: center; justify-content: center;
   }
   .seat.has-votes .votes-badge { display: flex; }
 
-  /* Іконки статусів (маска адвоката, щит королеви/фенікса, зв'язок ката) */
   .seat .status-icons {
     position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
     display: flex; gap: 2px; z-index: 5; pointer-events: none;
   }
-  .table.compact .seat .status-icons { bottom: 15px; }
+  .table.dense .seat .status-icons { bottom: 15px; }
   .st-ico {
     width: 14px; height: 14px; border-radius: 50%;
-    font-size: 9px; line-height: 14px; text-align: center;
-    background: rgba(15,4,8,0.92); border: 1px solid var(--gold); color: var(--gold-hi);
+    background: rgba(15,4,8,0.94); border: 1px solid var(--gold); color: var(--gold-hi);
+    display: inline-flex; align-items: center; justify-content: center;
   }
-  .st-ico.mask { border-color: #c084fc; color: #e9d5ff; }
-  .st-ico.queen { border-color: #60a5fa; color: #dbeafe; }
-  .st-ico.phoenix { border-color: #f59e0b; color: #fef3c7; }
-  .st-ico.kat { border-color: #f87171; color: #fecaca; }
+  .st-ico svg { width: 9px; height: 9px; stroke: currentColor; fill: none; stroke-width: 1.8; }
 
   .seat .name { margin-top: 2px; font-size: 10px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .table.compact .seat .name { font-size: 9px; }
+  .table.dense .seat .name { font-size: 9px; }
   .seat .name.empty { color: var(--muted); }
-  .seat .role { font-size: 9px; color: var(--gold); min-height: 11px; opacity: 0; transition: opacity 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .table.show-roles .seat .role { opacity: 1; }
+  .seat .role { font-size: 9px; color: var(--gold); min-height: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .table.hide-roles .seat .role { visibility: hidden; }
+
   .seat.selected .dot {
     border-color: var(--gold-hi); background: radial-gradient(circle, #6a1f28, #2a0a10);
-    box-shadow: 0 0 16px rgba(255,220,120,0.85), 0 0 34px rgba(231,184,79,0.5);
+    box-shadow: 0 0 16px rgba(255,220,120,0.85);
   }
   .seat.voter .dot {
-    border-color: var(--gold-hi); background: radial-gradient(circle, #7a2a1a, #2a0a10);
-    box-shadow: 0 0 18px rgba(255,220,120,0.95), 0 0 40px rgba(231,184,79,0.65);
-    animation: pulse 1.4s ease-in-out infinite;
+    border-color: var(--gold-hi);
+    box-shadow: 0 0 18px rgba(255,220,120,0.95);
+    animation: pulse 1.3s ease-in-out infinite;
   }
-  .seat.target-pick .dot {
-    border-style: dashed; border-color: var(--gold-hi);
-    box-shadow: 0 0 14px rgba(255,220,120,0.6);
-  }
+  .seat.target-pick .dot { border-style: dashed; border-color: var(--gold-hi); }
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
   .seat.out { opacity: 0.35; }
   .seat.out .name { text-decoration: line-through; }
 
   .arr {
-    position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+    position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px;
     border-radius: 50%; border: 1px solid var(--gold); background: radial-gradient(circle, #4a1219, #1a0508);
     display: flex; align-items: center; justify-content: center; cursor: pointer;
     box-shadow: 0 0 12px rgba(255,220,120,0.6); padding: 0; z-index: 6;
@@ -235,7 +247,8 @@
     padding: 10px 15px; border-radius: 10px; border: 1px solid var(--gold-hi);
     background: linear-gradient(180deg, #f7d77a, #c8901e); color: var(--wine-deep);
     font-weight: 700; font-size: 12px; letter-spacing: 0.8px; cursor: pointer;
-    box-shadow: 0 0 16px rgba(245,196,81,0.55);
+    box-shadow: 0 0 16px rgba(245,196,81,0.45);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
   .primary-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
   .events { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
@@ -243,6 +256,7 @@
     padding: 8px 10px; border-radius: 10px; border: 1px solid var(--gold);
     background: linear-gradient(180deg, rgba(58,10,18,0.95), rgba(26,5,8,0.95));
     color: var(--text); font-size: 11px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
   }
 
   .hud-strip {
@@ -251,15 +265,16 @@
   }
   .hud-pill {
     padding: 3px 8px; border-radius: 999px;
-    border: 1px solid rgba(231,184,79,0.5); background: rgba(26,5,8,0.75);
+    border: 1px solid rgba(231,184,79,0.5); background: rgba(26,5,8,0.8);
+    display: inline-flex; align-items: center; gap: 4px;
   }
 
   .modal {
-    position: fixed; inset: 0; background: rgba(5,1,2,0.8);
+    position: fixed; inset: 0; background: rgba(5,1,2,0.82);
     display: flex; align-items: center; justify-content: center; z-index: 20; padding: 14px;
   }
   .modal-box {
-    position: relative; width: 100%; max-width: 370px; max-height: 88vh; overflow-y: auto;
+    position: relative; width: 100%; max-width: 380px; max-height: 88vh; overflow-y: auto;
     border: 1.5px solid var(--gold); border-radius: 14px; padding: 15px;
     background: linear-gradient(180deg, #2a0810, #0e0205);
     box-shadow: 0 0 30px rgba(231,184,79,0.35);
@@ -272,7 +287,7 @@
     color: var(--gold-hi); font-size: 18px; line-height: 1;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
-  .modal-box input {
+  .modal-box input, .modal-box select {
     width: 100%; min-width: 0; padding: 9px 11px; border-radius: 8px;
     border: 1px solid rgba(231,184,79,0.6); background: #1a0508;
     color: var(--text); font-family: Georgia, serif; font-size: 14px; margin-bottom: 10px;
@@ -288,27 +303,28 @@
   .modal-actions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; margin-top: 8px; }
 
   .setup-row { display: flex; gap: 10px; margin: 6px 0; min-width: 0; }
-  .field-lbl { flex: 1; min-width: 0; overflow: hidden; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
-  .field-lbl input {
+  .field-lbl { flex: 1; min-width: 0; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+  .field-lbl input, .field-lbl select {
     width: 100%; min-width: 0; padding: 9px 10px; border-radius: 8px;
     border: 1px solid rgba(231,184,79,0.6); background: #1a0508; color: var(--text);
   }
   input[type="date"] {
-    -webkit-appearance: none; appearance: none; min-height: 42px; width: 100%;
+    -webkit-appearance: none; appearance: none; min-height: 44px; width: 100%;
     padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(231,184,79,0.6);
     background: #1a0508; color: var(--text); font-family: Georgia, serif; font-size: 14px;
   }
 
   .status { font-size: 12px; color: var(--gold); text-align: center; margin-top: 7px; min-height: 16px; }
+  .cloud-badge { font-size: 11px; color: var(--gold-hi); display: inline-flex; align-items: center; gap: 4px; }
   #log {
-    margin-top: 9px; background: rgba(26,5,8,0.75); border: 0.5px solid rgba(231,184,79,0.35);
+    margin-top: 9px; background: rgba(26,5,8,0.78); border: 0.5px solid rgba(231,184,79,0.35);
     border-radius: 10px; padding: 9px 11px; font-family: Georgia, serif; font-size: 12px;
-    line-height: 1.65; color: #d9c48a; max-height: 130px; overflow-y: auto;
+    line-height: 1.65; color: #d9c48a; max-height: 135px; overflow-y: auto;
   }
   .list-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 2px; border-bottom: 0.5px solid rgba(231,184,79,0.25); font-size: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-bottom: 8px; }
   .chip { padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(231,184,79,0.45); background: #1a0508; font-size: 11px; cursor: pointer; }
-  .chip.active { border-color: var(--gold-hi); color: var(--gold-hi); background: rgba(231,184,79,0.2); }
+  .chip.active { border-color: var(--gold-hi); color: var(--gold-hi); background: rgba(231,184,79,0.22); }
   .roulette-box { text-align: center; padding: 14px 8px; }
   .roulette-pick {
     font-size: 22px; font-weight: 700; color: var(--gold-hi);
@@ -329,7 +345,7 @@
 
     <!-- ВХІД -->
     <div id="login">
-      <div class="top"><div class="day">ВХІД</div></div>
+      <div class="top"><div class="day">ВХІД</div><div class="cloud-badge" id="tgBadge"></div></div>
       <div class="setup-row"><label class="field-lbl">нік ведучої<input id="nickLogin" placeholder="Нік"></label></div>
       <div class="setup-row"><label class="field-lbl">код доступу<input id="codeLogin" type="password" inputmode="numeric" placeholder="Код"></label></div>
       <div class="actions">
@@ -343,40 +359,57 @@
     <div id="menu" class="hidden">
       <div class="top">
         <div class="day" id="hostTitle">ВЕДУЧА</div>
-        <button class="round-btn" title="Вийти" onclick="logout()">
-          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        </button>
+        <div class="top-right">
+          <span class="cloud-badge" id="cloudMenu">OK</span>
+          <button class="round-btn" title="Вийти" onclick="logout()">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
       </div>
       <div class="menu-stack">
-        <button class="primary-btn" onclick="openSetup()">Почати гру</button>
+        <button class="primary-btn" onclick="openSetupDate()">Почати гру</button>
         <button class="ghost-btn" id="resumeBtn" onclick="resumeGame()" disabled>Продовжити гру</button>
-        <button class="ghost-btn" onclick="openRatings('winter')">Статистика</button>
+        <button class="ghost-btn" onclick="openRatings('month')">Статистика</button>
         <button class="ghost-btn" onclick="openEveningReport()">Підсумок вечора</button>
       </div>
       <div class="status" id="menuStatus"></div>
     </div>
 
-    <!-- ПІДГОТОВКА -->
-    <div id="setup" class="hidden">
+    <!-- ЕКРАН 1: ДАТА -->
+    <div id="setupDate" class="hidden">
       <div class="top">
         <button class="round-btn" aria-label="меню" onclick="showMenu()">
           <svg viewBox="0 0 24 16"><path d="M22 8H3M8 2L2 8l6 6"/></svg>
         </button>
-        <div class="day">НОВА ГРА</div>
-        <div class="top-right">
-          <button class="round-btn" title="Статистика" onclick="openRatings('winter')">
-            <svg viewBox="0 0 24 24"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M12 15v5M8 20h8"/></svg>
+        <div class="day">КРОК 1 · ДАТА</div>
+        <div class="top-right"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-lbl">
+          <span>Дата вечора</span>
+          <button class="icon-btn" title="Редагувати дату" aria-label="Редагувати дату" onclick="$('gameDate').focus()">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           </button>
         </div>
-      </div>
-
-      <div class="step-card">
-        <div class="step-lbl">1. Дата</div>
         <input type="date" id="gameDate">
       </div>
+      <div class="actions">
+        <button class="ghost-btn hidden" id="sameRosterBtn" onclick="useSameRoster()">Той самий склад</button>
+        <button class="primary-btn" onclick="openSetupCount()">Далі</button>
+      </div>
+    </div>
 
+    <!-- ЕКРАН 2: КІЛЬКІСТЬ ГРАВЦІВ -->
+    <div id="setupCount" class="hidden">
+      <div class="top">
+        <button class="round-btn" aria-label="назад" onclick="openSetupDate()">
+          <svg viewBox="0 0 24 16"><path d="M22 8H3M8 2L2 8l6 6"/></svg>
+        </button>
+        <div class="day">КРОК 2 · СКЛАД</div>
+        <div class="top-right"></div>
+      </div>
       <div class="step-card">
-        <div class="step-lbl"><span>2. Гравців (4–23)</span><span id="presetHint">1 стіл</span></div>
+        <div class="step-lbl"><span>Кількість гравців (4–23)</span><span id="presetHint">1 стіл</span></div>
         <div class="stepper">
           <button onclick="changeCount(-1)">−</button>
           <span id="countVal">15</span>
@@ -390,14 +423,34 @@
           <button class="preset" onclick="setCount(23)">23</button>
         </div>
       </div>
+      <div class="actions">
+        <button class="primary-btn" onclick="openSetupTable()">Далі</button>
+      </div>
+    </div>
+
+    <!-- ЕКРАН 3: СТІЛ ПІДГОТОВКИ -->
+    <div id="setupTableScreen" class="hidden">
+      <div class="top">
+        <button class="round-btn" aria-label="назад" onclick="openSetupCount()">
+          <svg viewBox="0 0 24 16"><path d="M22 8H3M8 2L2 8l6 6"/></svg>
+        </button>
+        <div class="day">КРОК 3 · СТІЛ</div>
+        <div class="top-right">
+          <button class="round-btn" title="Статистика" onclick="openRatings('month')">
+            <svg viewBox="0 0 24 24"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M12 15v5M8 20h8"/></svg>
+          </button>
+        </div>
+      </div>
 
       <div class="step-card">
-        <div class="step-lbl">3. Стіл (ніки та ролі)</div>
+        <div class="step-lbl"><span>Ніки та ролі</span><span id="setupReadyCount">0/15</span></div>
         <div class="quick-bar">
-          <input id="quickNick" placeholder="Нік гравця (Enter)" autocomplete="off">
+          <input id="quickNick" list="knownNicksList" placeholder="Нік гравця (Enter)" autocomplete="off">
+          <datalist id="knownNicksList"></datalist>
           <button class="ghost-btn" onclick="autoFillNicks()">Авто</button>
+          <button class="ghost-btn" onclick="shuffleRoles()">Ролі</button>
         </div>
-        <div class="table" id="setupTable"><div class="table-oval"></div></div>
+        <div class="table" id="setupTable"><div class="table-center"></div></div>
       </div>
 
       <div class="status" id="setupStatus"></div>
@@ -409,27 +462,28 @@
     <!-- СТІЛ ГРИ -->
     <div id="game" class="hidden">
       <div class="top">
-        <button class="round-btn" aria-label="меню" onclick="showMenu()">
+        <button class="round-btn" aria-label="меню" onclick="confirmLeaveGame()">
           <svg viewBox="0 0 24 16"><path d="M22 8H3M8 2L2 8l6 6"/></svg>
         </button>
         <div class="day" id="phaseLabel">ДЕНЬ 1</div>
         <div class="top-right">
+          <span class="cloud-badge" id="cloudGame">OK</span>
           <button class="round-btn" id="eye" aria-label="ролі" onclick="toggleEye()">
             <svg viewBox="0 0 24 16"><path d="M1.5 8 Q12 -2 22.5 8 Q12 18 1.5 8 Z"/><circle cx="12" cy="8" r="3.2"/><line id="eye-slash" x1="3" y1="1.5" x2="21" y2="14.5"/></svg>
-          </button>
-          <button class="round-btn" title="Статистика" onclick="openRatings('winter')">
-            <svg viewBox="0 0 24 24"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M12 15v5M8 20h8"/></svg>
           </button>
         </div>
       </div>
 
       <div class="actions">
         <button class="phase-btn" id="phaseBtn" onclick="togglePhase()">Перейти до ночі</button>
-        <button class="phase-btn" onclick="openStatusesModal()">Статуси</button>
+        <button class="phase-btn" onclick="openStatusesModal()">
+          <svg class="ico-inline" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/></svg>
+          Статуси
+        </button>
       </div>
 
       <div class="hud-strip" id="hudStrip"></div>
-      <div class="table" id="gameTable"><div class="table-oval"></div></div>
+      <div class="table" id="gameTable"><div class="table-center"></div></div>
 
       <div class="events">
         <button onclick="addEvent('Вбивство')">Вбивство</button>
@@ -442,8 +496,8 @@
       </div>
 
       <div class="actions hidden" id="finishBox">
-        <button class="primary-btn" onclick="finishGame('citizen')">Мирні</button>
-        <button class="primary-btn" onclick="finishGame('mafia')">Мафія</button>
+        <button class="primary-btn" onclick="confirmFinish('citizen')">Мирні</button>
+        <button class="primary-btn" onclick="confirmFinish('mafia')">Мафія</button>
       </div>
       <div class="status" id="gameStatus"></div>
       <div id="log"></div>
@@ -456,40 +510,54 @@
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbzJwNhSAgGLH9m4OPVIc2W3IGfCHDdHIyHgm_-Dt0Mp6j4pkct1MwBNXfB9LPMRfAp-OA/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzY0mRTB-A7ZDwK3BbeKpTGyT2o-BhZTl89eUIDyOdDnKpFitTu8c-FWIySan9l5KWmcw/exec';
 const MIN_PLAYERS = 4;
 const MAX_PLAYERS = 23;
 
-// Усі 13 ролей за ТЗ клієнтки
 const ROLES = [
-  { id: 'citizen',  name: 'Мирний',       team: 'citizen', ico: '🛡', img: 'img/citizen.png' },
-  { id: 'sheriff',  name: 'Шериф',        team: 'citizen', ico: '⭐', img: 'img/sheriff.png' },
-  { id: 'doctor',   name: 'Лікар',        team: 'citizen', ico: '✚',  img: 'img/doctor.png' },
-  { id: 'kat',      name: 'Кат',          team: 'citizen', ico: '⛓', img: 'img/kat.png' },
-  { id: 'judge',    name: 'Суддя',        team: 'citizen', ico: '⚖', img: 'img/judge.png' },
-  { id: 'heir',     name: 'Спадкоємець',  team: 'citizen', ico: '🗝', img: 'img/heir.png' },
-  { id: 'phoenix',  name: 'Фенікс',       team: 'citizen', ico: '🔥', img: 'img/phoenix.png' },
-  { id: 'queen',    name: 'Королева',     team: 'citizen', ico: '👑', img: 'img/queen.png' },
-  { id: 'seer',     name: 'Провидець',    team: 'citizen', ico: '🔮', img: 'img/seer.png' },
-  { id: 'mafia',    name: 'Мафія',        team: 'mafia',   ico: '🖤', img: 'img/mafia.png' },
-  { id: 'don',      name: 'Дон мафії',    team: 'mafia',   ico: '🎩', img: 'img/don.png' },
-  { id: 'widow',    name: 'Вдова мафії',  team: 'mafia',   ico: '🕷', img: 'img/widow.png' },
-  { id: 'lawyer',   name: 'Адвокат мафії',team: 'mafia',   ico: '🎭', img: 'img/lawyer.png' }
+  { id: 'citizen',  name: 'Мирний',        team: 'citizen', img: 'img/citizen.png' },
+  { id: 'sheriff',  name: 'Шериф',         team: 'citizen', img: 'img/sheriff.png' },
+  { id: 'doctor',   name: 'Лікар',         team: 'citizen', img: 'img/doctor.png' },
+  { id: 'kat',      name: 'Кат',           team: 'citizen', img: 'img/kat.png' },
+  { id: 'judge',    name: 'Суддя',         team: 'citizen', img: 'img/judge.png' },
+  { id: 'heir',     name: 'Спадкоємець',   team: 'citizen', img: 'img/heir.png' },
+  { id: 'phoenix',  name: 'Фенікс',        team: 'citizen', img: 'img/phoenix.png' },
+  { id: 'queen',    name: 'Королева',      team: 'citizen', img: 'img/queen.png' },
+  { id: 'seer',     name: 'Провидець',     team: 'citizen', img: 'img/seer.png' },
+  { id: 'mafia',    name: 'Мафія',         team: 'mafia',   img: 'img/mafia.png' },
+  { id: 'don',      name: 'Дон мафії',     team: 'mafia',   img: 'img/don.png' },
+  { id: 'widow',    name: 'Вдова мафії',   team: 'mafia',   img: 'img/widow.png' },
+  { id: 'lawyer',   name: 'Адвокат мафії', team: 'mafia',   img: 'img/lawyer.png' }
 ];
 
-const SEASONS = {
-  all:    { label: 'Увесь час', months: [1,2,3,4,5,6,7,8,9,10,11,12] },
-  winter: { label: 'Зима',      months: [12,1,2] },
-  spring: { label: 'Весна',     months: [3,4,5] },
-  summer: { label: 'Літо',      months: [6,7,8] },
-  autumn: { label: 'Осінь',     months: [9,10,11] }
+const PERIODS = {
+  month:     { label: 'Місяць' },
+  quarter:   { label: 'Квартал' },
+  halfyear:  { label: 'Півроку' },
+  winter:    { label: 'Зима' },
+  all:       { label: 'Увесь час' }
+};
+
+const SVG_ICONS = {
+  pencil: '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  mask:   '<svg viewBox="0 0 24 24"><path d="M4 6h16v6c0 4-3.5 7-8 7s-8-3-8-7V6z"/><circle cx="9" cy="11" r="1.2"/><circle cx="15" cy="11" r="1.2"/></svg>',
+  crown:  '<svg viewBox="0 0 24 24"><path d="M3 18l2-10 5 5 2-7 2 7 5-5 2 10H3z"/></svg>',
+  flame:  '<svg viewBox="0 0 24 24"><path d="M12 3c2.5 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.2-4.3 2.5-5.5.2 2 1.2 3 2.5 3V3z"/></svg>',
+  chain:  '<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg>'
 };
 
 const $ = id => document.getElementById(id);
 const roleById = id => ROLES.find(r => r.id === id) || ROLES[0];
 const normNick = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-const escA = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+let cloudState = 'ok';
+function setCloudStatus(state) {
+  cloudState = state;
+  const label = state === 'ok' ? '☁️✅' : (state === 'sync' ? '☁️…' : '☁️❌');
+  if ($('cloudMenu')) $('cloudMenu').textContent = label;
+  if ($('cloudGame')) $('cloudGame').textContent = label;
+}
 
 function getHostKey() {
   const h = normNick(localStorage.getItem('mk_host') || 'local');
@@ -503,29 +571,66 @@ function loadStore() {
 let store = loadStore();
 function saveStore() { localStorage.setItem('mk_store_' + getHostKey(), JSON.stringify(store)); }
 
+function eveningKey() {
+  const d = $('gameDate')?.value || new Date().toISOString().slice(0, 10);
+  return 'mk_evening_' + getHostKey() + '_' + d;
+}
 function loadEvening() {
-  try { return JSON.parse(localStorage.getItem('mk_evening_' + getHostKey()) || '[]'); }
+  try { return JSON.parse(localStorage.getItem(eveningKey()) || '[]'); }
   catch (e) { return []; }
 }
 let eveningGames = loadEvening();
-function saveEvening() { localStorage.setItem('mk_evening_' + getHostKey(), JSON.stringify(eveningGames)); }
+function saveEvening() { localStorage.setItem(eveningKey(), JSON.stringify(eveningGames)); }
 
 function activeGameKey() { return 'mk_active_game_' + getHostKey(); }
+function lastRosterKey() { return 'mk_last_roster_' + getHostKey(); }
 
-function apiCall(payload) {
+function mergeRowsByKey(localRows, serverRows, keyFn) {
+  const map = new Map();
+  (localRows || []).forEach(r => map.set(keyFn(r), r));
+  (serverRows || []).forEach(r => {
+    const k = keyFn(r);
+    if (!map.has(k)) map.set(k, r);
+  });
+  return Array.from(map.values());
+}
+
+async function apiCall(payload) {
+  setCloudStatus('sync');
+  const body = Object.assign({ token: localStorage.getItem('mk_token') || '', host: getHostKey() }, payload);
+  const encoded = JSON.stringify(body);
+  // Для великих запитів (saveState/saveGame) пробуємо POST, інакше JSONP
+  if (encoded.length > 1400 && payload.action !== 'enter') {
+    try {
+      const resp = await fetch(API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: encoded
+      });
+      setCloudStatus('ok');
+      return { ok: true, opaque: true };
+    } catch (e) {
+      setCloudStatus('err');
+      return { ok: false, error: 'network' };
+    }
+  }
   return new Promise(resolve => {
     const cb = 'mk_cb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
     const script = document.createElement('script');
-    const timer = setTimeout(() => { cleanup(); resolve({ ok: false, error: 'timeout' }); }, 8000);
+    const timer = setTimeout(() => { cleanup(); setCloudStatus('err'); resolve({ ok: false, error: 'timeout' }); }, 8000);
     function cleanup() {
       clearTimeout(timer);
       delete window[cb];
       if (script.parentNode) script.parentNode.removeChild(script);
     }
-    window[cb] = res => { cleanup(); resolve(res || { ok: false, error: 'empty' }); };
-    const body = Object.assign({ token: localStorage.getItem('mk_token') || '', host: getHostKey() }, payload);
-    script.src = `${API_URL}?callback=${encodeURIComponent(cb)}&data=${encodeURIComponent(JSON.stringify(body))}`;
-    script.onerror = () => { cleanup(); resolve({ ok: false, error: 'network' }); };
+    window[cb] = res => {
+      cleanup();
+      setCloudStatus(res && res.ok ? 'ok' : 'err');
+      resolve(res || { ok: false, error: 'empty' });
+    };
+    script.src = `${API_URL}?callback=${encodeURIComponent(cb)}&data=${encodeURIComponent(encoded)}`;
+    script.onerror = () => { cleanup(); setCloudStatus('err'); resolve({ ok: false, error: 'network' }); };
     document.body.appendChild(script);
   });
 }
@@ -535,24 +640,38 @@ let players = Array.from({ length: N }, (_, i) => ({ seat: i + 1, nick: '', role
 let activeSeat = 0;
 let GAME_ID = 'g_' + Date.now();
 const history = [], out = new Set();
-let selected = null, rolesOpen = false;
+const undoStack = [];
+let selected = null, hideRolesText = false;
 let stage = 'idle', voteStart = null, voteOrder = [], voteIdx = 0;
 let votesByTarget = {};
 let phase = 'день', day = 1;
 
-// Статуси гри за ТЗ клієнтки
 let statuses = {
-  lawyerHiddenIdx: null, // маска адвоката
+  lawyerHiddenIdx: null,
+  queenImmunityStartDay: null,
   queenImmunityUntilDay: 0,
   queenImmunityIdx: null,
-  queenBonusVotes: 0, // +3 після смерті королеви
+  queenBonusVotes: 0,
   phoenixImmunityIdx: null,
-  katTargetIdx: null // останній вибір ката
+  katTargetIdx: null
 };
 
-function hideAllScreens() {
-  ['login', 'menu', 'setup', 'game'].forEach(id => $(id).classList.add('hidden'));
+function pushUndoSnapshot() {
+  undoStack.push({
+    out: [...out],
+    statuses: JSON.parse(JSON.stringify(statuses)),
+    votesByTarget: Object.assign({}, votesByTarget),
+    phase,
+    day,
+    logHtml: $('log').innerHTML
+  });
+  if (undoStack.length > 40) undoStack.shift();
 }
+
+function hideAllScreens() {
+  ['login', 'menu', 'setupDate', 'setupCount', 'setupTableScreen', 'game'].forEach(id => $(id).classList.add('hidden'));
+}
+
 function saveSnapshot() {
   const snap = {
     gameId: GAME_ID,
@@ -572,13 +691,19 @@ function updateResumeButton() {
   $('resumeBtn').disabled = !localStorage.getItem(activeGameKey());
 }
 function showMenu() {
-  if (stage !== 'idle') return;
   hideAllScreens();
+  stage = 'idle';
+  clearVoterUI();
   $('hostTitle').textContent = localStorage.getItem('mk_host') || 'ВЕДУЧА';
   store = loadStore();
   eveningGames = loadEvening();
   updateResumeButton();
+  setCloudStatus(cloudState);
   $('menu').classList.remove('hidden');
+}
+function confirmLeaveGame() {
+  if (!confirm('Повернутися в меню? Поточна гра збережеться для продовження.')) return;
+  showMenu();
 }
 function logout() {
   localStorage.removeItem('mk_token');
@@ -593,7 +718,7 @@ async function doEnter() {
   const res = await apiCall({ action: 'enter', nick: n, code });
   if (res && res.ok && res.token) {
     localStorage.setItem('mk_token', res.token);
-    localStorage.setItem('mk_host', res.host || n);
+    localStorage.setItem('mk_host', normNick(res.host || n));
     store = loadStore();
     eveningGames = loadEvening();
     $('loginStatus').textContent = '';
@@ -603,20 +728,53 @@ async function doEnter() {
   }
 }
 function enterOffline() {
-  const n = $('nickLogin').value.trim() || localStorage.getItem('mk_host') || 'Ведуча';
+  const n = normNick($('nickLogin').value || localStorage.getItem('mk_host') || 'ведуча');
   $('nickLogin').value = n;
   localStorage.setItem('mk_host', n);
   store = loadStore();
   eveningGames = loadEvening();
   showMenu();
 }
-function openSetup() {
+
+function openSetupDate() {
   hideAllScreens();
-  $('setup').classList.remove('hidden');
+  $('setupDate').classList.remove('hidden');
   if (!$('gameDate').value) $('gameDate').value = new Date().toISOString().slice(0, 10);
+  const hasRoster = !!localStorage.getItem(lastRosterKey());
+  $('sameRosterBtn').classList.toggle('hidden', !hasRoster);
+}
+function useSameRoster() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(lastRosterKey()) || '[]');
+    if (Array.isArray(saved) && saved.length >= MIN_PLAYERS) {
+      players = saved.slice(0, MAX_PLAYERS).map((p, i) => ({ seat: i + 1, nick: normNick(p.nick), role: p.role || 'citizen' }));
+      N = players.length;
+      openSetupTable();
+    }
+  } catch (e) {}
+}
+function openSetupCount() {
+  hideAllScreens();
+  $('setupCount').classList.remove('hidden');
+  $('countVal').textContent = N;
+  $('presetHint').textContent = N > 15 ? 'Щільний стіл' : '1 стіл';
+  document.querySelectorAll('.preset').forEach(b => b.classList.toggle('active', Number(b.textContent) === N));
+}
+function openSetupTable() {
+  hideAllScreens();
+  $('setupTableScreen').classList.remove('hidden');
+  populateKnownNicks();
   buildSetup();
   setTimeout(() => $('quickNick').focus(), 40);
 }
+function populateKnownNicks() {
+  const set = new Set();
+  store.points.forEach(x => { if (normNick(x.nick)) set.add(normNick(x.nick)); });
+  store.balance.forEach(x => { if (normNick(x.nick)) set.add(normNick(x.nick)); });
+  store.history.forEach(x => { if (normNick(x.nick)) set.add(normNick(x.nick)); });
+  $('knownNicksList').innerHTML = [...set].sort().map(k => `<option value="${esc(k)}">`).join('');
+}
+
 function resumeGame() {
   const raw = localStorage.getItem(activeGameKey());
   if (!raw) return;
@@ -629,10 +787,11 @@ function resumeGame() {
     out.clear();
     (snap.out || []).forEach(idx => out.add(idx));
     statuses = Object.assign({
-      lawyerHiddenIdx: null, queenImmunityUntilDay: 0, queenImmunityIdx: null,
-      queenBonusVotes: 0, phoenixImmunityIdx: null, katTargetIdx: null
+      lawyerHiddenIdx: null, queenImmunityStartDay: null, queenImmunityUntilDay: 0,
+      queenImmunityIdx: null, queenBonusVotes: 0, phoenixImmunityIdx: null, katTargetIdx: null
     }, snap.statuses || {});
     history.length = 0;
+    undoStack.length = 0;
     $('log').innerHTML = '';
     (snap.history || []).forEach(h => {
       history.push(h);
@@ -655,38 +814,59 @@ function resumeGame() {
   }
 }
 
-function tableGeometry(container, count) {
-  const isCompact = count >= 18;
-  container.classList.toggle('compact', isCompact);
-  const w = container.clientWidth || 380;
-  const h = isCompact ? 420 : 370;
-  const cx = w / 2;
-  const cy = h / 2;
-  const padX = isCompact ? 30 : 36;
-  const padY = isCompact ? 36 : 42;
-  const rx = Math.max(90, cx - padX);
-  const ry = Math.max(115, cy - padY);
-  return { cx, cy, rx, ry, isCompact };
+/* Прямокутний периметр для 4..23 гравців */
+function perimeterPoints(w, h, count, isDense) {
+  const padX = isDense ? 32 : 38;
+  const padY = isDense ? 38 : 44;
+  const left = padX, right = Math.max(left + 40, w - padX);
+  const top = padY, bottom = Math.max(top + 40, h - padY);
+  const topCount = Math.ceil(count * 0.30);
+  const bottomCount = Math.ceil(count * 0.30);
+  const rem = Math.max(0, count - topCount - bottomCount);
+  const leftCount = Math.ceil(rem / 2);
+  const rightCount = rem - leftCount;
+  const pts = [];
+
+  for (let i = 0; i < topCount; i++) {
+    const t = topCount === 1 ? 0.5 : i / (topCount - 1);
+    pts.push({ x: left + (right - left) * t, y: top });
+  }
+  for (let i = 0; i < rightCount; i++) {
+    const t = (i + 1) / (rightCount + 1);
+    pts.push({ x: right, y: top + (bottom - top) * t });
+  }
+  for (let i = 0; i < bottomCount; i++) {
+    const t = bottomCount === 1 ? 0.5 : 1 - i / (bottomCount - 1);
+    pts.push({ x: left + (right - left) * t, y: bottom });
+  }
+  for (let i = 0; i < leftCount; i++) {
+    const t = 1 - (i + 1) / (leftCount + 1);
+    pts.push({ x: left, y: top + (bottom - top) * t });
+  }
+  return pts;
 }
 
 function buildTable(container, onClick) {
   container.querySelectorAll('.seat, .arr').forEach(el => el.remove());
-  const { cx, cy, rx, ry, isCompact } = tableGeometry(container, N);
+  const isDense = N >= 16;
+  container.classList.toggle('dense', isDense);
+  const w = container.clientWidth || 400;
+  const h = isDense ? 540 : 470;
+  container.style.height = h + 'px';
+  const pts = perimeterPoints(w, h, N, isDense);
   const seats = [], dots = [];
   for (let i = 0; i < N; i++) {
-    const angle = (-Math.PI / 2) + (2 * Math.PI * i) / N;
-    const x = cx + rx * Math.cos(angle);
-    const y = cy + ry * Math.sin(angle);
+    const pt = pts[i] || { x: w / 2, y: h / 2 };
     const seat = document.createElement('div');
     seat.className = 'seat';
-    seat.style.left = x + 'px';
-    seat.style.top = y + 'px';
-    seat.innerHTML = `<span class="votes-badge">0</span><span class="info-i" title="Профіль">i</span><div class="status-icons"></div><div class="dot"></div><div class="name"></div><div class="role"></div>`;
-    seat.querySelector('.info-i').onclick = ev => { ev.stopPropagation(); openProfile(players[i].nick); };
+    seat.style.left = pt.x + 'px';
+    seat.style.top = pt.y + 'px';
+    seat.innerHTML = `<span class="votes-badge">0</span><span class="edit-pencil" title="Редагувати">${SVG_ICONS.pencil}</span><div class="status-icons"></div><div class="dot"></div><div class="name"></div><div class="role"></div>`;
+    seat.querySelector('.edit-pencil').onclick = ev => { ev.stopPropagation(); openModal(i); };
     seat.onclick = () => onClick(i);
     container.appendChild(seat);
     seats.push(seat);
-    dots.push({ x, y: y - (isCompact ? 29 : 34) + (isCompact ? 18 : 22) });
+    dots.push({ x: pt.x, y: pt.y - (isDense ? 10 : 12) });
   }
   return { seats, dots };
 }
@@ -695,17 +875,25 @@ let setupSeats = [];
 function setCount(val) {
   N = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, val));
   if (activeSeat >= N) activeSeat = 0;
-  buildSetup();
-}
-function changeCount(d) { setCount(N + d); }
-function autoFillNicks() {
-  players.forEach((p, i) => { if (!p.nick.trim()) p.nick = `Гравець ${i + 1}`; });
-  renderSetup();
-}
-function buildSetup() {
   $('countVal').textContent = N;
   $('presetHint').textContent = N > 15 ? 'Щільний стіл' : '1 стіл';
   document.querySelectorAll('.preset').forEach(b => b.classList.toggle('active', Number(b.textContent) === N));
+}
+function changeCount(d) { setCount(N + d); }
+function autoFillNicks() {
+  players.forEach((p, i) => { if (!normNick(p.nick)) p.nick = `гравець ${i + 1}`; });
+  renderSetup();
+}
+function shuffleRoles() {
+  const pool = players.map(p => p.role || 'citizen');
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  players.forEach((p, i) => { p.role = pool[i]; });
+  renderSetup();
+}
+function buildSetup() {
   while (players.length < N) players.push({ seat: players.length + 1, nick: '', role: 'citizen' });
   players.length = N;
   setupSeats = buildTable($('setupTable'), i => { activeSeat = i; openModal(i); }).seats;
@@ -715,20 +903,21 @@ function renderSetup() {
   players.forEach((p, i) => {
     const s = setupSeats[i], r = roleById(p.role);
     s.classList.toggle('selected', i === activeSeat);
-    s.querySelector('.dot').innerHTML = `<img src="${r.img}" onerror="this.outerHTML='<span class=dot-fallback>${r.ico}</span>'">`;
+    s.querySelector('.dot').innerHTML = `<img src="${r.img}" alt="">`;
     const ne = s.querySelector('.name');
     ne.textContent = p.nick || '—';
     ne.classList.toggle('empty', !p.nick);
     s.querySelector('.role').textContent = r.name;
   });
-  const ready = players.every(p => p.nick.trim());
-  $('startBtn').disabled = !ready;
-  $('setupStatus').textContent = ready ? 'Готово' : `${players.filter(p => p.nick.trim()).length}/${N}`;
+  const filled = players.filter(p => normNick(p.nick)).length;
+  $('setupReadyCount').textContent = `${filled}/${N}`;
+  $('startBtn').disabled = filled !== N;
+  $('setupStatus').textContent = filled === N ? 'Готово до старту' : 'Заповніть усі ніки';
 }
 $('quickNick').addEventListener('keydown', e => {
   if (e.key === 'Enter') {
     e.preventDefault();
-    const v = $('quickNick').value.trim();
+    const v = normNick($('quickNick').value);
     if (!v) return;
     players[activeSeat].nick = v;
     activeSeat = (activeSeat + 1) % N;
@@ -740,53 +929,61 @@ $('quickNick').addEventListener('keydown', e => {
 
 let modalSeat = null, modalRole = 'citizen';
 function openModal(i) {
-  modalSeat = i; modalRole = players[i].role || 'citizen';
-  renderRoleModal();
-  $('modal').classList.remove('hidden');
-  setTimeout(() => { const inp = $('nickInput'); if (inp) { inp.focus(); inp.select(); } }, 30);
-}
-function renderRoleModal() {
-  const p = players[modalSeat];
+  modalSeat = i;
+  modalRole = players[i].role || 'citizen';
   $('modalBox').innerHTML = `
     <div class="modal-head">
       <div class="modal-title">Гравець</div>
       <button class="modal-x" onclick="closeModal()" aria-label="закрити">×</button>
     </div>
-    <input id="nickInput" value="${escA(p.nick)}" placeholder="Нік">
-    <div class="role-grid">
-      ${ROLES.map(r => `<button class="role-item ${modalRole === r.id ? 'chosen' : ''}" onclick="modalRole='${r.id}';renderRoleModal()">
-        <img src="${r.img}" onerror="this.outerHTML='<span class=dot-fallback>${r.ico}</span>'"><span>${r.name}</span>
+    <input id="nickInput" list="knownNicksList" placeholder="Нік">
+    <div class="role-grid" id="roleGrid">
+      ${ROLES.map(r => `<button type="button" class="role-item ${modalRole === r.id ? 'chosen' : ''}" data-role="${r.id}">
+        <img src="${r.img}" alt=""><span>${r.name}</span>
       </button>`).join('')}
     </div>
     <div class="modal-actions">
-      <button class="ghost-btn" onclick="inheritRole('sheriff')">→ Шериф</button>
-      <button class="ghost-btn" onclick="inheritRole('don')">→ Дон</button>
-      <button class="primary-btn" onclick="saveSeat()">Зберегти</button>
+      <button type="button" class="primary-btn" onclick="saveSeat()">Зберегти</button>
     </div>
   `;
-  $('nickInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveSeat(); } });
-}
-function inheritRole(newRoleId) {
-  modalRole = newRoleId;
-  saveSeat();
-  recordEvent('Передача ролі', modalSeat, ` → ${roleById(newRoleId).name}`);
+  const inp = $('nickInput');
+  inp.value = players[i].nick || '';
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveSeat(); } });
+  $('roleGrid').addEventListener('click', ev => {
+    const btn = ev.target.closest('.role-item');
+    if (!btn) return;
+    modalRole = btn.dataset.role;
+    $('roleGrid').querySelectorAll('.role-item').forEach(el => el.classList.toggle('chosen', el.dataset.role === modalRole));
+  });
+  $('modal').classList.remove('hidden');
+  setTimeout(() => { inp.focus(); inp.select(); }, 30);
 }
 function closeModal() { $('modal').classList.add('hidden'); }
 function saveSeat() {
-  const n = $('nickInput').value.trim();
+  const n = normNick($('nickInput').value);
   if (!n) return;
-  players[modalSeat].nick = n; players[modalSeat].role = modalRole;
-  const idx = modalSeat; closeModal();
-  if (!$('setup').classList.contains('hidden')) { activeSeat = (idx + 1) % N; renderSetup(); $('quickNick').focus(); }
-  else { renderGame(); saveSnapshot(); }
+  players[modalSeat].nick = n;
+  players[modalSeat].role = modalRole;
+  const idx = modalSeat;
+  closeModal();
+  if (!$('setupTableScreen').classList.contains('hidden')) {
+    activeSeat = (idx + 1) % N;
+    renderSetup();
+    $('quickNick').focus();
+  } else {
+    renderGame();
+    saveSnapshot();
+  }
 }
 
 let gameSeats = [], gameDots = [];
 function startGame() {
-  if (!players.every(p => p.nick.trim())) return;
+  if (!players.every(p => normNick(p.nick))) return;
+  players.forEach(p => { p.nick = normNick(p.nick); });
+  localStorage.setItem(lastRosterKey(), JSON.stringify(players));
   GAME_ID = 'g_' + Date.now();
-  out.clear(); history.length = 0; selected = null; stage = 'idle'; votesByTarget = {}; phase = 'день'; day = 1;
-  statuses = { lawyerHiddenIdx: null, queenImmunityUntilDay: 0, queenImmunityIdx: null, queenBonusVotes: 0, phoenixImmunityIdx: null, katTargetIdx: null };
+  out.clear(); history.length = 0; undoStack.length = 0; selected = null; stage = 'idle'; votesByTarget = {}; phase = 'день'; day = 1;
+  statuses = { lawyerHiddenIdx: null, queenImmunityStartDay: null, queenImmunityUntilDay: 0, queenImmunityIdx: null, queenBonusVotes: 0, phoenixImmunityIdx: null, katTargetIdx: null };
   $('log').innerHTML = '';
   const built = buildTable($('gameTable'), onSeatClick);
   gameSeats = built.seats; gameDots = built.dots;
@@ -798,29 +995,29 @@ function startGame() {
 
 function renderHud() {
   const pills = [];
-  if (statuses.queenBonusVotes > 0) pills.push(`<span class="hud-pill">👑 +${statuses.queenBonusVotes}</span>`);
+  if (statuses.queenBonusVotes > 0) pills.push(`<span class="hud-pill">${SVG_ICONS.crown} +${statuses.queenBonusVotes}</span>`);
   if (statuses.queenImmunityIdx !== null && day <= statuses.queenImmunityUntilDay) {
-    pills.push(`<span class="hud-pill">🛡 ${esc(players[statuses.queenImmunityIdx]?.nick || '')}</span>`);
+    pills.push(`<span class="hud-pill">${SVG_ICONS.crown} ${esc(players[statuses.queenImmunityIdx]?.nick || '')}</span>`);
   }
-  if (statuses.katTargetIdx !== null) pills.push(`<span class="hud-pill">⛓ ${esc(players[statuses.katTargetIdx]?.nick || '')}</span>`);
+  if (statuses.katTargetIdx !== null) pills.push(`<span class="hud-pill">${SVG_ICONS.chain} ${esc(players[statuses.katTargetIdx]?.nick || '')}</span>`);
   $('hudStrip').innerHTML = pills.join('');
 }
 
 function renderGame() {
-  $('gameTable').classList.toggle('show-roles', rolesOpen);
+  $('gameTable').classList.toggle('hide-roles', hideRolesText);
   const curVoter = stage === 'pick' ? voteOrder[voteIdx] : null;
   players.forEach((p, i) => {
     const s = gameSeats[i], r = roleById(p.role);
-    const vCount = votesByTarget[i] || 0;
-    s.querySelector('.dot').innerHTML = `<img src="${r.img}" onerror="this.outerHTML='<span class=dot-fallback>${r.ico}</span>'">`;
+    const vCount = (votesByTarget[i] || 0) + (i === selected && stage === 'pick' ? 0 : 0);
+    s.querySelector('.dot').innerHTML = `<img src="${r.img}" alt="">`;
     s.querySelector('.name').textContent = p.nick || '—';
     s.querySelector('.role').textContent = r.name;
 
     const icons = [];
-    if (statuses.lawyerHiddenIdx === i) icons.push('<span class="st-ico mask" title="Адвокат">🎭</span>');
-    if (statuses.queenImmunityIdx === i && day <= statuses.queenImmunityUntilDay) icons.push('<span class="st-ico queen" title="Королева">👑</span>');
-    if (statuses.phoenixImmunityIdx === i) icons.push('<span class="st-ico phoenix" title="Фенікс">🔥</span>');
-    if (statuses.katTargetIdx === i) icons.push('<span class="st-ico kat" title="Кат">⛓</span>');
+    if (statuses.lawyerHiddenIdx === i) icons.push(`<span class="st-ico">${SVG_ICONS.mask}</span>`);
+    if (statuses.queenImmunityIdx === i && day <= statuses.queenImmunityUntilDay) icons.push(`<span class="st-ico">${SVG_ICONS.crown}</span>`);
+    if (statuses.phoenixImmunityIdx === i) icons.push(`<span class="st-ico">${SVG_ICONS.flame}</span>`);
+    if (statuses.katTargetIdx === i) icons.push(`<span class="st-ico">${SVG_ICONS.chain}</span>`);
     s.querySelector('.status-icons').innerHTML = icons.join('');
 
     const vb = s.querySelector('.votes-badge');
@@ -836,17 +1033,17 @@ function renderGame() {
 }
 
 function openStatusesModal() {
-  const opts = players.map((p, i) => `<option value="${i}">${i + 1}. ${esc(p.nick || '—')}</option>`).join('');
+  const opts = players.map((p, i) => `<option value="${i}">${esc(p.nick || '—')}</option>`).join('');
   $('modalBox').innerHTML = `
     <div class="modal-head">
-      <div class="modal-title">Статуси ночі</div>
+      <div class="modal-title">Статуси</div>
       <button class="modal-x" onclick="closeModal()">×</button>
     </div>
-    <div class="field-lbl">🎭 Адвокат (маска)<select id="stLawyer"><option value="">—</option>${opts}</select></div>
-    <div class="field-lbl">👑 Королева (імунітет 2 д/2 н)<select id="stQueen"><option value="">—</option>${opts}</select></div>
-    <div class="field-lbl">🔥 Фенікс (імунітет дня)<select id="stPhoenix"><option value="">—</option>${opts}</select></div>
-    <div class="field-lbl">⛓ Кат (остання ціль)<select id="stKat"><option value="">—</option>${opts}</select></div>
-    <div class="field-lbl">👑 Голоси Королеви після смерті<input id="stQueenVotes" type="number" min="0" value="${statuses.queenBonusVotes}"></div>
+    <div class="field-lbl">Адвокат (маска)<select id="stLawyer"><option value="">—</option>${opts}</select></div>
+    <div class="field-lbl">Королева (імунітет)<select id="stQueen"><option value="">—</option>${opts}</select></div>
+    <div class="field-lbl">Фенікс (імунітет дня)<select id="stPhoenix"><option value="">—</option>${opts}</select></div>
+    <div class="field-lbl">Кат (ціль)<select id="stKat"><option value="">—</option>${opts}</select></div>
+    <div class="field-lbl">Бонус голосів Королеви<input id="stQueenVotes" type="number" min="0" value="${statuses.queenBonusVotes}"></div>
     <div class="modal-actions">
       <button class="primary-btn" onclick="saveStatuses()">Зберегти</button>
     </div>
@@ -858,11 +1055,19 @@ function openStatusesModal() {
   $('modal').classList.remove('hidden');
 }
 function saveStatuses() {
+  pushUndoSnapshot();
   const v = id => $(id).value === '' ? null : Number($(id).value);
   statuses.lawyerHiddenIdx = v('stLawyer');
   const q = v('stQueen');
-  statuses.queenImmunityIdx = q;
-  statuses.queenImmunityUntilDay = q !== null ? day + 2 : 0;
+  if (q === null) {
+    statuses.queenImmunityIdx = null;
+    statuses.queenImmunityStartDay = null;
+    statuses.queenImmunityUntilDay = 0;
+  } else if (statuses.queenImmunityIdx !== q || statuses.queenImmunityStartDay === null) {
+    statuses.queenImmunityIdx = q;
+    statuses.queenImmunityStartDay = day;
+    statuses.queenImmunityUntilDay = day + 2;
+  }
   statuses.phoenixImmunityIdx = v('stPhoenix');
   statuses.katTargetIdx = v('stKat');
   statuses.queenBonusVotes = Math.max(0, Number($('stQueenVotes').value || 0));
@@ -871,13 +1076,18 @@ function saveStatuses() {
   saveSnapshot();
 }
 
-function toggleEye() { rolesOpen = !rolesOpen; $('eye-slash').style.display = rolesOpen ? 'none' : 'block'; renderGame(); }
+function toggleEye() {
+  hideRolesText = !hideRolesText;
+  $('eye-slash').style.display = hideRolesText ? 'block' : 'none';
+  renderGame();
+}
 function renderPhase() {
   document.body.classList.toggle('night', phase === 'ніч');
   $('phaseLabel').textContent = (phase === 'ніч' ? 'НІЧ ' : 'ДЕНЬ ') + day;
   $('phaseBtn').textContent = phase === 'день' ? 'Перейти до ночі' : 'Перейти до дня';
 }
 function togglePhase() {
+  pushUndoSnapshot();
   if (phase === 'день') {
     phase = 'ніч';
     statuses.lawyerHiddenIdx = null;
@@ -919,14 +1129,14 @@ function showArrows(idx) {
     const ux = dx / len, uy = dy / len, angle = Math.atan2(uy, ux) * 180 / Math.PI;
     const btn = document.createElement('button');
     btn.className = 'arr'; btn.title = label;
-    btn.style.left = (from.x + ux * 36) + 'px'; btn.style.top = (from.y + uy * 36) + 'px';
+    btn.style.left = (from.x + ux * 34) + 'px'; btn.style.top = (from.y + uy * 34) + 'px';
     btn.innerHTML = `<svg viewBox="0 0 16 12" style="transform:rotate(${angle}deg)"><path d="M2 6h12M10 1l5 5-5 5"/></svg>`;
     btn.onclick = ev => { ev.stopPropagation(); chooseDir(dir); };
     $('gameTable').appendChild(btn);
   });
 }
 function recordEvent(type, idx, extra = '') {
-  const who = idx !== null && players[idx] ? players[idx].nick : '';
+  const who = idx !== null && players[idx] ? normNick(players[idx].nick) : '';
   const line = `${phase.toUpperCase()} ${day}: ${type}${who ? ' — ' + who : ''}${extra}`;
   history.push({ type, idx, extra, line });
   const div = document.createElement('div'); div.textContent = line; $('log').prepend(div);
@@ -936,6 +1146,7 @@ function recordEvent(type, idx, extra = '') {
 function startVoting() {
   if (stage === 'pick') { castVote(voteOrder[voteIdx], null); return; }
   if (selected === null || out.has(selected)) { $('gameStatus').textContent = 'Оберіть живого гравця'; return; }
+  pushUndoSnapshot();
   votesByTarget = {};
   voteStart = selected;
   stage = 'dir';
@@ -957,9 +1168,10 @@ function chooseDir(dir) {
   renderGame();
 }
 function castVote(voterIdx, targetIdx) {
+  const weight = (players[voterIdx]?.role === 'queen' && statuses.queenBonusVotes > 0) ? (1 + statuses.queenBonusVotes) : 1;
   if (targetIdx !== null) {
-    votesByTarget[targetIdx] = (votesByTarget[targetIdx] || 0) + 1;
-    recordEvent('Голос', voterIdx, ` → ${players[targetIdx].nick}`);
+    votesByTarget[targetIdx] = (votesByTarget[targetIdx] || 0) + weight;
+    recordEvent('Голос', voterIdx, ` → ${players[targetIdx].nick}${weight > 1 ? ` (+${weight - 1})` : ''}`);
   } else {
     recordEvent('Голос', voterIdx, ' → 0');
   }
@@ -985,7 +1197,6 @@ function finishVoting() {
   if (tied.length > 1 && topVal > 0) openRoulette(tied);
 }
 
-// Рулетка нічиєї (3/3, 5/5, 7/7)
 function openRoulette(candidates = null) {
   const pool = (candidates && candidates.length ? candidates : players.map((_, i) => i).filter(i => !out.has(i)));
   if (!pool.length) return;
@@ -996,9 +1207,10 @@ function openRoulette(candidates = null) {
     </div>
     <div class="roulette-box">
       <div class="roulette-pick" id="rPick">•••</div>
-      <button class="primary-btn" id="rSpin" onclick="spinRoulette([${pool.join(',')}])">Крутити</button>
+      <button class="primary-btn" id="rSpin">Крутити</button>
     </div>
   `;
+  $('rSpin').onclick = () => spinRoulette(pool);
   $('modal').classList.remove('hidden');
 }
 function spinRoulette(pool) {
@@ -1012,6 +1224,7 @@ function spinRoulette(pool) {
     ticks++;
     if (ticks >= 16) {
       clearInterval(timer);
+      pushUndoSnapshot();
       const winnerIdx = pool[Math.floor(Math.random() * pool.length)];
       const nick = players[winnerIdx]?.nick || '—';
       el.textContent = nick;
@@ -1021,9 +1234,27 @@ function spinRoulette(pool) {
   }, 85);
 }
 
+function isProtected(idx, type) {
+  if (type === 'Вбивство' && phase === 'ніч') {
+    if (statuses.queenImmunityIdx === idx && day <= statuses.queenImmunityUntilDay) return 'імунітет Королеви';
+  }
+  if (type === 'Вибування' && phase === 'день') {
+    if (statuses.phoenixImmunityIdx === idx) return 'імунітет Фенікса';
+  }
+  return '';
+}
+
 function addEvent(type) {
   if (selected === null) return;
+  pushUndoSnapshot();
   if (type === 'Вбивство' || type === 'Вибування') {
+    const prot = isProtected(selected, type);
+    if (prot) {
+      recordEvent(`${type} заблоковано`, selected, ` (${prot})`);
+      $('gameStatus').textContent = `Захист: ${prot}`;
+      renderGame();
+      return;
+    }
     out.add(selected);
     if (players[selected]?.role === 'queen' && statuses.queenBonusVotes === 0) {
       statuses.queenBonusVotes = 3;
@@ -1037,34 +1268,49 @@ function addEvent(type) {
   renderGame();
 }
 function undo() {
-  const last = history.pop(); if (!last) return;
-  if ((last.type === 'Вбивство' || last.type === 'Вибування') && last.idx !== null) out.delete(last.idx);
-  if ($('log').firstChild) $('log').removeChild($('log').firstChild);
+  const snap = undoStack.pop();
+  if (!snap) return;
+  out.clear();
+  snap.out.forEach(idx => out.add(idx));
+  statuses = snap.statuses;
+  votesByTarget = snap.votesByTarget;
+  phase = snap.phase;
+  day = snap.day;
+  $('log').innerHTML = snap.logHtml;
+  history.pop();
+  stage = 'idle';
+  clearVoterUI();
   apiCall({ action: 'undo', gameId: GAME_ID });
   saveSnapshot();
+  renderPhase();
   renderGame();
 }
 function openFinish() { $('finishBox').classList.toggle('hidden'); }
+function confirmFinish(winner) {
+  const label = winner === 'citizen' ? 'Мирні' : 'Мафія';
+  if (!confirm(`Завершити гру? Переможець: ${label}.`)) return;
+  finishGame(winner);
+}
 function finishGame(winner) {
   const date = $('gameDate').value || new Date().toISOString().slice(0, 10);
   const pts = [];
   const part = [];
   players.forEach((p, i) => {
-    const rawNick = p.nick.trim();
-    if (!rawNick) return;
-    const key = normNick(rawNick);
+    const nick = normNick(p.nick);
+    if (!nick) return;
     const r = roleById(p.role);
-    part.push({ nick: rawNick, key, role: r.name, side: r.team });
-    store.history.push({ gameId: GAME_ID, date, nick: rawNick, key, role: r.name, side: r.team });
+    part.push({ nick, key: nick, role: r.name, side: r.team });
+    store.history.push({ gameId: GAME_ID, date, nick, key: nick, role: r.name, side: r.team });
     let earned = 0;
     if (r.team === winner) earned += 5;
     if (!out.has(i)) earned += 10;
     if (earned > 0) {
-      pts.push({ nick: rawNick, key, points: earned, reason: r.team === winner ? 'перемога/фінал' : 'фінал' });
-      store.points.push({ gameId: GAME_ID, date, nick: rawNick, key, points: earned, reason: 'гра' });
+      pts.push({ nick, key: nick, points: earned, reason: r.team === winner ? 'перемога/фінал' : 'фінал' });
+      store.points.push({ gameId: GAME_ID, date, nick, key: nick, points: earned, reason: 'гра' });
     }
   });
   saveStore();
+  eveningGames = loadEvening();
   eveningGames.push({ gameId: GAME_ID, date, winner, points: pts });
   saveEvening();
   apiCall({ action: 'saveGame', gameId: GAME_ID, date, eveningNum: eveningGames.length, winner, players: part, points: pts });
@@ -1076,94 +1322,100 @@ function finishGame(winner) {
 function openProfile(nick) {
   const key = normNick(nick);
   if (!key) return;
-  const earned = store.points.filter(x => normNick(x.nick) === key).reduce((a, b) => a + b.points, 0);
+  const earned = store.points.filter(x => normNick(x.nick) === key).reduce((a, b) => a + Number(b.points || 0), 0);
   const bal = store.balance.filter(x => normNick(x.nick) === key);
-  const adj = bal.reduce((a, b) => a + b.amount, 0);
+  const adj = bal.reduce((a, b) => a + Number(b.amount || 0), 0);
   $('modalBox').innerHTML = `
     <div class="modal-head">
-      <div class="modal-title">${esc(nick)}</div>
+      <div class="modal-title">${esc(key)}</div>
       <button class="modal-x" onclick="closeModal()">×</button>
     </div>
     <div style="text-align:center;font-size:28px;color:var(--gold-hi);margin-bottom:8px;">${earned + adj}</div>
     <div class="actions">
-      <button class="ghost-btn" onclick="adjBal('${escA(nick)}', -200, 'роль')">−200</button>
+      <button class="ghost-btn" id="minus200Btn">−200</button>
       <input id="customBal" type="number" placeholder="Сума" style="width:88px;margin:0;">
-      <button class="primary-btn" onclick="applyCustomBal('${escA(nick)}')">OK</button>
+      <button class="primary-btn" id="customBalBtn">OK</button>
     </div>
     <div style="max-height:120px;overflow-y:auto;margin-top:8px;">
-      ${bal.slice(-5).reverse().map(b => `<div class="list-row"><span>${b.date} • ${esc(b.reason)}</span><b>${b.amount > 0 ? '+' : ''}${b.amount}</b></div>`).join('')}
+      ${bal.slice(-5).reverse().map(b => `<div class="list-row"><span>${esc(b.date)} • ${esc(b.reason)}</span><b>${b.amount > 0 ? '+' : ''}${b.amount}</b></div>`).join('')}
     </div>
   `;
+  $('minus200Btn').onclick = () => adjBal(key, -200, 'роль');
+  $('customBalBtn').onclick = () => { const v = Number($('customBal').value); if (v) adjBal(key, v, v < 0 ? 'списання' : 'бонус'); };
   $('modal').classList.remove('hidden');
 }
 function adjBal(nick, amount, reason) {
+  const key = normNick(nick);
   const date = new Date().toISOString().slice(0, 10);
-  store.balance.push({ nick, key: normNick(nick), date, amount, reason });
+  store.balance.push({ nick: key, key, date, amount, reason });
   saveStore();
-  apiCall({ action: 'adjustBalance', nick, key: normNick(nick), date, amount, reason });
-  openProfile(nick);
+  apiCall({ action: 'adjustBalance', nick: key, key, date, amount, reason });
+  openProfile(key);
 }
-function applyCustomBal(nick) { const v = Number($('customBal').value); if (v) adjBal(nick, v, v < 0 ? 'списання' : 'бонус'); }
 
-async function openRatings(seasonKey) {
+function inPeriod(dateStr, periodKey) {
+  if (periodKey === 'all') return true;
+  if (!dateStr || dateStr.length < 7) return true;
+  const now = new Date();
+  const ref = new Date(dateStr + 'T00:00:00');
+  if (Number.isNaN(ref.getTime())) return true;
+  const diffDays = (now - ref) / 86400000;
+  if (periodKey === 'month') return diffDays <= 31;
+  if (periodKey === 'quarter') return diffDays <= 93;
+  if (periodKey === 'halfyear') return diffDays <= 186;
+  if (periodKey === 'winter') {
+    const m = ref.getMonth() + 1;
+    return [12, 1, 2].includes(m) && diffDays <= 120;
+  }
+  return true;
+}
+
+async function openRatings(periodKey) {
   const stats = await apiCall({ action: 'getStats' });
-  if (stats && stats.ok) {
-    store.points = stats.points || store.points;
-    store.balance = stats.balance || store.balance;
-    store.history = stats.history || store.history;
+  if (stats && stats.ok && Array.isArray(stats.points) && stats.points.length) {
+    store.points = mergeRowsByKey(store.points, stats.points, r => `${r.gameId}|${normNick(r.nick)}|${r.points}|${r.reason}`);
+    store.balance = mergeRowsByKey(store.balance, stats.balance || [], r => `${r.date}|${normNick(r.nick)}|${r.amount}|${r.reason}`);
+    store.history = mergeRowsByKey(store.history, stats.history || [], r => `${r.gameId}|${normNick(r.nick)}|${r.role}`);
     saveStore();
   }
-  const s = SEASONS[seasonKey] || SEASONS.all;
-  const labelByKey = {};
   const balMap = {};
+  store.points.forEach(x => { const k = normNick(x.nick); if (k) balMap[k] = (balMap[k] || 0) + Number(x.points || 0); });
+  store.balance.forEach(x => { const k = normNick(x.nick); if (k) balMap[k] = (balMap[k] || 0) + Number(x.amount || 0); });
+  const periodMap = {};
   store.points.forEach(x => {
     const k = normNick(x.nick);
-    if (!k) return;
-    labelByKey[k] = labelByKey[k] || x.nick.trim();
-    balMap[k] = (balMap[k] || 0) + x.points;
+    if (k && inPeriod(x.date, periodKey)) periodMap[k] = (periodMap[k] || 0) + Number(x.points || 0);
   });
-  store.balance.forEach(x => {
-    const k = normNick(x.nick);
-    if (!k) return;
-    labelByKey[k] = labelByKey[k] || x.nick.trim();
-    balMap[k] = (balMap[k] || 0) + x.amount;
-  });
-  const seasonMap = {};
-  store.points.forEach(x => {
-    const k = normNick(x.nick);
-    if (!k) return;
-    const m = Number((x.date || '').slice(5, 7));
-    if (seasonKey === 'all' || s.months.includes(m)) seasonMap[k] = (seasonMap[k] || 0) + x.points;
-  });
-  const rows = Object.entries(seasonMap).sort((a, b) => b[1] - a[1]);
+  const rows = Object.entries(periodMap).sort((a, b) => b[1] - a[1]);
   $('modalBox').innerHTML = `
     <div class="modal-head">
       <div class="modal-title">Статистика</div>
       <button class="modal-x" onclick="closeModal()">×</button>
     </div>
-    <div class="chips">${Object.keys(SEASONS).map(k => `<button class="chip ${k === seasonKey ? 'active' : ''}" onclick="openRatings('${k}')">${SEASONS[k].label}</button>`).join('')}</div>
-    <div class="list-row" style="color:var(--muted);"><span>Гравець</span><span>Сезон / Баланс</span></div>
-    <div style="max-height:48vh;overflow-y:auto;">
-      ${rows.length ? rows.map(([k, v], i) => `<div class="list-row" onclick="openProfile('${escA(labelByKey[k] || k)}')" style="cursor:pointer;"><span>${i + 1}. ${esc(labelByKey[k] || k)}</span><b>${v} / ${balMap[k] ?? v}</b></div>`).join('') : '<div class="status">—</div>'}
+    <div class="chips">${Object.keys(PERIODS).map(k => `<button class="chip ${k === periodKey ? 'active' : ''}" data-p="${k}">${PERIODS[k].label}</button>`).join('')}</div>
+    <div class="list-row" style="color:var(--muted);"><span>Гравець</span><span>Період / Баланс</span></div>
+    <div style="max-height:48vh;overflow-y:auto;" id="ratingList">
+      ${rows.length ? rows.map(([k, v], i) => `<div class="list-row rating-item" data-nick="${esc(k)}" style="cursor:pointer;"><span>${i + 1}. ${esc(k)}</span><b>${v} / ${balMap[k] ?? v}</b></div>`).join('') : '<div class="status">—</div>'}
     </div>
   `;
+  $('modalBox').querySelectorAll('.chip').forEach(b => { b.onclick = () => openRatings(b.dataset.p); });
+  $('modalBox').querySelectorAll('.rating-item').forEach(el => { el.onclick = () => openProfile(el.dataset.nick); });
   $('modal').classList.remove('hidden');
 }
 
 function openEveningReport() {
+  eveningGames = loadEvening();
   const totals = {};
-  const labels = {};
   eveningGames.forEach(g => {
     (g.points || []).forEach(p => {
       const k = normNick(p.nick);
-      labels[k] = labels[k] || p.nick;
-      totals[k] = (totals[k] || 0) + p.points;
+      totals[k] = (totals[k] || 0) + Number(p.points || 0);
     });
   });
   const ranked = Object.entries(totals).sort((a, b) => b[1] - a[1]);
   const text = [
     `Підсумок вечора (${eveningGames.length} ігор):`,
-    ...ranked.map(([k, v], i) => `${i + 1}. ${labels[k]} — ${v}`)
+    ...ranked.map(([k, v], i) => `${i + 1}. ${k} — ${v}`)
   ].join('\n');
   $('modalBox').innerHTML = `
     <div class="modal-head">
@@ -1172,10 +1424,27 @@ function openEveningReport() {
     </div>
     <textarea class="report-area" id="reportText">${esc(text)}</textarea>
     <div class="modal-actions">
+      <button class="ghost-btn" id="resetEveningBtn">Новий вечір</button>
       <button class="primary-btn" onclick="navigator.clipboard?.writeText($('reportText').value)">Копіювати</button>
     </div>
   `;
+  $('resetEveningBtn').onclick = () => {
+    if (!confirm('Очистити підсумок поточного вечора?')) return;
+    localStorage.removeItem(eveningKey());
+    eveningGames = [];
+    openEveningReport();
+  };
   $('modal').classList.remove('hidden');
+}
+
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
+  const tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user;
+  if (tgUser && tgUser.id) {
+    $('tgBadge').textContent = `TG #${tgUser.id}`;
+  }
 }
 
 updateResumeButton();
@@ -1186,3 +1455,9 @@ if (localStorage.getItem('mk_token') && localStorage.getItem('mk_host')) {
 </script>
 </body>
 </html>
+'''
+
+with open('index-v3.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print("Generated index-v3.html, bytes:", len(html_code.encode('utf-8')))
