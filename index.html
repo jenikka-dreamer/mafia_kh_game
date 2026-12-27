@@ -37,11 +37,27 @@
     z-index: 0;
   }
   body.night {
-    background: radial-gradient(ellipse at top, #15182e 0%, #0a0c1a 50%, #04050c 100%);
+    background:
+      radial-gradient(1px 1px at 14% 18%, rgba(255,255,255,0.65), transparent 60%),
+      radial-gradient(1.5px 1.5px at 78% 12%, rgba(255,255,255,0.55), transparent 60%),
+      radial-gradient(1px 1px at 32% 44%, rgba(255,255,255,0.45), transparent 60%),
+      radial-gradient(1.5px 1.5px at 86% 36%, rgba(255,255,255,0.5), transparent 60%),
+      radial-gradient(1px 1px at 20% 72%, rgba(255,255,255,0.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 64% 68%, rgba(255,255,255,0.45), transparent 60%),
+      radial-gradient(1px 1px at 48% 24%, rgba(255,255,255,0.4), transparent 60%),
+      radial-gradient(1px 1px at 90% 82%, rgba(255,255,255,0.5), transparent 60%),
+      radial-gradient(1px 1px at 10% 52%, rgba(255,255,255,0.35), transparent 60%),
+      radial-gradient(ellipse at top, #1b171b 0%, #0b090b 55%, #040304 100%);
   }
-  body.night .day { color: #9fb2ff; text-shadow: 0 0 10px rgba(120,150,255,0.6); }
-  body.night .frame { border-color: #7f97e0; box-shadow: 0 0 22px rgba(120,150,255,0.25); }
+  body.night .day { color: #ffffff; text-shadow: 0 0 12px rgba(255,255,255,0.45); }
+  body.night .frame { border-color: rgba(255,255,255,0.55); box-shadow: 0 0 22px rgba(255,255,255,0.12); }
+
   button, input, select, textarea { font: inherit; color: inherit; }
+  input:focus, select:focus, textarea:focus, button:focus {
+    outline: none !important;
+    border-color: #ffffff !important;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.55) !important;
+  }
   .hidden { display: none !important; }
 
   .wrap { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 12px; }
@@ -73,20 +89,22 @@
   }
 
   .top {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    min-height: 36px;
     gap: 6px;
     margin-bottom: 10px;
   }
-  .top-right { display: flex; gap: 6px; align-items: center; }
+  .top-right { display: flex; gap: 6px; align-items: center; margin-left: auto; z-index: 2; }
   .round-btn, .icon-btn {
     width: 36px; height: 36px; border-radius: 50%;
     border: 1px solid var(--gold);
     background: radial-gradient(circle, #4a1219, #1a0508);
     color: var(--gold);
     display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer; padding: 0;
+    cursor: pointer; padding: 0; z-index: 2;
   }
   .icon-btn { width: 32px; height: 32px; border-radius: 8px; }
   .round-btn svg, .icon-btn svg, .ico-inline {
@@ -94,15 +112,24 @@
     stroke-linecap: round; stroke-linejoin: round;
   }
   .ico-inline { width: 15px; height: 15px; vertical-align: -2px; color: var(--gold); }
-  .day { font-size: 13px; letter-spacing: 2px; color: var(--gold); }
+  .day {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    pointer-events: none;
+  }
 
   .cloud-ico {
     width: 24px; height: 24px;
     display: inline-flex; align-items: center; justify-content: center;
     color: var(--gold); opacity: 0.85;
   }
-  .cloud-ico.err { color: #e07a7a; opacity: 1; }
-  .cloud-ico.sync { opacity: 0.55; }
+  .cloud-ico.err { color: #ffffff; opacity: 1; }
+  .cloud-ico.sync { opacity: 0.5; }
   .cloud-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 
   .step-card {
@@ -130,10 +157,11 @@
     display: inline-flex; align-items: center; gap: 5px;
     transition: background 0.15s, color 0.15s, border-color 0.15s;
   }
-  .phase-btn:active, .ghost-btn:active, .events button:active {
-    background: rgba(231,184,79,0.28);
+  .phase-btn:active, .ghost-btn:active {
+    background: linear-gradient(180deg, #f7d77a, #c8901e);
     border-color: var(--gold-hi);
-    color: var(--gold-hi);
+    color: var(--wine-deep);
+    font-weight: 700;
   }
   .menu-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
   .menu-stack .primary-btn, .menu-stack .ghost-btn { width: 100%; justify-content: center; padding: 13px 16px; font-size: 13px; }
@@ -147,13 +175,18 @@
   .stepper span { min-width: 44px; text-align: center; font-size: 24px; color: var(--gold-hi); font-weight: 700; }
   .presets { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
   .preset {
-    padding: 5px 11px; border-radius: 999px;
+    padding: 5px 12px; border-radius: 999px;
     border: 1px solid rgba(231,184,79,0.45); background: #1a0508;
     font-size: 11px; cursor: pointer;
   }
-  .preset.active { border-color: var(--gold-hi); color: var(--gold-hi); background: rgba(231,184,79,0.22); }
+  .preset.active {
+    border-color: var(--gold-hi);
+    color: var(--wine-deep);
+    background: linear-gradient(180deg, #f7d77a, #c8901e);
+    font-weight: 700;
+  }
 
-  /* Адаптивний стіл (овал/скруглений периметр з безпечними відступами) */
+  /* Адаптивний овальний стіл */
   .table {
     position: relative;
     width: 100%;
@@ -183,14 +216,14 @@
     text-align: center; cursor: pointer; user-select: none;
     z-index: 2;
   }
-  .table.dense .seat { width: 48px; height: 58px; margin: -29px 0 0 -24px; }
+  .table.dense .seat { width: 46px; height: 50px; margin: -25px 0 0 -23px; }
   .seat .dot {
     width: 42px; height: 42px; margin: 0 auto; border-radius: 50%;
     border: 1px solid rgba(231,184,79,0.7); background: radial-gradient(circle, #3a0f17, #1a0508);
     color: var(--gold); display: flex; align-items: center; justify-content: center;
     overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .table.dense .seat .dot { width: 35px; height: 35px; }
+  .table.dense .seat .dot { width: 32px; height: 32px; }
   .seat .dot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(1.12); }
 
   .seat .edit-pencil {
@@ -199,6 +232,7 @@
     border: 1px solid var(--gold); background: #1a0508; color: var(--gold-hi);
     display: flex; align-items: center; justify-content: center;
   }
+  .table.dense .seat .edit-pencil { width: 14px; height: 14px; right: 1px; top: -1px; }
   .seat .edit-pencil svg { width: 9px; height: 9px; stroke: currentColor; fill: none; stroke-width: 2; }
 
   .seat .votes-badge {
@@ -213,6 +247,7 @@
     position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
     display: flex; gap: 2px; z-index: 5; pointer-events: none;
   }
+  .table.dense .seat .status-icons { bottom: 13px; }
   .st-ico {
     width: 14px; height: 14px; border-radius: 50%;
     background: rgba(15,4,8,0.94); border: 1px solid var(--gold); color: var(--gold-hi);
@@ -221,17 +256,17 @@
   .st-ico svg { width: 9px; height: 9px; stroke: currentColor; fill: none; stroke-width: 1.8; }
 
   .seat .name { margin-top: 2px; font-size: 10px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .table.dense .seat .name { font-size: 9px; }
+  .table.dense .seat .name { font-size: 8.5px; margin-top: 1px; }
   .seat .name.empty { color: var(--muted); }
   .seat .role { font-size: 9px; color: var(--gold); min-height: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .table.hide-roles .seat .role { visibility: hidden; }
+  .table.hide-roles .seat .role, .table.dense .seat .role { display: none; }
 
   .seat.selected .dot {
-    border-color: var(--gold-hi);
-    box-shadow: 0 0 12px rgba(231,184,79,0.65);
+    border-color: #ffffff;
+    box-shadow: 0 0 12px rgba(255,255,255,0.6);
   }
-  .seat.voter .dot { border-color: var(--gold-hi); }
-  .seat.target-pick .dot { border-style: dashed; border-color: var(--gold-hi); }
+  .seat.voter .dot { border-color: #ffffff; }
+  .seat.target-pick .dot { border-style: dashed; border-color: #ffffff; }
   .seat.out { opacity: 0.35; }
   .seat.out .name { text-decoration: line-through; }
 
@@ -255,11 +290,13 @@
     padding: 8px 10px; border-radius: 10px; border: 1px solid var(--gold);
     background: linear-gradient(180deg, rgba(58,10,18,0.95), rgba(26,5,8,0.95));
     color: var(--text); font-size: 11px; cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
   }
-  .events button.is-active {
-    background: rgba(231,184,79,0.25);
+  .events button:active, .events button.is-active {
+    background: linear-gradient(180deg, #f7d77a, #c8901e);
     border-color: var(--gold-hi);
-    color: var(--gold-hi);
+    color: var(--wine-deep);
+    font-weight: 700;
   }
 
   .hud-strip {
@@ -311,7 +348,7 @@
     cursor: pointer; display: flex; align-items: center; gap: 6px; text-align: left;
   }
   .role-item img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); }
-  .role-item.chosen { border-color: var(--gold-hi); background: #3a0f17; }
+  .role-item.chosen { border-color: #ffffff; background: #3a0f17; }
   .modal-actions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; margin-top: 8px; }
 
   .setup-row { display: flex; gap: 10px; margin: 6px 0; min-width: 0; }
@@ -335,23 +372,27 @@
   .list-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 2px; border-bottom: 0.5px solid rgba(231,184,79,0.25); font-size: 12px; }
   .podium {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-    margin-bottom: 10px; text-align: center;
+    margin: 8px 0 10px; text-align: center;
   }
   .podium-card {
     border: 1px solid rgba(231,184,79,0.45); border-radius: 10px;
     padding: 8px 4px; background: rgba(26,5,8,0.85); font-size: 11px;
   }
-  .podium-card.first { border-color: var(--gold-hi); background: rgba(231,184,79,0.14); }
+  .podium-card.first { border-color: var(--gold-hi); background: rgba(231,184,79,0.16); }
+  .winner-banner {
+    text-align: center; padding: 10px; margin-bottom: 8px;
+    border-radius: 10px; border: 1px solid var(--gold);
+    background: rgba(231,184,79,0.12); color: var(--gold-hi); font-size: 13px;
+  }
+  .check-msg {
+    text-align: center; font-size: 18px; color: #ffffff;
+    padding: 20px 10px; letter-spacing: 0.5px;
+  }
   .roulette-box { text-align: center; padding: 14px 8px; }
   .roulette-pick {
     font-size: 22px; font-weight: 700; color: var(--gold-hi);
     padding: 14px; margin: 10px 0; border-radius: 12px;
     border: 1px solid var(--gold); background: rgba(26,5,8,0.9);
-  }
-  .report-area {
-    width: 100%; min-height: 170px; border-radius: 10px; padding: 10px;
-    border: 1px solid rgba(231,184,79,0.55); background: #140407;
-    color: var(--text); font-family: Georgia, serif; font-size: 12px; resize: vertical;
   }
 </style>
 </head>
@@ -362,7 +403,7 @@
 
     <!-- ВХІД -->
     <div id="login">
-      <div class="top"><div class="day">ВХІД</div><div class="cloud-ico" id="tgBadge"></div></div>
+      <div class="top"><div class="day">ВХІД</div><div class="top-right"><div class="cloud-ico" id="tgBadge"></div></div></div>
       <div class="setup-row"><label class="field-lbl">нік ведучої<input id="nickLogin" placeholder="Нік"></label></div>
       <div class="setup-row"><label class="field-lbl">код доступу<input id="codeLogin" type="password" inputmode="numeric" placeholder="Код"></label></div>
       <div class="actions">
@@ -426,18 +467,18 @@
         <div class="top-right"></div>
       </div>
       <div class="step-card">
-        <div class="step-lbl"><span>Кількість гравців (4–23)</span><span id="presetHint">1 стіл</span></div>
+        <div class="step-lbl"><span>Кількість гравців (4–25)</span><span id="presetHint">1 стіл</span></div>
         <div class="stepper">
           <button onclick="changeCount(-1)">−</button>
           <span id="countVal">15</span>
           <button onclick="changeCount(1)">+</button>
         </div>
         <div class="presets">
+          <button class="preset" onclick="setCount(5)">5</button>
           <button class="preset" onclick="setCount(10)">10</button>
           <button class="preset active" onclick="setCount(15)">15</button>
           <button class="preset" onclick="setCount(20)">20</button>
-          <button class="preset" onclick="setCount(22)">22</button>
-          <button class="preset" onclick="setCount(23)">23</button>
+          <button class="preset" onclick="setCount(25)">25</button>
         </div>
       </div>
       <div class="actions">
@@ -524,7 +565,7 @@
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbzY0mRTB-A7ZDwK3BbeKpTGyT2o-BhZTl89eUIDyOdDnKpFitTu8c-FWIySan9l5KWmcw/exec';
 const MIN_PLAYERS = 4;
-const MAX_PLAYERS = 23;
+const MAX_PLAYERS = 25;
 
 const ROLES = [
   { id: 'citizen',  name: 'Мирний',        team: 'citizen', img: 'img/citizen.png' },
@@ -638,7 +679,7 @@ async function apiCall(payload) {
       setCloudStatus(res && res.ok ? 'ok' : 'err');
       resolve(res || { ok: false, error: 'empty' });
     };
-    script.src = `${API_URL}?callback=${encodeURIComponent(cb)}&data=${encodeURIComponent(encoded)}`;
+    script.src = `\${API_URL}?callback=${encodeURIComponent(cb)}&data=${encodeURIComponent(encoded)}`;
     script.onerror = () => { cleanup(); setCloudStatus('err'); resolve({ ok: false, error: 'network' }); };
     document.body.appendChild(script);
   });
@@ -766,7 +807,7 @@ function openSetupCount() {
   hideAllScreens();
   $('setupCount').classList.remove('hidden');
   $('countVal').textContent = N;
-  $('presetHint').textContent = N > 15 ? 'Щільний стіл' : '1 стіл';
+  $('presetHint').textContent = N >= 16 ? 'Щільний стіл' : '1 стіл';
   document.querySelectorAll('.preset').forEach(b => b.classList.toggle('active', Number(b.textContent) === N));
 }
 function openSetupTable() {
@@ -780,7 +821,7 @@ function populateKnownNicks() {
   store.points.forEach(x => { if (normNick(x.nick)) set.add(normNick(x.nick)); });
   store.balance.forEach(x => { if (normNick(x.nick)) set.add(normNick(x.nick)); });
   store.history.forEach(x => { if (normNick(x.nick)) set.add(normNick(x.nick)); });
-  $('knownNicksList').innerHTML = [...set].sort().map(k => `<option value="${esc(k)}">`).join('');
+  $('knownNicksList').innerHTML = [...set].sort().map(k => `<option value="\${esc(k)}">`).join('');
 }
 
 function resumeGame() {
@@ -822,10 +863,9 @@ function resumeGame() {
   }
 }
 
-/* Адаптивний овал з безпечними відступами всередині контейнера */
 function ovalPoints(w, h, count, isDense) {
-  const cardW = isDense ? 52 : 62;
-  const cardH = isDense ? 62 : 72;
+  const cardW = isDense ? 50 : 62;
+  const cardH = isDense ? 54 : 72;
   const cx = w / 2;
   const cy = h / 2;
   const rx = Math.max(56, cx - cardW / 2 - 8);
@@ -843,7 +883,7 @@ function buildTable(container, onClick) {
   const isDense = N >= 16;
   container.classList.toggle('dense', isDense);
   const w = container.clientWidth || 390;
-  const h = isDense ? 540 : 470;
+  const h = isDense ? 560 : 470;
   container.style.height = h + 'px';
   const pts = ovalPoints(w, h, N, isDense);
   const seats = [], dots = [];
@@ -853,12 +893,12 @@ function buildTable(container, onClick) {
     seat.className = 'seat';
     seat.style.left = pt.x + 'px';
     seat.style.top = pt.y + 'px';
-    seat.innerHTML = `<span class="votes-badge">0</span><span class="edit-pencil" title="Редагувати">${SVG_ICONS.pencil}</span><div class="status-icons"></div><div class="dot"></div><div class="name"></div><div class="role"></div>`;
+    seat.innerHTML = `<span class="votes-badge">0</span><span class="edit-pencil" title="Редагувати">\${SVG_ICONS.pencil}</span><div class="status-icons"></div><div class="dot"></div><div class="name"></div><div class="role"></div>`;
     seat.querySelector('.edit-pencil').onclick = ev => { ev.stopPropagation(); openModal(i); };
     seat.onclick = () => onClick(i);
     container.appendChild(seat);
     seats.push(seat);
-    dots.push({ x: pt.x, y: pt.y - (isDense ? 10 : 12) });
+    dots.push({ x: pt.x, y: pt.y - (isDense ? 8 : 12) });
   }
   return { seats, dots };
 }
@@ -868,7 +908,7 @@ function setCount(val) {
   N = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, val));
   if (activeSeat >= N) activeSeat = 0;
   $('countVal').textContent = N;
-  $('presetHint').textContent = N > 15 ? 'Щільний стіл' : '1 стіл';
+  $('presetHint').textContent = N >= 16 ? 'Щільний стіл' : '1 стіл';
   document.querySelectorAll('.preset').forEach(b => b.classList.toggle('active', Number(b.textContent) === N));
 }
 function changeCount(d) { setCount(N + d); }
@@ -882,7 +922,7 @@ function renderSetup() {
   players.forEach((p, i) => {
     const s = setupSeats[i], r = roleById(p.role);
     s.classList.toggle('selected', i === activeSeat);
-    s.querySelector('.dot').innerHTML = `<img src="${r.img}" alt="">`;
+    s.querySelector('.dot').innerHTML = `<img src="\${r.img}" alt="">`;
     const ne = s.querySelector('.name');
     ne.textContent = p.nick || '—';
     ne.classList.toggle('empty', !p.nick);
@@ -908,7 +948,7 @@ function openModal(i) {
       <button type="button" class="clear-btn" id="clearNickBtn" aria-label="очистити">×</button>
     </div>
     <div class="role-grid" id="roleGrid">
-      ${ROLES.map(r => `<button type="button" class="role-item ${modalRole === r.id ? 'chosen' : ''}" data-role="${r.id}">
+      \${ROLES.map(r => `<button type="button" class="role-item ${modalRole === r.id ? 'chosen' : ''}" data-role="${r.id}">
         <img src="${r.img}" alt=""><span>${r.name}</span>
       </button>`).join('')}
     </div>
@@ -967,9 +1007,9 @@ function renderHud() {
   const pills = [];
   if (statuses.queenBonusVotes > 0) pills.push(`<span class="hud-pill">${SVG_ICONS.crown} +${statuses.queenBonusVotes}</span>`);
   if (statuses.queenImmunityIdx !== null && day <= statuses.queenImmunityUntilDay) {
-    pills.push(`<span class="hud-pill">${SVG_ICONS.crown} ${esc(players[statuses.queenImmunityIdx]?.nick || '')}</span>`);
+    pills.push(`<span class="hud-pill">${SVG_ICONS.crown}${esc(players[statuses.queenImmunityIdx]?.nick || '')}</span>`);
   }
-  if (statuses.katTargetIdx !== null) pills.push(`<span class="hud-pill">${SVG_ICONS.chain} ${esc(players[statuses.katTargetIdx]?.nick || '')}</span>`);
+  if (statuses.katTargetIdx !== null) pills.push(`<span class="hud-pill">${SVG_ICONS.chain}${esc(players[statuses.katTargetIdx]?.nick || '')}</span>`);
   $('hudStrip').innerHTML = pills.join('');
 }
 
@@ -979,15 +1019,15 @@ function renderGame() {
   players.forEach((p, i) => {
     const s = gameSeats[i], r = roleById(p.role);
     const vCount = votesByTarget[i] || 0;
-    s.querySelector('.dot').innerHTML = `<img src="${r.img}" alt="">`;
+    s.querySelector('.dot').innerHTML = `<img src="\${r.img}" alt="">`;
     s.querySelector('.name').textContent = p.nick || '—';
     s.querySelector('.role').textContent = r.name;
 
     const icons = [];
-    if (statuses.lawyerHiddenIdx === i) icons.push(`<span class="st-ico">${SVG_ICONS.mask}</span>`);
-    if (statuses.queenImmunityIdx === i && day <= statuses.queenImmunityUntilDay) icons.push(`<span class="st-ico">${SVG_ICONS.crown}</span>`);
-    if (statuses.phoenixImmunityIdx === i) icons.push(`<span class="st-ico">${SVG_ICONS.flame}</span>`);
-    if (statuses.katTargetIdx === i) icons.push(`<span class="st-ico">${SVG_ICONS.chain}</span>`);
+    if (statuses.lawyerHiddenIdx === i) icons.push(`<span class="st-ico">\${SVG_ICONS.mask}</span>`);
+    if (statuses.queenImmunityIdx === i && day <= statuses.queenImmunityUntilDay) icons.push(`<span class="st-ico">\${SVG_ICONS.crown}</span>`);
+    if (statuses.phoenixImmunityIdx === i) icons.push(`<span class="st-ico">\${SVG_ICONS.flame}</span>`);
+    if (statuses.katTargetIdx === i) icons.push(`<span class="st-ico">\${SVG_ICONS.chain}</span>`);
     s.querySelector('.status-icons').innerHTML = icons.join('');
 
     const vb = s.querySelector('.votes-badge');
@@ -1010,11 +1050,11 @@ function openStatusesModal() {
       <div class="modal-title">Статуси</div>
       <button class="modal-x" onclick="closeModal()">×</button>
     </div>
-    <div class="field-lbl">Адвокат (маска)<select id="stLawyer"><option value="">—</option>${opts}</select></div>
-    <div class="field-lbl">Королева (імунітет)<select id="stQueen"><option value="">—</option>${opts}</select></div>
-    <div class="field-lbl">Фенікс (імунітет дня)<select id="stPhoenix"><option value="">—</option>${opts}</select></div>
-    <div class="field-lbl">Кат (ціль)<select id="stKat"><option value="">—</option>${opts}</select></div>
-    <div class="field-lbl">Бонус голосів Королеви<input id="stQueenVotes" type="number" min="0" value="${statuses.queenBonusVotes}"></div>
+    <div class="field-lbl">Адвокат (маска)<select id="stLawyer"><option value="">—</option>\${opts}</select></div>
+    <div class="field-lbl">Королева (імунітет)<select id="stQueen"><option value="">—</option>\${opts}</select></div>
+    <div class="field-lbl">Фенікс (імунітет дня)<select id="stPhoenix"><option value="">—</option>\${opts}</select></div>
+    <div class="field-lbl">Кат (ціль)<select id="stKat"><option value="">—</option>\${opts}</select></div>
+    <div class="field-lbl">Бонус голосів Королеви<input id="stQueenVotes" type="number" min="0" value="\${statuses.queenBonusVotes}"></div>
     <div class="modal-actions">
       <button class="primary-btn" onclick="saveStatuses()">Зберегти</button>
     </div>
@@ -1080,6 +1120,8 @@ function onSeatClick(i) {
   }
   if (stage !== 'idle') return;
   selected = i;
+  const r = roleById(players[i].role);
+  $('gameStatus').textContent = `${players[i].nick}${hideRolesText ? '' : ' — ' + r.name}`;
   renderGame();
 }
 function clearVoterUI() {
@@ -1101,14 +1143,14 @@ function showArrows(idx) {
     const btn = document.createElement('button');
     btn.className = 'arr'; btn.title = label;
     btn.style.left = (from.x + ux * 34) + 'px'; btn.style.top = (from.y + uy * 34) + 'px';
-    btn.innerHTML = `<svg viewBox="0 0 16 12" style="transform:rotate(${angle}deg)"><path d="M2 6h12M10 1l5 5-5 5"/></svg>`;
+    btn.innerHTML = `<svg viewBox="0 0 16 12" style="transform:rotate(\${angle}deg)"><path d="M2 6h12M10 1l5 5-5 5"/></svg>`;
     btn.onclick = ev => { ev.stopPropagation(); chooseDir(dir); };
     $('gameTable').appendChild(btn);
   });
 }
 function recordEvent(type, idx, extra = '') {
   const who = idx !== null && players[idx] ? normNick(players[idx].nick) : '';
-  const line = `${phase.toUpperCase()} ${day}: ${type}${who ? ' — ' + who : ''}${extra}`;
+  const line = `\${phase.toUpperCase()} ${day}:${type}${who ? ' — ' + who : ''}${extra}`;
   history.push({ type, idx, extra, line });
   const div = document.createElement('div'); div.textContent = line; $('log').prepend(div);
   apiCall({ action: 'addEvent', gameId: GAME_ID, turn: history.length, day, phase, type, who, extra });
@@ -1122,21 +1164,7 @@ function startVoting() {
   voteStart = selected;
   stage = 'dir';
   showArrows(voteStart);
-  $('gameStatus').textContent = `Напрямок від ${players[voteStart].nick}`;
-  renderGame();
-}
-function chooseDir(dir) {
-  if (stage !== 'dir') return;
-  voteOrder = [];
-  for (let k = 0; k < N; k++) {
-    const idx = (((voteStart + dir * k) % N) + N) % N;
-    if (!out.has(idx)) voteOrder.push(idx);
-  }
-  $('gameTable').querySelectorAll('.arr').forEach(a => a.remove());
-  if (!voteOrder.length) { finishVoting(); return; }
-  stage = 'pick';
-  voteIdx = 0;
-  $('gameStatus').textContent = `Голосує ${players[voteOrder[0]].nick}`;
+  $('gameStatus').textContent = `Напрямок від ${players[voteStart].nick}`; renderGame(); } function chooseDir(dir) { if (stage !== 'dir') return; voteOrder = []; for (let k = 0; k < N; k++) { const idx = (((voteStart + dir * k) \% N) + N) \% N; if (!out.has(idx)) voteOrder.push(idx); } $('gameTable').querySelectorAll('.arr').forEach(a => a.remove()); if (!voteOrder.length) { finishVoting(); return; } stage = 'pick'; voteIdx = 0; $('gameStatus').textContent = `Голосує ${players[voteOrder[0]].nick}`;
   renderGame();
 }
 function castVote(voterIdx, targetIdx) {
@@ -1149,18 +1177,7 @@ function castVote(voterIdx, targetIdx) {
   }
   voteIdx++;
   if (voteIdx < voteOrder.length) {
-    $('gameStatus').textContent = `Голосує ${players[voteOrder[voteIdx]].nick}`;
-    renderGame();
-  } else {
-    finishVoting();
-  }
-}
-function finishVoting() {
-  const entries = Object.entries(votesByTarget).sort((a, b) => b[1] - a[1]);
-  const summary = entries.map(([i, c]) => `${players[i].nick}: ${c}`).join(', ');
-  const topVal = entries.length ? entries[0][1] : 0;
-  const tied = entries.filter(([, c]) => c === topVal).map(([i]) => Number(i));
-  $('gameStatus').textContent = summary ? `Підсумок: ${summary}` : 'Голосів немає';
+    $('gameStatus').textContent = `Голосує ${players[voteOrder[voteIdx]].nick}`; renderGame(); } else { finishVoting(); } } function finishVoting() { const entries = Object.entries(votesByTarget).sort((a, b) => b[1] - a[1]); const summary = entries.map(([i, c]) => `${players[i].nick}: ${c}`).join(', '); const topVal = entries.length ? entries[0][1] : 0; const tied = entries.filter(([, c]) => c === topVal).map(([i]) => Number(i)); $('gameStatus').textContent = summary ? `Підсумок: ${summary}` : 'Голосів немає';
   clearVoterUI();
   stage = 'idle';
   voteOrder = [];
@@ -1206,6 +1223,38 @@ function spinRoulette(pool) {
   }, 85);
 }
 
+function openCheckResult(idx) {
+  const r = roleById(players[idx].role);
+  const masked = statuses.lawyerHiddenIdx === idx;
+  const isMafia = !masked && r.team === 'mafia';
+  const msg = isMafia ? 'Вітаю! Це мафія' : 'Це мирний житель';
+  $('modalBox').innerHTML = `
+    <div class="modal-head">
+      <div class="modal-title">Перевірка</div>
+      <button class="modal-x" onclick="closeModal()">×</button>
+    </div>
+    <div class="check-msg">\${msg}</div>
+    <div class="actions">
+      <button class="primary-btn" onclick="closeModal()">ОК</button>
+    </div>
+  `;
+  $('modal').classList.remove('hidden');
+}
+
+function checkAutoWin() {
+  let mafiaAlive = 0, citizenAlive = 0;
+  players.forEach((p, i) => {
+    if (out.has(i)) return;
+    if (roleById(p.role).team === 'mafia') mafiaAlive++;
+    else citizenAlive++;
+  });
+  if (mafiaAlive === 0) {
+    setTimeout(() => confirmFinish('citizen'), 250);
+  } else if (mafiaAlive >= citizenAlive) {
+    setTimeout(() => confirmFinish('mafia'), 250);
+  }
+}
+
 function isProtected(idx, type) {
   if (type === 'Вбивство' && phase === 'ніч') {
     if (statuses.queenImmunityIdx === idx && day <= statuses.queenImmunityUntilDay) return 'імунітет Королеви';
@@ -1218,49 +1267,17 @@ function isProtected(idx, type) {
 
 function addEvent(type) {
   if (selected === null) return;
+  if (type === 'Перевірка') {
+    recordEvent(type, selected);
+    openCheckResult(selected);
+    return;
+  }
   pushUndoSnapshot();
   if (type === 'Вбивство' || type === 'Вибування') {
     const prot = isProtected(selected, type);
     if (prot) {
       recordEvent(`${type} заблоковано`, selected, ` (${prot})`);
-      $('gameStatus').textContent = `Захист: ${prot}`;
-      renderGame();
-      return;
-    }
-    out.add(selected);
-    if (players[selected]?.role === 'queen' && statuses.queenBonusVotes === 0) {
-      statuses.queenBonusVotes = 3;
-    }
-    if (players[selected]?.role === 'kat' && statuses.katTargetIdx !== null && !out.has(statuses.katTargetIdx)) {
-      out.add(statuses.katTargetIdx);
-      recordEvent('Вибування (Кат)', statuses.katTargetIdx);
-    }
-  }
-  recordEvent(type, selected);
-  renderGame();
-}
-function undo() {
-  const snap = undoStack.pop();
-  if (!snap) return;
-  out.clear();
-  snap.out.forEach(idx => out.add(idx));
-  statuses = snap.statuses;
-  votesByTarget = snap.votesByTarget;
-  phase = snap.phase;
-  day = snap.day;
-  $('log').innerHTML = snap.logHtml;
-  history.pop();
-  stage = 'idle';
-  clearVoterUI();
-  apiCall({ action: 'undo', gameId: GAME_ID });
-  saveSnapshot();
-  renderPhase();
-  renderGame();
-}
-function openFinish() { $('finishBox').classList.toggle('hidden'); }
-function confirmFinish(winner) {
-  const label = winner === 'citizen' ? 'Мирні' : 'Мафія';
-  if (!confirm(`Завершити гру? Переможець: ${label}.`)) return;
+      $('gameStatus').textContent = `Захист: ${prot}`; renderGame(); return; } out.add(selected); if (players[selected]?.role === 'queen' && statuses.queenBonusVotes === 0) { statuses.queenBonusVotes = 3; } if (players[selected]?.role === 'kat' && statuses.katTargetIdx !== null && !out.has(statuses.katTargetIdx)) { out.add(statuses.katTargetIdx); recordEvent('Вибування (Кат)', statuses.katTargetIdx); } } recordEvent(type, selected); renderGame(); if (type === 'Вбивство' \vert{}\vert{} type === 'Вибування') checkAutoWin(); } function undo() { const snap = undoStack.pop(); if (!snap) return; out.clear(); snap.out.forEach(idx => out.add(idx)); statuses = snap.statuses; votesByTarget = snap.votesByTarget; phase = snap.phase; day = snap.day; $('log').innerHTML = snap.logHtml; history.pop(); stage = 'idle'; clearVoterUI(); apiCall({ action: 'undo', gameId: GAME_ID }); saveSnapshot(); renderPhase(); renderGame(); } function openFinish() { $('finishBox').classList.toggle('hidden'); } function confirmFinish(winner) { const label = winner === 'citizen' ? 'Мирні' : 'Мафія'; if (!confirm(`Завершити гру? Переможець: ${label}.`)) return;
   finishGame(winner);
 }
 function finishGame(winner) {
@@ -1283,7 +1300,7 @@ function finishGame(winner) {
   });
   saveStore();
   eveningGames = loadEvening();
-  eveningGames.push({ gameId: GAME_ID, date, winner, points: pts });
+  eveningGames.push({ gameId: GAME_ID, date, winner, players: part, points: pts });
   saveEvening();
   apiCall({ action: 'saveGame', gameId: GAME_ID, date, eveningNum: eveningGames.length, winner, players: part, points: pts });
   localStorage.removeItem(activeGameKey());
@@ -1299,20 +1316,20 @@ function openProfile(nick) {
   const adj = bal.reduce((a, b) => a + Number(b.amount || 0), 0);
   $('modalBox').innerHTML = `
     <div class="modal-head">
-      <div class="modal-title">${esc(key)}</div>
+      <div class="modal-title">\${esc(key)}</div>
       <button class="modal-x" onclick="closeModal()">×</button>
     </div>
-    <div style="text-align:center;font-size:28px;color:var(--gold-hi);margin-bottom:8px;">${earned + adj}</div>
+    <div style="text-align:center;font-size:28px;color:var(--gold-hi);margin-bottom:8px;">\${earned + adj}</div>
     <div class="actions">
       <button class="ghost-btn" id="minus200Btn">−200</button>
       <div class="input-clear-wrap" style="width:112px;margin:0;">
         <input id="customBal" type="number" placeholder="Сума">
-        <button type="button" class="clear-btn" onclick="$('customBal').value=''">×</button>
+        <button type="button" class="clear-btn" onclick="\$('customBal').value=''">×</button>
       </div>
       <button class="primary-btn" id="customBalBtn">OK</button>
     </div>
     <div style="max-height:120px;overflow-y:auto;margin-top:8px;">
-      ${bal.slice(-5).reverse().map(b => `<div class="list-row"><span>${esc(b.date)} • ${esc(b.reason)}</span><b>${b.amount > 0 ? '+' : ''}${b.amount}</b></div>`).join('')}
+      \${bal.slice(-5).reverse().map(b => `<div class="list-row"><span>${esc(b.date)} • ${esc(b.reason)}</span><b>${b.amount > 0 ? '+' : ''}${b.amount}</b></div>`).join('')}
     </div>
   `;
   $('minus200Btn').onclick = () => adjBal(key, -200, 'роль');
@@ -1339,9 +1356,7 @@ function inSeason(dateStr) {
 async function openRatings(mode = 'season') {
   const stats = await apiCall({ action: 'getStats' });
   if (stats && stats.ok && Array.isArray(stats.points) && stats.points.length) {
-    store.points = mergeRowsByKey(store.points, stats.points, r => `${r.gameId}|${normNick(r.nick)}|${r.points}|${r.reason}`);
-    store.balance = mergeRowsByKey(store.balance, stats.balance || [], r => `${r.date}|${normNick(r.nick)}|${r.amount}|${r.reason}`);
-    store.history = mergeRowsByKey(store.history, stats.history || [], r => `${r.gameId}|${normNick(r.nick)}|${r.role}`);
+    store.points = mergeRowsByKey(store.points, stats.points, r => `\${r.gameId}|${normNick(r.nick)}\vert{}${r.points}|${r.reason}`); store.balance = mergeRowsByKey(store.balance, stats.balance \vert{}\vert{} [], r => `${r.date}|${normNick(r.nick)}\vert{}${r.amount}|${r.reason}`); store.history = mergeRowsByKey(store.history, stats.history \vert{}\vert{} [], r => `${r.gameId}|${normNick(r.nick)}\vert{}${r.role}`);
     saveStore();
   }
   const balMap = {};
@@ -1365,18 +1380,18 @@ async function openRatings(mode = 'season') {
       <button class="modal-x" onclick="closeModal()">×</button>
     </div>
     <div class="chips">
-      <button class="chip ${mode === 'season' ? 'active' : ''}" data-m="season">Сезон</button>
-      <button class="chip ${mode === 'all' ? 'active' : ''}" data-m="all">Увесь час</button>
+      <button class="chip \${mode === 'season' ? 'active' : ''}" data-m="season">Сезон</button>
+      <button class="chip \${mode === 'all' ? 'active' : ''}" data-m="all">Увесь час</button>
     </div>
-    ${rows.length ? `<div class="podium">${podiumOrder.map((item, idx) => item ? `
-      <div class="podium-card ${idx === 1 ? 'first' : ''}">
-        <div>#${placeLabels[idx]}</div>
-        <div><b>${esc(item[0])}</b></div>
-        <div>${item[1]}</div>
+    \${rows.length ? `<div class="podium">${podiumOrder.map((item, idx) => item ? `
+      <div class="podium-card \${idx === 1 ? 'first' : ''}">
+        <div>#\${placeLabels[idx]}</div>
+        <div><b>\${esc(item[0])}</b></div>
+        <div>\${item[1]}</div>
       </div>` : '<div></div>').join('')}</div>` : ''}
     <div class="list-row" style="color:var(--muted);"><span>Гравець</span><span>Рахунок / Баланс</span></div>
     <div style="max-height:42vh;overflow-y:auto;">
-      ${rows.length ? rows.map(([k, v], i) => `<div class="list-row rating-item" data-nick="${esc(k)}" style="cursor:pointer;"><span>${i + 1}. ${esc(k)}</span><b>${v} / ${balMap[k] ?? v}</b></div>`).join('') : '<div class="status">—</div>'}
+      \${rows.length ? rows.map(([k, v], i) => `<div class="list-row rating-item" data-nick="${esc(k)}" style="cursor:pointer;"><span>${i + 1}. ${esc(k)}</span><b>${v} / ${balMap[k] ?? v}</b></div>`).join('') : '<div class="status">—</div>'}
     </div>
   `;
   $('modalBox').querySelectorAll('.chip').forEach(b => { b.onclick = () => openRatings(b.dataset.m); });
@@ -1394,59 +1409,29 @@ function openEveningReport() {
     });
   });
   const ranked = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-  const text = [
-    `Підсумок вечора (${eveningGames.length} ігор):`,
-    ...ranked.map(([k, v], i) => `${i + 1}. ${k} — ${v}`)
+  const lastWinner = eveningGames.length
+    ? (eveningGames[eveningGames.length - 1].winner === 'mafia' ? 'Мафія' : 'Мирні')
+    : '—';
+  const top3 = ranked.slice(0, 3);
+  const podiumOrder = [top3[1], top3[0], top3[2]];
+  const placeLabels = ['2', '1', '3'];
+  const copyText = [
+    `Підсумок вечора (\${eveningGames.length} ігор, остання перемога: ${lastWinner}):`, ...ranked.map(([k, v], i) => `${i + 1}. ${k} —${v}`)
   ].join('\n');
+
   $('modalBox').innerHTML = `
     <div class="modal-head">
       <div class="modal-title">Підсумок вечора</div>
       <button class="modal-x" onclick="closeModal()">×</button>
     </div>
-    <textarea class="report-area" id="reportText">${esc(text)}</textarea>
-    <div class="modal-actions">
-      <button class="ghost-btn" id="resetEveningBtn">Новий вечір</button>
-      <button class="primary-btn" onclick="navigator.clipboard?.writeText($('reportText').value)">Копіювати</button>
+    <div class="winner-banner">Ігор: \${eveningGames.length} • Остання перемога: <b>${lastWinner}</b></div>${ranked.length ? `<div class="podium">${podiumOrder.map((item, idx) => item ? `
+      <div class="podium-card \${idx === 1 ? 'first' : ''}">
+        <div>#\${placeLabels[idx]}</div>
+        <div><b>\${esc(item[0])}</b></div>
+        <div>\${item[1]}</div>
+      </div>` : '<div></div>').join('')}</div>` : '<div class="status">Немає ігор за цю дату</div>'}
+    <div style="max-height:34vh;overflow-y:auto;">
+      \${ranked.map(([k, v], i) => `<div class="list-row"><span>${i + 1}. ${esc(k)}</span><b>${v}</b></div>`).join('')}
     </div>
-  `;
-  $('resetEveningBtn').onclick = () => {
-    if (!confirm('Очистити підсумок поточного вечора?')) return;
-    localStorage.removeItem(eveningKey());
-    eveningGames = [];
-    openEveningReport();
-  };
-  $('modal').classList.remove('hidden');
-}
-
-const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) {
-  tg.ready();
-  tg.expand();
-  const tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user;
-  if (tgUser && tgUser.id) {
-    $('tgBadge').innerHTML = SVG_ICONS.cloudOk;
-    $('tgBadge').title = `TG #${tgUser.id}`;
-  }
-}
-
-window.addEventListener('resize', () => {
-  if (!$('setupTableScreen').classList.contains('hidden')) {
-    setupSeats = buildTable($('setupTable'), i => { activeSeat = i; openModal(i); }).seats;
-    renderSetup();
-  }
-  if (!$('game').classList.contains('hidden')) {
-    const built = buildTable($('gameTable'), onSeatClick);
-    gameSeats = built.seats; gameDots = built.dots;
-    renderGame();
-  }
-});
-
-setCloudStatus('ok');
-updateResumeButton();
-if (localStorage.getItem('mk_token') && localStorage.getItem('mk_host')) {
-  $('nickLogin').value = localStorage.getItem('mk_host');
-  showMenu();
-}
-</script>
-</body>
-</html>
+    <div class="modal-actions">
+      <button class="ghost-btn" id="resetEveningBtn">Новий вечір</
