@@ -1,4 +1,4 @@
-html_code = r'''<!doctype html>
+<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
@@ -1455,9 +1455,3 @@ if (localStorage.getItem('mk_token') && localStorage.getItem('mk_host')) {
 </script>
 </body>
 </html>
-'''
-
-with open('index-v3.html', 'w', encoding='utf-8') as f:
-    f.write(html_code)
-
-print("Generated index-v3.html, bytes:", len(html_code.encode('utf-8')))
