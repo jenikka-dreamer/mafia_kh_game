@@ -1477,4 +1477,28 @@ function openEveningReport() {
     <div class="modal-head"><div class="modal-title">${t('eveningReport')}</div><button type="button" class="modal-x" onclick="closeModal()">×</button></div>
     <div class="winner-banner">${t('games')}: ${eveningGames.length} • ${t('lastWin')}: <b>${lastWinner}</b></div>
     ${ranked.length ? `<div class="podium">${podiumOrder.map((item, idx) => item ? `<div class="podium-card ${idx===1?'first':''}"><div>#${labels[idx]}</div><div><b>${esc(item[0])}</b></div><div>${item[1]}</div></div>` : '<div></div>').join('')}</div>` : `<div class="status">${t('noGames')}</div>`}
-    <div style="max-height:34vh;overflow-y:auto;">${ranked.map(([k, v], i) => `<div class="list-row"><span>${i+1}. ${esc(k
+    <div style="max-height:34vh;overflow-y:auto;">${ranked.map(([k, v], i) => `<div class="list-row"><span>${i+1}. ${esc(k)}</span><b>${v}</b></div>`).join('')}</div>
+    <div class="modal-actions">
+      <button type="button" class="ghost-btn" id="resetEveningBtn">${t('newEvening')}</button>
+      <button type="button" class="primary-btn" id="copyReportBtn">${t('copyReport')}</button>
+    </div>
+  `;
+  $('copyReportBtn').onclick = () => { navigator.clipboard?.writeText(copyText); $('copyReportBtn').textContent = t('copied'); setTimeout(() => { if ($('copyReportBtn')) $('copyReportBtn').textContent = t('copyReport'); }, 1200); };
+  $('resetEveningBtn').onclick = () => { if (!confirm(t('resetConfirm'))) return; storageDel(eveningKey()); eveningGames = []; openEveningReport(); };
+  $('modal').classList.remove('hidden');
+}
+
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+
+window.addEventListener('resize', () => {
+  if (!$('setupTableScreen').classList.contains('hidden')) { setupSeats = buildTable($('setupTable'), i => { activeSeat = i; openModal(i); }).seats; renderSetup(); }
+  if (!$('game').classList.contains('hidden')) { const built = buildTable($('gameTable'), onSeatClick); gameSeats = built.seats; gameDots = built.dots; renderGame(); }
+});
+
+setCloudStatus('ok');
+applyLang();
+showSplash();
+</script>
+</body>
+</html>
