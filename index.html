@@ -121,14 +121,42 @@
     border: 1px solid var(--gold); background: rgba(26,5,8,0.92);
     color: var(--text); font-size: 11px; letter-spacing: 0.7px; cursor: pointer;
     display: inline-flex; align-items: center; gap: 5px;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
   }
   .chip.active, .phase-btn:active, .ghost-btn:active { background: linear-gradient(180deg, #f7d77a, #c8901e); border-color: var(--gold-hi); color: var(--wine-deep); font-weight: 700; }
   .danger-btn { border-color: rgba(255,140,140,0.65); color: #ffb8b8; }
   .danger-btn:active { background: #7a1c1c; color: #fff; }
   .chips { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
-  .menu-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-  .menu-stack .primary-btn, .menu-stack .ghost-btn { width: 100%; justify-content: center; padding: 13px 16px; font-size: 13px; flex-direction: column; gap: 2px; }
+
+  /* ОБ'ЄМНІ КНОПКИ В РОЗДІЛІ «СТІЛ» */
+  .menu-stack { display: flex; flex-direction: column; gap: 11px; margin-top: 8px; }
+  .hub-btn {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--gold);
+    background: linear-gradient(180deg, rgba(72,16,25,0.96) 0%, rgba(28,6,10,0.98) 100%);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,240,184,0.22), inset 0 -2px 4px rgba(0,0,0,0.45);
+    color: var(--text);
+    font-size: 13px;
+    letter-spacing: 0.9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+  }
+  .hub-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .hub-btn:not(:disabled):active {
+    background: linear-gradient(180deg, #f7d77a, #c8901e);
+    border-color: var(--gold-hi);
+    color: var(--wine-deep);
+    font-weight: 700;
+    transform: translateY(1px);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.5), 0 0 12px rgba(231,184,79,0.4);
+  }
   .btn-sub { font-size: 10px; font-weight: 400; font-family: Georgia, serif; opacity: 0.85; letter-spacing: 0.3px; }
 
   /* КАРУСЕЛЬ КАРТ У ГОЛОВНОМУ МЕНЮ */
@@ -249,13 +277,20 @@
     box-shadow: 0 0 8px rgba(231,184,79,0.55);
   }
 
+  /* ТАЙМЕР ІЗ ЗОЛОТИМИ SVG-ІКОНКАМИ */
   .timer-bar {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    margin: 6px 0 4px; padding: 5px 8px; border-radius: 10px;
-    border: 1px solid rgba(231,184,79,0.35); background: rgba(26,5,8,0.72);
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    margin: 6px 0 4px; padding: 5px 10px; border-radius: 10px;
+    border: 1px solid rgba(231,184,79,0.38); background: rgba(26,5,8,0.78);
   }
-  .timer-val { min-width: 48px; text-align: center; font-size: 15px; font-weight: 700; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
-  .timer-bar button { padding: 4px 8px; font-size: 10px; border-radius: 7px; border: 1px solid rgba(231,184,79,0.6); background: #1a0508; cursor: pointer; }
+  .timer-val { min-width: 52px; text-align: center; font-size: 15px; font-weight: 700; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+  .timer-bar button {
+    height: 28px; min-width: 30px; padding: 0 8px; font-size: 10px; border-radius: 8px;
+    border: 1px solid rgba(231,184,79,0.65); background: linear-gradient(180deg, rgba(64,14,22,0.95), rgba(26,5,8,0.98));
+    color: var(--gold); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .timer-bar button:active { background: linear-gradient(180deg, #f7d77a, #c8901e); color: var(--wine-deep); }
+  .timer-bar button svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   .stepper { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 8px 0; }
   .stepper button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--gold); background: rgba(26,5,8,0.92); color: var(--gold-hi); font-size: 20px; cursor: pointer; }
@@ -306,7 +341,12 @@
   .primary-btn { padding: 10px 16px; border-radius: 10px; border: 1px solid var(--gold-hi); background: linear-gradient(180deg, #f7d77a, #c8901e); color: var(--wine-deep); font-weight: 700; font-size: 12px; letter-spacing: 0.8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
   .primary-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .events { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
-  .events button { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--gold); background: linear-gradient(180deg, rgba(58,10,18,0.95), rgba(26,5,8,0.95)); color: var(--text); font-size: 11px; cursor: pointer; }
+  .events button {
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--gold);
+    background: linear-gradient(180deg, rgba(58,10,18,0.95), rgba(26,5,8,0.95));
+    box-shadow: 0 3px 6px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,240,184,0.18);
+    color: var(--text); font-size: 11px; cursor: pointer;
+  }
   .events button:active, .events button.is-active { background: linear-gradient(180deg, #f7d77a, #c8901e); border-color: var(--gold-hi); color: var(--wine-deep); font-weight: 700; }
 
   .hud-strip { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; font-size: 11px; color: var(--gold-hi); }
@@ -349,8 +389,12 @@
   .check-msg { text-align: center; font-size: 18px; color: #ffffff; padding: 20px 10px; letter-spacing: 0.5px; }
   .roulette-box { text-align: center; padding: 14px 8px; }
   .roulette-pick { font-size: 22px; font-weight: 700; color: var(--gold-hi); padding: 14px; margin: 10px 0; border-radius: 12px; border: 1px solid var(--gold); background: rgba(26,5,8,0.9); }
-  .rule-item { padding: 7px 0; border-bottom: 0.5px solid rgba(231,184,79,0.2); font-family: Georgia, serif; font-size: 12px; line-height: 1.5; }
-  .rule-item b { color: var(--gold-hi); }
+
+  /* КОДЕКС */
+  .rule-card { border: 1px solid rgba(231,184,79,0.3); border-radius: 10px; padding: 9px 10px; margin-bottom: 8px; background: rgba(26,5,8,0.7); }
+  .rule-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .rule-head b { color: var(--gold-hi); font-size: 12px; }
+  .rule-text { font-family: Georgia, serif; font-size: 12px; line-height: 1.5; color: var(--text); white-space: pre-wrap; }
 </style>
 </head>
 <body>
@@ -415,27 +459,27 @@
       <div class="status" id="menuStatus"></div>
     </div>
 
-    <!-- ОКРЕМА СТОРІНКА «ГРА» / «СТІЛ» -->
+    <!-- РОЗДІЛ «СТІЛ» (ОБ'ЄМНІ КНОПКИ) -->
     <div id="gameHub" class="hidden">
       <div class="top">
         <button type="button" class="round-btn" aria-label="back" onclick="showMenu()">
           <svg viewBox="0 0 24 16"><path d="M22 8H3M8 2L2 8l6 6"/></svg>
         </button>
-        <div class="day" data-i18n="gameHub">ГРА</div>
+        <div class="day" data-i18n="tableHub">СТІЛ</div>
         <div class="top-right"></div>
       </div>
       <div class="menu-stack">
-        <button type="button" class="ghost-btn" onclick="openSetupDate()" data-i18n="startGame">Почати гру</button>
-        <button type="button" class="ghost-btn" id="resumeBtn" onclick="resumeGame()" disabled>
+        <button type="button" class="hub-btn" onclick="openSetupDate()" data-i18n="startGame">Почати гру</button>
+        <button type="button" class="hub-btn" id="resumeBtn" onclick="resumeGame()" disabled>
           <span data-i18n="resumeGame">Продовжити гру</span>
           <span class="btn-sub" id="resumeMeta"></span>
         </button>
-        <button type="button" class="ghost-btn" onclick="openPlanGameModal()">
+        <button type="button" class="hub-btn" onclick="openPlanGameModal()">
           <span data-i18n="planGame">Запланувати гру</span>
           <span class="btn-sub" id="planMeta"></span>
         </button>
-        <button type="button" class="ghost-btn" onclick="openEveningReport()" data-i18n="eveningReport">Підсумок вечора</button>
-        <button type="button" class="ghost-btn" onclick="openRulesModal()" data-i18n="rulesTitle">Правила / Шпаргалка</button>
+        <button type="button" class="hub-btn" onclick="openEveningReport()" data-i18n="eveningReport">Підсумок вечора</button>
+        <button type="button" class="hub-btn" onclick="openCodexModal('rules')" data-i18n="codexTitle">Кодекс</button>
       </div>
     </div>
 
@@ -500,7 +544,7 @@
         </button>
         <div class="day" data-i18n="step3">КРОК 3 · СТІЛ</div>
         <div class="top-right">
-          <button type="button" class="round-btn" onclick="openPlayers('season')" title="Гравці">
+          <button type="button" class="round-btn" onclick="openPlayers('season')" title="Досьє">
             <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </button>
         </div>
@@ -516,7 +560,7 @@
       </div>
     </div>
 
-    <!-- СТІЛ ГРИ -->
+    <!-- СТІЛ ГРИ (без іконки нотаток) -->
     <div id="game" class="hidden">
       <div class="top">
         <button type="button" class="round-btn" aria-label="menu" onclick="confirmLeaveGame()">
@@ -524,10 +568,7 @@
         </button>
         <div class="day" id="phaseLabel">ДЕНЬ 1</div>
         <div class="top-right">
-          <button type="button" class="round-btn" title="Нотатки" aria-label="notes" onclick="openNotesModal()">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-          </button>
-          <button type="button" class="round-btn" title="Гравці" aria-label="players" onclick="openPlayers('season')">
+          <button type="button" class="round-btn" title="Досьє" aria-label="dossier" onclick="openPlayers('season')">
             <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </button>
           <button type="button" class="round-btn" title="Підсумок вечора" aria-label="stats" onclick="openEveningReport()">
@@ -547,13 +588,15 @@
         </button>
       </div>
 
-      <!-- ТАЙМЕР -->
+      <!-- ТАЙМЕР З ЗОЛОТИМИ SVG-ІКОНКАМИ -->
       <div class="timer-bar">
         <button type="button" onclick="setTimer(30)">30с</button>
         <button type="button" onclick="setTimer(60)">60с</button>
         <span class="timer-val" id="timerDisplay">01:00</span>
-        <button type="button" id="timerToggleBtn" onclick="toggleTimer()">▶</button>
-        <button type="button" onclick="resetTimer()">↺</button>
+        <button type="button" id="timerToggleBtn" aria-label="play/pause" onclick="toggleTimer()"></button>
+        <button type="button" aria-label="reset" onclick="resetTimer()">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
       </div>
 
       <div class="hud-strip" id="hudStrip"></div>
@@ -594,12 +637,14 @@ const I18N = {
     loginTitle: 'ВХІД', hostNick: 'нік ведучої', accessCode: 'код доступу', loginSubmit: 'Увійти',
     enterNick: 'Введіть нік', enterCode: 'Введіть код доступу', loggingIn: 'Вхід...', badAuth: 'Невірний нік або код',
     hostDefault: 'ведуча',
-    gameHub: 'Гра', gameHubSub: 'Нова, продовжити, план, підсумок',
-    planGame: 'Запланувати гру', planSaved: 'План збережено', loadPlan: 'Перенести за стіл', clearPlan: 'Очистити план',
+    tableHub: 'Стіл', dossierTitle: 'Досьє', codexTitle: 'Кодекс', notesTitle: 'Нотатки',
+    tabRules: 'Правила', tabCheats: 'Шпаргалки', addEntry: '+ Додати',
+    entryTitle: 'Заголовок', entryText: 'Текст', deleteConfirm: 'Видалити цей запис?',
+    planGame: 'Запланувати гру', loadPlan: 'Перенести за стіл', clearPlan: 'Очистити план',
     planHint: 'Ніки (по одному в рядок або через кому)',
-    rulesTitle: 'Правила / Шпаргалка', notesTitle: 'Нотатки ведучої', notesPlaceholder: 'Хто кого перевірив, кого лікували...',
-    startGame: 'Почати гру', resumeGame: 'Продовжити гру', players: 'Гравці',
-    searchPlayer: 'Пошук гравця...', ratingPlace: 'Місце в рейтингу', gamePoints: 'За ігри',
+    notesPlaceholder: 'Нотатки ведучої до гри...', playerNoteLbl: 'Нотатка про гравця',
+    startGame: 'Почати гру', resumeGame: 'Продовжити гру',
+    searchPlayer: 'Пошук у досьє...', ratingPlace: 'Місце в рейтингу', gamePoints: 'За ігри',
     balanceLbl: 'Баланс', editNick: 'Редагувати', roleLbl: 'Роль', foulsLbl: 'Фоли',
     clearHistory: 'Очистити історію',
     clearAllConfirm: 'Очистити всю локальну історію ігор, рейтингів і балансів на цьому пристрої?',
@@ -635,12 +680,14 @@ const I18N = {
     loginTitle: 'ВХОД', hostNick: 'ник ведущей', accessCode: 'код доступа', loginSubmit: 'Войти',
     enterNick: 'Введите ник', enterCode: 'Введите код доступа', loggingIn: 'Вход...', badAuth: 'Неверный ник или код',
     hostDefault: 'ведущая',
-    gameHub: 'Игра', gameHubSub: 'Новая, продолжить, план, итог',
-    planGame: 'Запланировать игру', planSaved: 'План сохранён', loadPlan: 'Перенести за стол', clearPlan: 'Очистить план',
+    tableHub: 'Стол', dossierTitle: 'Досье', codexTitle: 'Кодекс', notesTitle: 'Заметки',
+    tabRules: 'Правила', tabCheats: 'Шпаргалки', addEntry: '+ Добавить',
+    entryTitle: 'Заголовок', entryText: 'Текст', deleteConfirm: 'Удалить эту запись?',
+    planGame: 'Запланировать игру', loadPlan: 'Перенести за стол', clearPlan: 'Очистить план',
     planHint: 'Ники (по одному в строку или через запятую)',
-    rulesTitle: 'Правила / Шпаргалка', notesTitle: 'Заметки ведущей', notesPlaceholder: 'Кто кого проверил, кого лечили...',
-    startGame: 'Начать игру', resumeGame: 'Продолжить игру', players: 'Игроки',
-    searchPlayer: 'Поиск игрока...', ratingPlace: 'Место в рейтинге', gamePoints: 'За игры',
+    notesPlaceholder: 'Заметки ведущей к игре...', playerNoteLbl: 'Заметка об игроке',
+    startGame: 'Начать игру', resumeGame: 'Продолжить игру',
+    searchPlayer: 'Поиск в досье...', ratingPlace: 'Место в рейтинге', gamePoints: 'За игры',
     balanceLbl: 'Баланс', editNick: 'Редактировать', roleLbl: 'Роль', foulsLbl: 'Фолы',
     clearHistory: 'Очистить историю',
     clearAllConfirm: 'Очистить всю локальную историю игр, рейтингов и балансов на этом устройстве?',
@@ -655,7 +702,7 @@ const I18N = {
     evKill: 'Убийство', evCheck: 'Проверка', evVote: 'Голосование', noVote: 'Без голоса',
     evRoulette: 'Рулетка', evElim: 'Выбывание', evUndo: 'Отменить', evFinish: 'Завершить',
     citizens: 'Мирные', mafia: 'Мафия', checkMafia: 'Поздравляю! Это мафия', checkCitizen: 'Это мирный житель',
-    save: 'Сохранить', close: 'Закрити', player: 'Игрок', nickPlaceholder: 'Ник',
+    save: 'Сохранить', close: 'Закрыть', player: 'Игрок', nickPlaceholder: 'Ник',
     resumed: 'Игра восстановлена', resumeErr: 'Не удалось восстановить игру',
     leaveConfirm: 'Вернуться в меню? Текущая игра сохранится для продолжения.',
     finishConfirm: 'Завершить игру? Победитель: ',
@@ -689,8 +736,18 @@ const ROLES = [
   { id: 'lawyer',  team: 'mafia',   img: 'img/lawyer.png' }
 ];
 
+const DEFAULT_CODEX = [
+  { id: 'r1', cat: 'rules', title: 'Бали за гру', text: '+5 за перемогу команди, +10 за виживання до фіналу.' },
+  { id: 'r2', cat: 'rules', title: 'Адвокат', text: 'При перевірці Шерифа замаскований гравець показується як мирний до кінця ночі.' },
+  { id: 'c1', cat: 'cheats', title: 'Порядок ночі', text: 'Мафія/Дон → Адвокат → Шериф → Лікар → Королева / Фенікс → Суддя / Кат.' },
+  { id: 'c2', cat: 'cheats', title: 'Королева, Фенікс, Кат', text: 'Королева дає імунітет від нічного вбивства на 2 дні (+3 голоси після вибування). Фенікс захищає від денного вибування. Кат при вибуванні забирає обрану ціль.' }
+];
+
 const SVG_ICONS = {
   pencil: '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  trash:  '<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+  play:   '<svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+  pause:  '<svg viewBox="0 0 24 24"><line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/></svg>',
   mask:   '<svg viewBox="0 0 24 24"><path d="M4 6h16v6c0 4-3.5 7-8 7s-8-3-8-7V6z"/><circle cx="9" cy="11" r="1.2"/><circle cx="15" cy="11" r="1.2"/></svg>',
   crown:  '<svg viewBox="0 0 24 24"><path d="M3 18l2-10 5 5 2-7 2 7 5-5 2 10H3z"/></svg>',
   flame:  '<svg viewBox="0 0 24 24"><path d="M12 3c2.5 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.2-4.3 2.5-5.5.2 2 1.2 3 2.5 3V3z"/></svg>',
@@ -722,15 +779,24 @@ function applyLang() {
   $('presetHint').textContent = N >= 16 ? t('denseTable') : t('oneTable');
   if (!$('menu').classList.contains('hidden')) $('hostTitle').textContent = storageGet('mk_host') || t('hostDefault');
   if (!$('setupTableScreen').classList.contains('hidden')) renderSetup();
-  if (!$('game').classList.contains('hidden')) { renderPhase(); renderGame(); }
+  if (!$('game').classList.contains('hidden')) { renderPhase(); renderGame(); renderTimer(); }
 }
 function setLang(next) { lang = next === 'ru' ? 'ru' : 'uk'; storageSet('mk_lang', lang); applyLang(); }
 
 function getHostKey() { return normNick(storageGet('mk_host') || 'local') || 'local'; }
 function loadStore() {
   const key = 'mk_store_' + getHostKey();
-  try { return Object.assign({ points: [], balance: [], history: [], rules: [] }, JSON.parse(storageGet(key) || '{}')); }
-  catch (e) { return { points: [], balance: [], history: [], rules: [] }; }
+  try {
+    const parsed = JSON.parse(storageGet(key) || '{}');
+    return {
+      points: parsed.points || [],
+      balance: parsed.balance || [],
+      history: parsed.history || [],
+      rules: Array.isArray(parsed.rules) && parsed.rules.length ? parsed.rules : DEFAULT_CODEX.map(x => Object.assign({}, x))
+    };
+  } catch (e) {
+    return { points: [], balance: [], history: [], rules: DEFAULT_CODEX.map(x => Object.assign({}, x)) };
+  }
 }
 let store = loadStore();
 function saveStore() { storageSet('mk_store_' + getHostKey(), JSON.stringify(store)); }
@@ -770,7 +836,7 @@ async function apiCall(payload) {
 }
 
 let N = 15;
-let players = Array.from({ length: N }, (_, i) => ({ seat: i + 1, nick: '', role: 'citizen', fouls: 0 }));
+let players = Array.from({ length: N }, (_, i) => ({ seat: i + 1, nick: '', role: 'citizen', fouls: 0, note: '' }));
 let activeSeat = 0;
 let GAME_ID = 'g_' + Date.now();
 const history = [], out = new Set();
@@ -786,7 +852,7 @@ let statuses = {
   queenImmunityIdx: null, queenBonusVotes: 0, phoenixImmunityIdx: null, katTargetIdx: null
 };
 
-/* ТАЙМЕР */
+/* ТАЙМЕР З SVG-ІКОНКАМИ */
 let timerSec = 60, timerLeft = 60, timerInt = null;
 function fmtTime(s) {
   const m = Math.floor(s / 60), r = s % 60;
@@ -794,7 +860,7 @@ function fmtTime(s) {
 }
 function renderTimer() {
   if ($('timerDisplay')) $('timerDisplay').textContent = fmtTime(Math.max(0, timerLeft));
-  if ($('timerToggleBtn')) $('timerToggleBtn').textContent = timerInt ? '⏸' : '▶';
+  if ($('timerToggleBtn')) $('timerToggleBtn').innerHTML = timerInt ? SVG_ICONS.pause : SVG_ICONS.play;
 }
 function setTimer(sec) {
   if (timerInt) { clearInterval(timerInt); timerInt = null; }
@@ -918,28 +984,76 @@ function savePlanGame(loadNow) {
   storageSet(planGameKey(), JSON.stringify({ date, count, nicks }));
   updateHubMeta();
   if (loadNow) {
-    $('gameDate').value = date;
-    N = count;
-    players = Array.from({ length: N }, (_, i) => ({ seat: i + 1, nick: nicks[i] || '', role: 'citizen', fouls: 0 }));
-    closeModal();
-    openSetupTable();
-  } else {
-    closeModal();
-  }
+    $('gameDate').value = date; N = count;
+    players = Array.from({ length: N }, (_, i) => ({ seat: i + 1, nick: nicks[i] || '', role: 'citizen', fouls: 0, note: '' }));
+    closeModal(); openSetupTable();
+  } else { closeModal(); }
 }
 
-/* ПРАВИЛА / ШПАРГАЛКА */
-function openRulesModal() {
+/* КОДЕКС: 2 ВКЛАДКИ (ПРАВИЛА / ШПАРГАЛКИ) + ДОДАВАННЯ / РЕДАГУВАННЯ / ВИДАЛЕННЯ */
+let codexCat = 'rules';
+function openCodexModal(cat = codexCat) {
+  codexCat = cat === 'cheats' ? 'cheats' : 'rules';
+  const items = (store.rules || []).filter(r => r.cat === codexCat);
   $('modalBox').innerHTML = `
-    <div class="modal-head"><div class="modal-title">${t('rulesTitle')}</div><button type="button" class="modal-x" onclick="closeModal()">×</button></div>
-    <div class="rule-item"><b>Порядок ночі:</b> Мафія/Дон → Адвокат (ховає від перевірки) → Шериф (перевіряє) → Лікар (рятує) → Королева / Фенікс (захист) → Суддя / Кат.</div>
-    <div class="rule-item"><b>Адвокат:</b> при перевірці Шерифа замаскований гравець показується як мирний до кінця ночі.</div>
-    <div class="rule-item"><b>Королева:</b> дає імунітет від нічного вбивства на 2 дні; після її вибування може передати +3 голоси.</div>
-    <div class="rule-item"><b>Фенікс:</b> має імунітет від денного вибування у фазі, коли його активовано.</div>
-    <div class="rule-item"><b>Кат:</b> якщо вибуває сам — забирає з собою обрану ціль.</div>
-    <div class="rule-item"><b>Бали:</b> +5 за перемогу команди, +10 за виживання до фіналу.</div>
-    <div class="modal-actions"><button type="button" class="primary-btn" onclick="closeModal()">${t('close')}</button></div>`;
+    <div class="modal-head"><div class="modal-title">${t('codexTitle')}</div><button type="button" class="modal-x" onclick="closeModal()">×</button></div>
+    <div class="chips">
+      <button type="button" class="chip ${codexCat==='rules'?'active':''}" onclick="openCodexModal('rules')">${t('tabRules')}</button>
+      <button type="button" class="chip ${codexCat==='cheats'?'active':''}" onclick="openCodexModal('cheats')">${t('tabCheats')}</button>
+    </div>
+    <div style="max-height:42vh;overflow-y:auto;">
+      ${items.length ? items.map(it => `
+        <div class="rule-card">
+          <div class="rule-head">
+            <b>${esc(it.title)}</b>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="icon-btn" style="width:26px;height:26px;" onclick="editCodexItem('${esc(it.id)}')">${SVG_ICONS.pencil}</button>
+              <button type="button" class="icon-btn" style="width:26px;height:26px;border-color:rgba(255,140,140,0.65);color:#ffb8b8;" onclick="deleteCodexItem('${esc(it.id)}')">${SVG_ICONS.trash}</button>
+            </div>
+          </div>
+          <div class="rule-text">${esc(it.text)}</div>
+        </div>`).join('') : '<div class="status">—</div>'}
+    </div>
+    <div class="modal-actions" style="justify-content:space-between;">
+      <button type="button" class="ghost-btn" onclick="editCodexItem(null)">${t('addEntry')}</button>
+      <button type="button" class="primary-btn" onclick="closeModal()">${t('close')}</button>
+    </div>`;
   $('modal').classList.remove('hidden');
+}
+function editCodexItem(id) {
+  const existing = id ? (store.rules || []).find(r => r.id === id) : null;
+  $('modalBox').innerHTML = `
+    <div class="modal-head">
+      <button type="button" class="round-btn" style="width:30px;height:30px;" onclick="openCodexModal('${codexCat}')" aria-label="back"><svg viewBox="0 0 24 16"><path d="M22 8H3M8 2L2 8l6 6"/></svg></button>
+      <div class="modal-title">${t('codexTitle')}</div>
+      <button type="button" class="modal-x" onclick="closeModal()">×</button>
+    </div>
+    <div class="field-lbl">${t('entryTitle')}<input id="cxTitle" value="${esc(existing ? existing.title : '')}"></div>
+    <div class="field-lbl">${t('entryText')}<textarea id="cxText" rows="5">${esc(existing ? existing.text : '')}</textarea></div>
+    <div class="modal-actions">
+      <button type="button" class="primary-btn" onclick="saveCodexItem(${id ? `'${esc(id)}'` : 'null'})">${t('save')}</button>
+    </div>`;
+  $('modal').classList.remove('hidden');
+}
+function saveCodexItem(id) {
+  const title = $('cxTitle').value.trim();
+  const text = $('cxText').value.trim();
+  if (!title && !text) return;
+  if (!Array.isArray(store.rules)) store.rules = [];
+  if (id) {
+    const it = store.rules.find(r => r.id === id);
+    if (it) { it.title = title || '—'; it.text = text; }
+  } else {
+    store.rules.push({ id: 'cx_' + Date.now(), cat: codexCat, title: title || '—', text });
+  }
+  saveStore();
+  openCodexModal(codexCat);
+}
+function deleteCodexItem(id) {
+  if (!confirm(t('deleteConfirm'))) return;
+  store.rules = (store.rules || []).filter(r => r.id !== id);
+  saveStore();
+  openCodexModal(codexCat);
 }
 
 /* НОТАТКИ ВЕДУЧОЇ */
@@ -968,7 +1082,7 @@ function useSameRoster() {
   try {
     const saved = JSON.parse(storageGet(lastRosterKey()) || '[]');
     if (Array.isArray(saved) && saved.length >= MIN_PLAYERS) {
-      players = saved.slice(0, MAX_PLAYERS).map((p, i) => ({ seat: i + 1, nick: normNick(p.nick), role: p.role || 'citizen', fouls: 0 }));
+      players = saved.slice(0, MAX_PLAYERS).map((p, i) => ({ seat: i + 1, nick: normNick(p.nick), role: p.role || 'citizen', fouls: 0, note: '' }));
       N = players.length; openSetupTable();
     }
   } catch (e) {}
@@ -996,7 +1110,7 @@ function resumeGame() {
     const snap = JSON.parse(raw);
     GAME_ID = snap.gameId || ('g_' + Date.now());
     if (snap.date) $('gameDate').value = snap.date;
-    players = Array.isArray(snap.players) && snap.players.length ? snap.players.map(p => Object.assign({ fouls: 0 }, p)) : players;
+    players = Array.isArray(snap.players) && snap.players.length ? snap.players.map(p => Object.assign({ fouls: 0, note: '' }, p)) : players;
     N = players.length; gameNotes = snap.notes || '';
     out.clear(); (snap.out || []).forEach(idx => out.add(idx));
     statuses = Object.assign({ lawyerHiddenIdx: null, queenImmunityStartDay: null, queenImmunityUntilDay: 0, queenImmunityIdx: null, queenBonusVotes: 0, phoenixImmunityIdx: null, katTargetIdx: null }, snap.statuses || {});
@@ -1058,7 +1172,7 @@ function setCount(val) {
 }
 function changeCount(d) { setCount(N + d); }
 function buildSetup() {
-  while (players.length < N) players.push({ seat: players.length + 1, nick: '', role: 'citizen', fouls: 0 });
+  while (players.length < N) players.push({ seat: players.length + 1, nick: '', role: 'citizen', fouls: 0, note: '' });
   players.length = N;
   setupSeats = buildTable($('setupTable'), i => { activeSeat = i; openModal(i); }).seats;
   renderSetup();
@@ -1078,14 +1192,14 @@ function renderSetup() {
   $('setupStatus').textContent = filled === N ? t('readyStart') : t('tapSeat');
 }
 
-/* КАРТКА ГРАВЦЯ ЗІ СТОЛУ (чернетка + фоли + підтвердження) */
+/* КАРТКА ГРАВЦЯ ЗІ СТОЛУ (з нотаткою; без зайвого підтвердження при розсадці) */
 let modalSeat = null, seatDraft = null;
 function openModal(i, keepDraft = false) {
   modalSeat = i;
   const p = players[i];
   const key = normNick(p.nick);
   if (!keepDraft || !seatDraft || seatDraft.seat !== i) {
-    seatDraft = { seat: i, nick: p.nick || '', role: p.role || 'citizen', fouls: Number(p.fouls || 0), balDelta: 0, balReason: '' };
+    seatDraft = { seat: i, nick: p.nick || '', role: p.role || 'citizen', fouls: Number(p.fouls || 0), note: p.note || '', balDelta: 0, balReason: '' };
   }
   const curRole = roleById(seatDraft.role);
   const rows = computePlayersData(lastPlayersMode);
@@ -1095,7 +1209,7 @@ function openModal(i, keepDraft = false) {
   const adj = key ? store.balance.filter(x => normNick(x.nick) === key).reduce((a, b) => a + Number(b.amount || 0), 0) : 0;
   const baseBalance = ratingAll + adj;
   const previewBalance = baseBalance + seatDraft.balDelta;
-  const hasChanges = (normNick(seatDraft.nick) !== key) || (seatDraft.role !== (p.role || 'citizen')) || (seatDraft.fouls !== Number(p.fouls || 0)) || (seatDraft.balDelta !== 0);
+  const hasChanges = (normNick(seatDraft.nick) !== key) || (seatDraft.role !== (p.role || 'citizen')) || (seatDraft.fouls !== Number(p.fouls || 0)) || (seatDraft.note !== (p.note || '')) || (seatDraft.balDelta !== 0);
 
   $('modalBox').innerHTML = `
     <div class="modal-head">
@@ -1120,6 +1234,7 @@ function openModal(i, keepDraft = false) {
         <button type="button" class="ghost-btn" id="foulIncBtn">+</button>
       </div>
     </div>
+    <div class="field-lbl">${t('playerNoteLbl')}<textarea id="seatNoteInp" rows="2" placeholder="${t('playerNoteLbl')}...">${esc(seatDraft.note)}</textarea></div>
     ${key ? `
       <div class="stat-pair" style="margin-top:4px;">
         <div class="stat-card"><div class="st-lbl">${t('ratingPlace')}</div><div class="st-val">${rank}</div><div class="st-sub">${t('gamePoints')}: ${ratingAll}</div></div>
@@ -1147,6 +1262,7 @@ function openModal(i, keepDraft = false) {
   $('clearNickBtn').onclick = () => { inp.value = ''; seatDraft.nick = ''; inp.focus(); };
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveSeat(); } });
   $('roleSelect').addEventListener('change', () => { seatDraft.role = $('roleSelect').value; $('rolePrevImg').src = roleById(seatDraft.role).img; });
+  $('seatNoteInp').addEventListener('input', () => { seatDraft.note = $('seatNoteInp').value; });
   $('foulDecBtn').onclick = () => { seatDraft.fouls = Math.max(0, seatDraft.fouls - 1); openModal(i, true); };
   $('foulIncBtn').onclick = () => { seatDraft.fouls = Math.min(5, seatDraft.fouls + 1); openModal(i, true); };
   if (key) {
@@ -1160,18 +1276,15 @@ function openModal(i, keepDraft = false) {
 function closeModal() { $('modal').classList.add('hidden'); }
 function saveSeat() {
   const n = normNick($('nickInput').value); if (!n) return;
-  const oldP = players[modalSeat], oldKey = normNick(oldP.nick);
+  const oldP = players[modalSeat];
   const nextRole = $('roleSelect').value || 'citizen';
   const nextFouls = seatDraft ? seatDraft.fouls : Number(oldP.fouls || 0);
+  const nextNote = seatDraft ? seatDraft.note : (oldP.note || '');
   const delta = seatDraft ? seatDraft.balDelta : 0;
   const reason = (seatDraft && seatDraft.balReason.trim()) || (delta < 0 ? 'списання' : 'бонус');
-  const summary = [];
-  if (oldKey && oldKey !== n) summary.push(`нік: ${oldKey} → ${n}`);
-  if (oldP.role !== nextRole) summary.push(`роль: ${roleById(oldP.role).name} → ${roleById(nextRole).name}`);
-  if (Number(oldP.fouls || 0) !== nextFouls) summary.push(`фоли: ${oldP.fouls || 0} → ${nextFouls}`);
-  if (delta !== 0) summary.push(`баланс: ${delta > 0 ? '+' : ''}${delta} (${reason})`);
-  if (summary.length && !confirm(`Зберегти зміни?\n${summary.join('\n')}`)) return;
-  oldP.nick = n; oldP.role = nextRole; oldP.fouls = nextFouls;
+
+  /* Без підтвердження при розсадці за столом! */
+  oldP.nick = n; oldP.role = nextRole; oldP.fouls = nextFouls; oldP.note = nextNote;
   if (delta !== 0) {
     const date = new Date().toISOString().slice(0, 10);
     store.balance.push({ nick: n, key: n, date, amount: delta, reason });
@@ -1185,7 +1298,7 @@ function saveSeat() {
 let gameSeats = [], gameDots = [];
 function startGame() {
   if (!players.every(p => normNick(p.nick))) return;
-  players.forEach(p => { p.nick = normNick(p.nick); p.fouls = 0; });
+  players.forEach(p => { p.nick = normNick(p.nick); p.fouls = 0; p.note = p.note || ''; });
   storageSet(lastRosterKey(), JSON.stringify(players));
   GAME_ID = 'g_' + Date.now(); gameNotes = '';
   out.clear(); history.length = 0; undoStack.length = 0; selected = null; stage = 'idle'; votesByTarget = {}; phase = 'день'; day = 1;
@@ -1329,7 +1442,7 @@ function computePlayersData(mode = 'season') {
 }
 function clearAllLocalHistory() {
   if (!confirm(t('clearAllConfirm'))) return;
-  store = { points: [], balance: [], history: [], rules: [] }; saveStore();
+  store.points = []; store.balance = []; store.history = []; saveStore();
   storageDel(eveningKey()); eveningGames = []; storageDel(activeGameKey()); storageDel(lastRosterKey());
   updateHubMeta(); lastPlayersQuery = ''; if ($('playerSearch')) $('playerSearch').value = '';
   renderPlayersList(); if ($('playersStatus')) $('playersStatus').textContent = t('historyCleared');
@@ -1349,7 +1462,7 @@ function renderPlayersList() {
 async function openPlayers(mode = 'season') {
   lastPlayersMode = mode;
   $('modalBox').innerHTML = `
-    <div class="modal-head"><div class="modal-title">${t('players')}</div><button type="button" class="modal-x" onclick="closeModal()">×</button></div>
+    <div class="modal-head"><div class="modal-title">${t('dossierTitle')}</div><button type="button" class="modal-x" onclick="closeModal()">×</button></div>
     <div class="chips"><button type="button" class="chip ${mode==='season'?'active':''}" data-m="season">${t('season')}</button><button type="button" class="chip ${mode==='all'?'active':''}" data-m="all">${t('allTime')}</button></div>
     <div class="input-clear-wrap"><input id="playerSearch" placeholder="${t('searchPlayer')}" value="${esc(lastPlayersQuery)}"><button type="button" class="clear-btn" id="clearSearchBtn">×</button></div>
     <div class="podium" id="playersPodium"></div>
@@ -1370,6 +1483,7 @@ async function openPlayers(mode = 'season') {
   }
 }
 
+/* КАРТКА В ДОСЬЄ (з підтвердженням змін!) */
 let cardDraft = null;
 function openPlayerCard(nick, keepDraft = false) {
   const key = normNick(nick); if (!key) return;
@@ -1447,7 +1561,7 @@ function openEveningReport() {
 const MENU_CARDS = [
   { id: 'table',   suit: '♠', title: 'Стіл',    sub: 'Почати, продовжити, план, підсумок', action: () => openGameHub() },
   { id: 'dossier', suit: '♦', title: 'Досьє',   sub: 'Рейтинг, баланс, історія',           action: () => openPlayers('season') },
-  { id: 'codex',   suit: '♣', title: 'Кодекс',  sub: 'Правила, шпаргалки, порядок ночі',   action: () => openRulesModal() },
+  { id: 'codex',   suit: '♣', title: 'Кодекс',  sub: 'Правила, шпаргалки, порядок ночі',   action: () => openCodexModal('rules') },
   { id: 'notes',   suit: '♥', title: 'Нотатки', sub: 'Нотатки ведучої до гри',             action: () => openNotesModal() }
 ];
 let menuCardIdx = 0;
@@ -1511,6 +1625,7 @@ window.addEventListener('resize', () => {
   if (!$('game').classList.contains('hidden')) { const built = buildTable($('gameTable'), onSeatClick); gameSeats = built.seats; gameDots = built.dots; renderGame(); }
 });
 applyLang();
+renderTimer();
 showSplash();
 </script>
 </body>
