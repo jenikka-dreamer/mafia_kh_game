@@ -251,6 +251,14 @@
     color: var(--wine-deep);
     font-weight: 700;
   }
+  .danger-btn {
+    border-color: rgba(255,140,140,0.65);
+    color: #ffb8b8;
+  }
+  .danger-btn:active {
+    background: #7a1c1c;
+    color: #fff;
+  }
   .chips { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
   .menu-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
   .menu-stack .primary-btn, .menu-stack .ghost-btn { width: 100%; justify-content: center; padding: 13px 16px; font-size: 13px; }
@@ -297,7 +305,6 @@
     pointer-events: none;
   }
 
-  /* Однаковий розмір кружечків для всіх столів */
   .seat {
     position: absolute;
     width: 58px; height: 68px;
@@ -432,7 +439,7 @@
   }
   .role-item img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); }
   .role-item.chosen { border-color: #ffffff; background: #3a0f17; }
-  .modal-actions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; margin-top: 8px; }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; margin-top: 10px; }
 
   .setup-row { display: flex; gap: 10px; margin: 6px 0; min-width: 0; }
   .field-lbl { flex: 1; min-width: 0; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
@@ -462,6 +469,7 @@
   }
   .stat-card .st-lbl { font-size: 10px; color: var(--muted); letter-spacing: 1px; margin-bottom: 4px; }
   .stat-card .st-val { font-size: 22px; color: var(--gold-hi); font-weight: 700; }
+  .stat-card .st-sub { font-size: 10px; color: var(--muted); margin-top: 2px; font-family: Georgia, serif; }
   .podium {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
     margin: 8px 0 10px; text-align: center;
@@ -697,9 +705,14 @@ const I18N = {
     resumeGame: 'Продовжити гру',
     players: 'Гравці',
     searchPlayer: 'Пошук гравця...',
-    ratingLbl: 'Рейтинг',
+    ratingPlace: 'Місце в рейтингу',
+    gamePoints: 'За ігри',
     balanceLbl: 'Баланс',
-    editNick: 'Редагувати нік',
+    editNick: 'Редагувати',
+    clearHistory: 'Очистити історію',
+    clearAllConfirm: 'Очистити всю локальну історію ігор, рейтингів і балансів на цьому пристрої?',
+    clearPlayerConfirm: 'Очистити історію балансу для гравця ',
+    historyCleared: 'Історію очищено',
     balReason: 'Причина (бонус, роль, штраф)',
     balAmount: 'Сума',
     balHistory: 'Історія балансу',
@@ -782,9 +795,14 @@ const I18N = {
     resumeGame: 'Продолжить игру',
     players: 'Игроки',
     searchPlayer: 'Поиск игрока...',
-    ratingLbl: 'Рейтинг',
+    ratingPlace: 'Место в рейтинге',
+    gamePoints: 'За игры',
     balanceLbl: 'Баланс',
-    editNick: 'Редактировать ник',
+    editNick: 'Редактировать',
+    clearHistory: 'Очистить историю',
+    clearAllConfirm: 'Очистить всю локальную историю игр, рейтингов и балансов на этом устройстве?',
+    clearPlayerConfirm: 'Очистить историю баланса для игрока ',
+    historyCleared: 'История очищена',
     balReason: 'Причина (бонус, роль, штраф)',
     balAmount: 'Сумма',
     balHistory: 'История баланса',
@@ -849,7 +867,7 @@ const I18N = {
     roles: {
       citizen: 'Мирный', sheriff: 'Шериф', doctor: 'Доктор', kat: 'Палач', judge: 'Судья',
       heir: 'Наследник', phoenix: 'Феникс', queen: 'Королева', seer: 'Провидец',
-      mafia: 'Мафия', don: 'Дон мафії', widow: 'Вдова мафии', lawyer: 'Адвокат мафии'
+      mafia: 'Мафия', don: 'Дон мафии', widow: 'Вдова мафии', lawyer: 'Адвокат мафии'
     }
   }
 };
@@ -1008,10 +1026,7 @@ function hideAllScreens() {
   $('innerLogo').classList.add('hidden');
 }
 
-function showSplash() {
-  hideAllScreens();
-  $('splash').classList.remove('hidden');
-}
+function showSplash() { hideAllScreens(); $('splash').classList.remove('hidden'); }
 function openLogin() {
   hideAllScreens();
   $('innerLogo').classList.remove('hidden');
@@ -1059,11 +1074,7 @@ function saveHostNick() {
   $('hostTitle').textContent = n;
   closeModal();
 }
-function logout() {
-  storageDel('mk_token');
-  $('codeLogin').value = '';
-  openLogin();
-}
+function logout() { storageDel('mk_token'); $('codeLogin').value = ''; openLogin(); }
 async function doEnter() {
   const n = $('nickLogin').value.trim();
   const code = $('codeLogin').value.trim();
@@ -1158,35 +1169,19 @@ function resumeGame() {
   } catch (e) { $('menuStatus').textContent = t('resumeErr'); }
 }
 
-/* Рівномірна розсадка по периметру прямокутника (за годинниковою стрілкою від центру верху) */
 function rectPerimeterPoints(w, h, count) {
-  const padX = 34;
-  const padY = 40;
+  const padX = 34, padY = 40;
   const x0 = padX, x1 = Math.max(padX + 10, w - padX);
   const y0 = padY, y1 = Math.max(padY + 10, h - padY);
-  const rw = x1 - x0;
-  const rh = y1 - y0;
-  const P = 2 * (rw + rh);
+  const rw = x1 - x0, rh = y1 - y0, P = 2 * (rw + rh);
   const pts = [];
   for (let i = 0; i < count; i++) {
-    let d = (i / count) * P;
-    let x, y;
-    if (d < rw / 2) {
-      x = x0 + rw / 2 + d;
-      y = y0;
-    } else if (d < rw / 2 + rh) {
-      x = x1;
-      y = y0 + (d - rw / 2);
-    } else if (d < rw / 2 + rh + rw) {
-      x = x1 - (d - rw / 2 - rh);
-      y = y1;
-    } else if (d < rw / 2 + 2 * rh + rw) {
-      x = x0;
-      y = y1 - (d - rw / 2 - rh - rw);
-    } else {
-      x = x0 + (d - rw / 2 - 2 * rh - rw);
-      y = y0;
-    }
+    let d = (i / count) * P, x, y;
+    if (d < rw / 2) { x = x0 + rw / 2 + d; y = y0; }
+    else if (d < rw / 2 + rh) { x = x1; y = y0 + (d - rw / 2); }
+    else if (d < rw / 2 + rh + rw) { x = x1 - (d - rw / 2 - rh); y = y1; }
+    else if (d < rw / 2 + 2 * rh + rw) { x = x0; y = y1 - (d - rw / 2 - rh - rw); }
+    else { x = x0 + (d - rw / 2 - 2 * rh - rw); y = y0; }
     pts.push({ x, y });
   }
   return pts;
@@ -1527,7 +1522,7 @@ function inSeason(dateStr) {
   return Number.isNaN(ref.getTime()) ? true : (Date.now() - ref) / 86400000 <= 92;
 }
 
-/* РОЗДІЛ «ГРАВЦІ» + ОСОБИСТА КАРТКА ГРАВЦЯ (рейтинг незалежний від списання балансу) */
+/* РОЗДІЛ «ГРАВЦІ» + ОСОБИСТА КАРТКА (місце в рейтингу + очищення історії з підтвердженням) */
 let lastPlayersMode = 'season';
 let lastPlayersQuery = '';
 
@@ -1552,7 +1547,24 @@ function computePlayersData(mode = 'season') {
   });
   const rows = [...allNicks].map(k => ({ nick: k, rating: scoreMap[k] || 0, balance: balMap[k] || 0 }))
     .sort((a, b) => (b.rating - a.rating) || (b.balance - a.balance) || a.nick.localeCompare(b.nick));
+  rows.forEach((r, idx) => { r.rank = idx + 1; });
   return rows;
+}
+
+function clearAllLocalHistory() {
+  if (!confirm(t('clearAllConfirm'))) return;
+  store = { points: [], balance: [], history: [], rules: [] };
+  saveStore();
+  storageDel(eveningKey());
+  eveningGames = [];
+  storageDel(activeGameKey());
+  storageDel(lastRosterKey());
+  updateResumeButton();
+  lastPlayersQuery = '';
+  if ($('playerSearch')) $('playerSearch').value = '';
+  renderPlayersList();
+  const st = $('playersStatus');
+  if (st) st.textContent = t('historyCleared');
 }
 
 function renderPlayersList() {
@@ -1572,9 +1584,9 @@ function renderPlayersList() {
   }
   const listEl = $('playersList');
   if (listEl) {
-    listEl.innerHTML = filtered.length ? filtered.map((r, i) => `
+    listEl.innerHTML = filtered.length ? filtered.map(r => `
       <div class="list-row player-row" data-nick="${esc(r.nick)}">
-        <span>${i+1}. ${esc(r.nick)}</span>
+        <span>#${r.rank} ${esc(r.nick)}</span>
         <b>${r.rating} / ${r.balance}</b>
       </div>`).join('') : '<div class="status">—</div>';
     listEl.querySelectorAll('.player-row').forEach(el => { el.onclick = () => openPlayerCard(el.dataset.nick); });
@@ -1598,7 +1610,11 @@ async function openPlayers(mode = 'season') {
     </div>
     <div class="podium" id="playersPodium"></div>
     <div class="list-row" style="color:var(--muted);"><span>${t('playerCol')}</span><span>${t('scoreCol')}</span></div>
-    <div id="playersList" style="max-height:38vh;overflow-y:auto;"></div>
+    <div id="playersList" style="max-height:34vh;overflow-y:auto;"></div>
+    <div class="status" id="playersStatus"></div>
+    <div class="modal-actions">
+      <button type="button" class="ghost-btn danger-btn" onclick="clearAllLocalHistory()">${t('clearHistory')}</button>
+    </div>
   `;
   $('modalBox').querySelectorAll('.chip').forEach(b => { b.onclick = () => openPlayers(b.dataset.m); });
   const si = $('playerSearch');
@@ -1620,6 +1636,9 @@ async function openPlayers(mode = 'season') {
 function openPlayerCard(nick) {
   const key = normNick(nick);
   if (!key) return;
+  const rows = computePlayersData(lastPlayersMode);
+  const found = rows.find(r => r.nick === key);
+  const rank = found ? `#${found.rank}` : '—';
   const ratingAll = store.points.filter(x => normNick(x.nick) === key).reduce((a, b) => a + Number(b.points || 0), 0);
   const balOps = store.balance.filter(x => normNick(x.nick) === key);
   const adj = balOps.reduce((a, b) => a + Number(b.amount || 0), 0);
@@ -1634,8 +1653,15 @@ function openPlayerCard(nick) {
       <button type="button" class="modal-x" onclick="closeModal()">×</button>
     </div>
     <div class="stat-pair">
-      <div class="stat-card"><div class="st-lbl">${t('ratingLbl')}</div><div class="st-val">${ratingAll}</div></div>
-      <div class="stat-card"><div class="st-lbl">${t('balanceLbl')}</div><div class="st-val">${balance}</div></div>
+      <div class="stat-card">
+        <div class="st-lbl">${t('ratingPlace')}</div>
+        <div class="st-val">${rank}</div>
+        <div class="st-sub">${t('gamePoints')}: ${ratingAll}</div>
+      </div>
+      <div class="stat-card">
+        <div class="st-lbl">${t('balanceLbl')}</div>
+        <div class="st-val">${balance}</div>
+      </div>
     </div>
     <div class="field-lbl">${t('editNick')}</div>
     <div class="input-clear-wrap">
@@ -1658,8 +1684,11 @@ function openPlayerCard(nick) {
       <button type="button" class="primary-btn" id="balApplyBtn">OK</button>
     </div>
     <div class="field-lbl" style="margin-top:10px;">${t('balHistory')}</div>
-    <div style="max-height:140px;overflow-y:auto;">
+    <div style="max-height:130px;overflow-y:auto;">
       ${balOps.length ? balOps.slice().reverse().map(b => `<div class="list-row"><span>${esc(b.date)} · ${esc(b.reason)}</span><b>${Number(b.amount)>0?'+':''}${b.amount}</b></div>`).join('') : `<div class="status">${t('noOps')}</div>`}
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="ghost-btn danger-btn" id="clearPlayerHistBtn">${t('clearHistory')}</button>
     </div>
   `;
 
@@ -1671,6 +1700,13 @@ function openPlayerCard(nick) {
     store.history.forEach(x => { if (normNick(x.nick) === key) { x.nick = next; x.key = next; } });
     saveStore();
     openPlayerCard(next);
+  };
+
+  $('clearPlayerHistBtn').onclick = () => {
+    if (!confirm(t('clearPlayerConfirm') + key + '?')) return;
+    store.balance = store.balance.filter(x => normNick(x.nick) !== key);
+    saveStore();
+    openPlayerCard(key);
   };
 
   $('modalBox').querySelectorAll('[data-d]').forEach(btn => {
