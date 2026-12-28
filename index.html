@@ -105,7 +105,7 @@
     width: 34px; height: 34px; border-radius: 50%;
     border: 1px solid var(--gold); background: radial-gradient(circle, #4a1219, #1a0508);
     color: var(--gold); display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer; padding: 0; z-index: 2;
+    cursor: pointer; padding: 0; z-index: 2; flex-shrink: 0;
   }
   .icon-btn { width: 32px; height: 32px; border-radius: 8px; }
   .round-btn svg, .icon-btn svg, .ico-inline { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -130,6 +130,124 @@
   .menu-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
   .menu-stack .primary-btn, .menu-stack .ghost-btn { width: 100%; justify-content: center; padding: 13px 16px; font-size: 13px; flex-direction: column; gap: 2px; }
   .btn-sub { font-size: 10px; font-weight: 400; font-family: Georgia, serif; opacity: 0.85; letter-spacing: 0.3px; }
+
+  /* КАРУСЕЛЬ КАРТ У ГОЛОВНОМУ МЕНЮ */
+  .carousel-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 12px 0 6px;
+    user-select: none;
+  }
+  .carousel-stage {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .menu-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 186px;
+    height: 256px;
+    margin: -128px 0 0 -93px;
+    border-radius: 16px;
+    border: 1.5px solid var(--gold);
+    background:
+      repeating-linear-gradient(45deg, rgba(231,184,79,0.06) 0 8px, transparent 8px 16px),
+      radial-gradient(circle at center, #3a0d15 0%, #160407 82%);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.65), inset 0 0 18px rgba(231,184,79,0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px 14px;
+    cursor: pointer;
+    transition: transform 0.28s ease, opacity 0.28s ease, filter 0.28s ease, border-color 0.2s ease, background 0.15s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .menu-card::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 0.75px solid rgba(231,184,79,0.45);
+    border-radius: 11px;
+    pointer-events: none;
+  }
+  .menu-card .card-suit {
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    text-shadow: 0 0 10px rgba(231,184,79,0.35);
+  }
+  .menu-card .card-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold-hi);
+    margin-bottom: 10px;
+  }
+  .menu-card .card-sub {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .menu-card.is-center {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    z-index: 3;
+    pointer-events: auto;
+  }
+  .menu-card.is-center:active {
+    background: linear-gradient(180deg, #f7d77a, #c8901e);
+    border-color: var(--gold-hi);
+  }
+  .menu-card.is-center:active .card-suit,
+  .menu-card.is-center:active .card-title,
+  .menu-card.is-center:active .card-sub {
+    color: var(--wine-deep);
+    text-shadow: none;
+  }
+  .menu-card.is-prev {
+    transform: translateX(-118px) scale(0.76) rotate(-6deg);
+    opacity: 0.45;
+    filter: brightness(0.75);
+    z-index: 2;
+    pointer-events: auto;
+  }
+  .menu-card.is-next {
+    transform: translateX(118px) scale(0.76) rotate(6deg);
+    opacity: 0.45;
+    filter: brightness(0.75);
+    z-index: 2;
+    pointer-events: auto;
+  }
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+  }
+  .carousel-dot.active {
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(231,184,79,0.55);
+  }
 
   .timer-bar {
     display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -271,7 +389,7 @@
       <div class="status" id="loginStatus"></div>
     </div>
 
-    <!-- ГОЛОВНЕ МЕНЮ -->
+    <!-- ГОЛОВНЕ МЕНЮ: КАРУСЕЛЬ КАРТ -->
     <div id="menu" class="hidden">
       <div class="top">
         <div class="day" id="hostTitle">ведуча</div>
@@ -284,18 +402,20 @@
           </button>
         </div>
       </div>
-      <div class="menu-stack">
-        <button type="button" class="primary-btn" onclick="openGameHub()">
-          <span data-i18n="gameHub">Гра</span>
-          <span class="btn-sub" data-i18n="gameHubSub">Нова, продовжити, план, підсумок</span>
+      <div class="carousel-wrap">
+        <button type="button" class="round-btn" aria-label="prev" onclick="moveMenuCarousel(-1)">
+          <svg viewBox="0 0 24 16"><path d="M22 8H3M8 2L2 8l6 6"/></svg>
         </button>
-        <button type="button" class="ghost-btn" onclick="openPlayers('season')" data-i18n="players">Гравці</button>
-        <button type="button" class="ghost-btn" onclick="openRulesModal()" data-i18n="rulesTitle">Правила / Шпаргалка</button>
+        <div class="carousel-stage" id="menuCarouselStage"></div>
+        <button type="button" class="round-btn" aria-label="next" onclick="moveMenuCarousel(1)">
+          <svg viewBox="0 0 24 16"><path d="M2 8h19M16 2l6 6-6 6"/></svg>
+        </button>
       </div>
+      <div class="carousel-dots" id="menuCarouselDots"></div>
       <div class="status" id="menuStatus"></div>
     </div>
 
-    <!-- ОКРЕМА СТОРІНКА «ГРА» -->
+    <!-- ОКРЕМА СТОРІНКА «ГРА» / «СТІЛ» -->
     <div id="gameHub" class="hidden">
       <div class="top">
         <button type="button" class="round-btn" aria-label="back" onclick="showMenu()">
@@ -305,7 +425,7 @@
         <div class="top-right"></div>
       </div>
       <div class="menu-stack">
-        <button type="button" class="primary-btn" onclick="openSetupDate()" data-i18n="startGame">Почати гру</button>
+        <button type="button" class="ghost-btn" onclick="openSetupDate()" data-i18n="startGame">Почати гру</button>
         <button type="button" class="ghost-btn" id="resumeBtn" onclick="resumeGame()" disabled>
           <span data-i18n="resumeGame">Продовжити гру</span>
           <span class="btn-sub" id="resumeMeta"></span>
@@ -535,7 +655,7 @@ const I18N = {
     evKill: 'Убийство', evCheck: 'Проверка', evVote: 'Голосование', noVote: 'Без голоса',
     evRoulette: 'Рулетка', evElim: 'Выбывание', evUndo: 'Отменить', evFinish: 'Завершить',
     citizens: 'Мирные', mafia: 'Мафия', checkMafia: 'Поздравляю! Это мафия', checkCitizen: 'Это мирный житель',
-    save: 'Сохранить', close: 'Закрыть', player: 'Игрок', nickPlaceholder: 'Ник',
+    save: 'Сохранить', close: 'Закрити', player: 'Игрок', nickPlaceholder: 'Ник',
     resumed: 'Игра восстановлена', resumeErr: 'Не удалось восстановить игру',
     leaveConfirm: 'Вернуться в меню? Текущая игра сохранится для продолжения.',
     finishConfirm: 'Завершить игру? Победитель: ',
@@ -718,6 +838,7 @@ function showMenu() {
   $('hostTitle').textContent = storageGet('mk_host') || t('hostDefault');
   store = loadStore(); eveningGames = loadEvening();
   updateHubMeta();
+  renderMenuCarousel();
   $('menu').classList.remove('hidden');
 }
 function openGameHub() {
@@ -1321,6 +1442,67 @@ function openEveningReport() {
   $('resetEveningBtn').onclick = () => { if (!confirm(t('resetConfirm'))) return; storageDel(eveningKey()); eveningGames = []; openEveningReport(); };
   $('modal').classList.remove('hidden');
 }
+
+/* КАРУСЕЛЬ КАРТ НА ГОЛОВНОМУ ЕКРАНІ */
+const MENU_CARDS = [
+  { id: 'table',   suit: '♠', title: 'Стіл',    sub: 'Почати, продовжити, план, підсумок', action: () => openGameHub() },
+  { id: 'dossier', suit: '♦', title: 'Досьє',   sub: 'Рейтинг, баланс, історія',           action: () => openPlayers('season') },
+  { id: 'codex',   suit: '♣', title: 'Кодекс',  sub: 'Правила, шпаргалки, порядок ночі',   action: () => openRulesModal() },
+  { id: 'notes',   suit: '♥', title: 'Нотатки', sub: 'Нотатки ведучої до гри',             action: () => openNotesModal() }
+];
+let menuCardIdx = 0;
+let menuSwipeX = null;
+
+function renderMenuCarousel() {
+  const stageEl = $('menuCarouselStage');
+  const dotsEl = $('menuCarouselDots');
+  if (!stageEl || !dotsEl) return;
+  const total = MENU_CARDS.length;
+  const prevIdx = (menuCardIdx - 1 + total) % total;
+  const nextIdx = (menuCardIdx + 1) % total;
+
+  stageEl.innerHTML = MENU_CARDS.map((c, i) => {
+    let cls = 'menu-card';
+    if (i === menuCardIdx) cls += ' is-center';
+    else if (i === prevIdx) cls += ' is-prev';
+    else if (i === nextIdx) cls += ' is-next';
+    return `<div class="${cls}" data-idx="${i}">
+      <div class="card-suit">${c.suit}</div>
+      <div class="card-title">${esc(c.title)}</div>
+      <div class="card-sub">${esc(c.sub)}</div>
+    </div>`;
+  }).join('');
+
+  stageEl.querySelectorAll('.menu-card').forEach(el => {
+    el.onclick = () => {
+      const i = Number(el.dataset.idx);
+      if (i === menuCardIdx) MENU_CARDS[i].action();
+      else { menuCardIdx = i; renderMenuCarousel(); }
+    };
+  });
+
+  dotsEl.innerHTML = MENU_CARDS.map((_, i) =>
+    `<button type="button" class="carousel-dot ${i === menuCardIdx ? 'active' : ''}" aria-label="${i+1}" onclick="menuCardIdx=${i};renderMenuCarousel();"></button>`
+  ).join('');
+}
+
+function moveMenuCarousel(dir) {
+  const total = MENU_CARDS.length;
+  menuCardIdx = (menuCardIdx + dir + total) % total;
+  renderMenuCarousel();
+}
+
+(function bindMenuSwipe() {
+  const el = $('menuCarouselStage');
+  if (!el) return;
+  el.addEventListener('touchstart', e => { menuSwipeX = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener('touchend', e => {
+    if (menuSwipeX === null) return;
+    const dx = e.changedTouches[0].clientX - menuSwipeX;
+    menuSwipeX = null;
+    if (Math.abs(dx) > 40) moveMenuCarousel(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
 
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
