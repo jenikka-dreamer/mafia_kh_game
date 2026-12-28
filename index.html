@@ -159,7 +159,7 @@
   }
   .btn-sub { font-size: 10px; font-weight: 400; font-family: Georgia, serif; opacity: 0.85; letter-spacing: 0.3px; }
 
-  /* КАРУСЕЛЬ КАРТ У ГОЛОВНОМУ МЕНЮ */
+  /* КАРУСЕЛЬ КАРТ У ГОЛОВНОМУ МЕНЮ (СТИЛЬ ЛОГО: CINZEL + ЗОЛОТИЙ МЕТАЛІК + ТІНЬ) */
   .carousel-wrap {
     position: relative;
     display: flex;
@@ -172,7 +172,7 @@
   .carousel-stage {
     position: relative;
     width: 100%;
-    height: 280px;
+    height: 296px;
     overflow: hidden;
     touch-action: pan-y;
   }
@@ -180,21 +180,24 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 186px;
-    height: 256px;
-    margin: -128px 0 0 -93px;
-    border-radius: 16px;
+    width: 198px;
+    height: 274px;
+    margin: -137px 0 0 -99px;
+    border-radius: 18px;
     border: 1.5px solid var(--gold);
     background:
-      repeating-linear-gradient(45deg, rgba(231,184,79,0.06) 0 8px, transparent 8px 16px),
-      radial-gradient(circle at center, #3a0d15 0%, #160407 82%);
-    box-shadow: 0 10px 26px rgba(0,0,0,0.65), inset 0 0 18px rgba(231,184,79,0.12);
+      repeating-linear-gradient(45deg, rgba(231,184,79,0.055) 0 8px, transparent 8px 16px),
+      radial-gradient(circle at 50% 42%, #47111a 0%, #190408 78%, #0d0204 100%);
+    box-shadow:
+      0 14px 30px rgba(0,0,0,0.72),
+      0 0 18px rgba(231,184,79,0.16),
+      inset 0 0 22px rgba(231,184,79,0.12);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 18px 14px;
+    padding: 20px 14px;
     cursor: pointer;
     transition: transform 0.28s ease, opacity 0.28s ease, filter 0.28s ease, border-color 0.2s ease, background 0.15s ease;
     opacity: 0;
@@ -203,29 +206,50 @@
   .menu-card::before {
     content: "";
     position: absolute;
-    inset: 7px;
-    border: 0.75px solid rgba(231,184,79,0.45);
-    border-radius: 11px;
+    inset: 8px;
+    border: 0.75px solid rgba(231,184,79,0.52);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .menu-card::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 0.5px solid rgba(255,240,184,0.18);
+    border-radius: 9px;
     pointer-events: none;
   }
   .menu-card .card-suit {
-    font-size: 26px;
-    color: var(--gold);
-    margin-bottom: 14px;
-    text-shadow: 0 0 10px rgba(231,184,79,0.35);
+    font-family: Georgia, serif;
+    font-size: 62px;
+    line-height: 1;
+    margin-bottom: 16px;
+    background: linear-gradient(180deg, #fff6cf 0%, #e7b84f 48%, #9e6b12 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 5px rgba(0,0,0,0.85)) drop-shadow(0 0 12px rgba(231,184,79,0.32));
   }
   .menu-card .card-title {
-    font-size: 20px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 27px;
     font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--gold-hi);
-    margin-bottom: 10px;
+    letter-spacing: 2.5px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #fff7d6 0%, #f0c65d 45%, #a87114 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.9)) drop-shadow(0 0 10px rgba(231,184,79,0.28));
   }
   .menu-card .card-sub {
     font-family: Georgia, serif;
     font-size: 11px;
-    line-height: 1.45;
-    color: var(--muted);
+    line-height: 1.4;
+    color: #c8ad7a;
+    max-width: 158px;
   }
   .menu-card.is-center {
     transform: translateX(0) scale(1);
@@ -240,18 +264,21 @@
   .menu-card.is-center:active .card-suit,
   .menu-card.is-center:active .card-title,
   .menu-card.is-center:active .card-sub {
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
     color: var(--wine-deep);
-    text-shadow: none;
+    filter: none;
   }
   .menu-card.is-prev {
-    transform: translateX(-118px) scale(0.76) rotate(-6deg);
+    transform: translateX(-124px) scale(0.75) rotate(-6deg);
     opacity: 0.45;
     filter: brightness(0.75);
     z-index: 2;
     pointer-events: auto;
   }
   .menu-card.is-next {
-    transform: translateX(118px) scale(0.76) rotate(6deg);
+    transform: translateX(124px) scale(0.75) rotate(6deg);
     opacity: 0.45;
     filter: brightness(0.75);
     z-index: 2;
@@ -395,6 +422,75 @@
   .rule-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
   .rule-head b { color: var(--gold-hi); font-size: 12px; }
   .rule-text { font-family: Georgia, serif; font-size: 12px; line-height: 1.5; color: var(--text); white-space: pre-wrap; }
+
+  /* НОТАТКИ В СТИЛІ iPHONE (Apple Notes) */
+  .notes-list {
+    border: 1px solid rgba(231,184,79,0.32);
+    border-radius: 12px;
+    background: rgba(20,4,7,0.78);
+    overflow: hidden;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+  .note-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    border-bottom: 0.5px solid rgba(231,184,79,0.2);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .note-row:last-child { border-bottom: none; }
+  .note-row:active { background: rgba(231,184,79,0.12); }
+  .note-main { flex: 1; min-width: 0; }
+  .note-title {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold-hi);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+  }
+  .note-meta {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .note-meta span { color: var(--gold); margin-right: 6px; }
+  .note-editor-title {
+    width: 100%;
+    padding: 8px 2px;
+    border: none !important;
+    border-bottom: 0.5px solid rgba(231,184,79,0.35) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold-hi);
+    margin-bottom: 10px;
+    box-shadow: none !important;
+  }
+  .note-editor-body {
+    width: 100%;
+    min-height: 210px;
+    padding: 6px 2px;
+    border: none !important;
+    background: transparent !important;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    resize: none;
+    box-shadow: none !important;
+  }
 </style>
 </head>
 <body>
@@ -459,7 +555,7 @@
       <div class="status" id="menuStatus"></div>
     </div>
 
-    <!-- РОЗДІЛ «СТІЛ» (ОБ'ЄМНІ КНОПКИ) -->
+    <!-- РОЗДІЛ «СТІЛ» -->
     <div id="gameHub" class="hidden">
       <div class="top">
         <button type="button" class="round-btn" aria-label="back" onclick="showMenu()">
@@ -560,7 +656,7 @@
       </div>
     </div>
 
-    <!-- СТІЛ ГРИ (без іконки нотаток) -->
+    <!-- СТІЛ ГРИ -->
     <div id="game" class="hidden">
       <div class="top">
         <button type="button" class="round-btn" aria-label="menu" onclick="confirmLeaveGame()">
@@ -642,7 +738,7 @@ const I18N = {
     entryTitle: 'Заголовок', entryText: 'Текст', deleteConfirm: 'Видалити цей запис?',
     planGame: 'Запланувати гру', loadPlan: 'Перенести за стіл', clearPlan: 'Очистити план',
     planHint: 'Ніки (по одному в рядок або через кому)',
-    notesPlaceholder: 'Нотатки ведучої до гри...', playerNoteLbl: 'Нотатка про гравця',
+    notesPlaceholder: 'Нотатки ведучої...', playerNoteLbl: 'Нотатка про гравця',
     startGame: 'Почати гру', resumeGame: 'Продовжити гру',
     searchPlayer: 'Пошук у досьє...', ratingPlace: 'Місце в рейтингу', gamePoints: 'За ігри',
     balanceLbl: 'Баланс', editNick: 'Редагувати', roleLbl: 'Роль', foulsLbl: 'Фоли',
@@ -685,7 +781,7 @@ const I18N = {
     entryTitle: 'Заголовок', entryText: 'Текст', deleteConfirm: 'Удалить эту запись?',
     planGame: 'Запланировать игру', loadPlan: 'Перенести за стол', clearPlan: 'Очистить план',
     planHint: 'Ники (по одному в строку или через запятую)',
-    notesPlaceholder: 'Заметки ведущей к игре...', playerNoteLbl: 'Заметка об игроке',
+    notesPlaceholder: 'Заметки ведущей...', playerNoteLbl: 'Заметка об игроке',
     startGame: 'Начать игру', resumeGame: 'Продолжить игру',
     searchPlayer: 'Поиск в досье...', ratingPlace: 'Место в рейтинге', gamePoints: 'За игры',
     balanceLbl: 'Баланс', editNick: 'Редактировать', roleLbl: 'Роль', foulsLbl: 'Фолы',
@@ -792,10 +888,11 @@ function loadStore() {
       points: parsed.points || [],
       balance: parsed.balance || [],
       history: parsed.history || [],
-      rules: Array.isArray(parsed.rules) && parsed.rules.length ? parsed.rules : DEFAULT_CODEX.map(x => Object.assign({}, x))
+      rules: Array.isArray(parsed.rules) && parsed.rules.length ? parsed.rules : DEFAULT_CODEX.map(x => Object.assign({}, x)),
+      notes: Array.isArray(parsed.notes) ? parsed.notes : []
     };
   } catch (e) {
-    return { points: [], balance: [], history: [], rules: DEFAULT_CODEX.map(x => Object.assign({}, x)) };
+    return { points: [], balance: [], history: [], rules: DEFAULT_CODEX.map(x => Object.assign({}, x)), notes: [] };
   }
 }
 let store = loadStore();
@@ -845,7 +942,6 @@ let selected = null, hideRolesText = false;
 let stage = 'idle', voteStart = null, voteOrder = [], voteIdx = 0;
 let votesByTarget = {};
 let phase = 'день', day = 1;
-let gameNotes = '';
 
 let statuses = {
   lawyerHiddenIdx: null, queenImmunityStartDay: null, queenImmunityUntilDay: 0,
@@ -990,7 +1086,7 @@ function savePlanGame(loadNow) {
   } else { closeModal(); }
 }
 
-/* КОДЕКС: 2 ВКЛАДКИ (ПРАВИЛА / ШПАРГАЛКИ) + ДОДАВАННЯ / РЕДАГУВАННЯ / ВИДАЛЕННЯ */
+/* КОДЕКС: 2 ВКЛАДКИ (ПРАВИЛА / ШПАРГАЛКИ) */
 let codexCat = 'rules';
 function openCodexModal(cat = codexCat) {
   codexCat = cat === 'cheats' ? 'cheats' : 'rules';
@@ -1056,17 +1152,85 @@ function deleteCodexItem(id) {
   openCodexModal(codexCat);
 }
 
-/* НОТАТКИ ВЕДУЧОЇ */
+/* НОТАТКИ В СТИЛІ iPHONE (СПИСОК, ДОДАВАННЯ, РЕДАГУВАННЯ, ВИДАЛЕННЯ) */
 function openNotesModal() {
+  if (!Array.isArray(store.notes)) store.notes = [];
+  const items = store.notes.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   $('modalBox').innerHTML = `
-    <div class="modal-head"><div class="modal-title">${t('notesTitle')}</div><button type="button" class="modal-x" onclick="closeModal()">×</button></div>
-    <textarea id="notesTa" rows="7" placeholder="${t('notesPlaceholder')}">${esc(gameNotes)}</textarea>
-    <div class="modal-actions"><button type="button" class="primary-btn" onclick="gameNotes=$('notesTa').value;saveSnapshot();closeModal();">${t('save')}</button></div>`;
+    <div class="modal-head">
+      <div class="modal-title">${t('notesTitle')}</div>
+      <button type="button" class="modal-x" onclick="closeModal()">×</button>
+    </div>
+    ${items.length ? `
+      <div class="notes-list">
+        ${items.map(n => {
+          const preview = String(n.text || '').replace(/\n/g, ' ').trim() || '—';
+          return `<div class="note-row" onclick="editNoteItem('${esc(n.id)}')">
+            <div class="note-main">
+              <div class="note-title">${esc(n.title || 'Нова нотатка')}</div>
+              <div class="note-meta"><span>${esc(n.date || '')}</span>${esc(preview)}</div>
+            </div>
+            <div style="display:flex;gap:5px;flex-shrink:0;" onclick="event.stopPropagation()">
+              <button type="button" class="icon-btn" style="width:26px;height:26px;" onclick="editNoteItem('${esc(n.id)}')">${SVG_ICONS.pencil}</button>
+              <button type="button" class="icon-btn" style="width:26px;height:26px;border-color:rgba(255,140,140,0.65);color:#ffb8b8;" onclick="deleteNoteItem('${esc(n.id)}')">${SVG_ICONS.trash}</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    ` : `<div class="status" style="padding:26px 0;">Нотаток ще немає</div>`}
+    <div class="modal-actions" style="justify-content:space-between;">
+      <button type="button" class="ghost-btn" onclick="editNoteItem(null)">+ Нова</button>
+      <button type="button" class="primary-btn" onclick="closeModal()">${t('close')}</button>
+    </div>`;
   $('modal').classList.remove('hidden');
 }
 
+function editNoteItem(id) {
+  const existing = id ? (store.notes || []).find(n => n.id === id) : null;
+  $('modalBox').innerHTML = `
+    <div class="modal-head">
+      <button type="button" class="round-btn" style="width:30px;height:30px;" onclick="openNotesModal()" aria-label="back">
+        <svg viewBox="0 0 24 16"><path d="M22 8H3M8 2L2 8l6 6"/></svg>
+      </button>
+      <div class="modal-title">${t('notesTitle')}</div>
+      <button type="button" class="modal-x" onclick="closeModal()">×</button>
+    </div>
+    <input id="noteTitleInp" class="note-editor-title" placeholder="Заголовок" value="${esc(existing ? existing.title : '')}">
+    <textarea id="noteBodyInp" class="note-editor-body" placeholder="${t('notesPlaceholder')}">${esc(existing ? existing.text : '')}</textarea>
+    <div class="modal-actions" style="justify-content:space-between;">
+      ${existing ? `<button type="button" class="ghost-btn danger-btn" onclick="deleteNoteItem('${esc(existing.id)}')">Видалити</button>` : '<span></span>'}
+      <button type="button" class="primary-btn" onclick="saveNoteItem(${id ? `'${esc(id)}'` : 'null'})">${t('save')}</button>
+    </div>`;
+  $('modal').classList.remove('hidden');
+  setTimeout(() => { (existing ? $('noteBodyInp') : $('noteTitleInp')).focus(); }, 30);
+}
+
+function saveNoteItem(id) {
+  const title = $('noteTitleInp').value.trim();
+  const text = $('noteBodyInp').value.trim();
+  if (!title && !text) { openNotesModal(); return; }
+  if (!Array.isArray(store.notes)) store.notes = [];
+  const d = new Date();
+  const dateStr = `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}`;
+  if (id) {
+    const it = store.notes.find(n => n.id === id);
+    if (it) { it.title = title || 'Нотатка'; it.text = text; it.date = dateStr; it.updatedAt = Date.now(); }
+  } else {
+    store.notes.push({ id: 'note_' + Date.now(), title: title || 'Нотатка', text, date: dateStr, updatedAt: Date.now() });
+  }
+  saveStore();
+  openNotesModal();
+}
+
+function deleteNoteItem(id) {
+  if (!confirm(t('deleteConfirm'))) return;
+  store.notes = (store.notes || []).filter(n => n.id !== id);
+  saveStore();
+  openNotesModal();
+}
+
 function saveSnapshot() {
-  const snap = { gameId: GAME_ID, host: getHostKey(), date: $('gameDate').value || new Date().toISOString().slice(0, 10), players, out: [...out], phase, day, statuses, history, notes: gameNotes };
+  const snap = { gameId: GAME_ID, host: getHostKey(), date: $('gameDate').value || new Date().toISOString().slice(0, 10), players, out: [...out], phase, day, statuses, history };
   storageSet(activeGameKey(), JSON.stringify(snap));
   apiCall({ action: 'saveState', gameId: GAME_ID, state: snap });
   updateHubMeta();
@@ -1111,7 +1275,7 @@ function resumeGame() {
     GAME_ID = snap.gameId || ('g_' + Date.now());
     if (snap.date) $('gameDate').value = snap.date;
     players = Array.isArray(snap.players) && snap.players.length ? snap.players.map(p => Object.assign({ fouls: 0, note: '' }, p)) : players;
-    N = players.length; gameNotes = snap.notes || '';
+    N = players.length;
     out.clear(); (snap.out || []).forEach(idx => out.add(idx));
     statuses = Object.assign({ lawyerHiddenIdx: null, queenImmunityStartDay: null, queenImmunityUntilDay: 0, queenImmunityIdx: null, queenBonusVotes: 0, phoenixImmunityIdx: null, katTargetIdx: null }, snap.statuses || {});
     history.length = 0; undoStack.length = 0; $('log').innerHTML = '';
@@ -1192,7 +1356,7 @@ function renderSetup() {
   $('setupStatus').textContent = filled === N ? t('readyStart') : t('tapSeat');
 }
 
-/* КАРТКА ГРАВЦЯ ЗІ СТОЛУ (з нотаткою; без зайвого підтвердження при розсадці) */
+/* КАРТКА ГРАВЦЯ ЗІ СТОЛУ */
 let modalSeat = null, seatDraft = null;
 function openModal(i, keepDraft = false) {
   modalSeat = i;
@@ -1283,7 +1447,6 @@ function saveSeat() {
   const delta = seatDraft ? seatDraft.balDelta : 0;
   const reason = (seatDraft && seatDraft.balReason.trim()) || (delta < 0 ? 'списання' : 'бонус');
 
-  /* Без підтвердження при розсадці за столом! */
   oldP.nick = n; oldP.role = nextRole; oldP.fouls = nextFouls; oldP.note = nextNote;
   if (delta !== 0) {
     const date = new Date().toISOString().slice(0, 10);
@@ -1300,7 +1463,7 @@ function startGame() {
   if (!players.every(p => normNick(p.nick))) return;
   players.forEach(p => { p.nick = normNick(p.nick); p.fouls = 0; p.note = p.note || ''; });
   storageSet(lastRosterKey(), JSON.stringify(players));
-  GAME_ID = 'g_' + Date.now(); gameNotes = '';
+  GAME_ID = 'g_' + Date.now();
   out.clear(); history.length = 0; undoStack.length = 0; selected = null; stage = 'idle'; votesByTarget = {}; phase = 'день'; day = 1;
   statuses = { lawyerHiddenIdx: null, queenImmunityStartDay: null, queenImmunityUntilDay: 0, queenImmunityIdx: null, queenBonusVotes: 0, phoenixImmunityIdx: null, katTargetIdx: null };
   $('log').innerHTML = ''; setTimer(60);
